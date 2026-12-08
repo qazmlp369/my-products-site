@@ -1625,7 +1625,7 @@
           </div>
           <button type="button" class="mini-switch ${s.pageAutoEnabled ? 'on' : ''}" data-auto-toggle="pageAutoEnabled" style="border:none;cursor:pointer;"><span></span></button>
         </div>
-        <p class="auto-block-desc">覆盖支付宝碰一下 / 付款 / 转账与主微信付款码 / 收款码；内置防掉帧优化，绝不往相册存图。</p>
+        <p class="auto-block-desc"><strong>机型说明：</strong>目前仅实测支持<strong>小米 / 红米</strong>（微信与支付宝付款页免截图秒记）；<strong>vivo、OPPO、荣耀</strong>暂不支持无感记账，请使用下方「截屏自动记账」。</p>
       </div>
 
       <div class="auto-block">
@@ -1639,7 +1639,7 @@
           <button type="button" class="mini-switch ${s.screenshotAutoEnabled ? 'on' : ''}" data-auto-toggle="screenshotAutoEnabled" style="border:none;cursor:pointer;"><span></span></button>
         </div>
         <div class="auto-green-box">
-          <strong>全品牌/荣耀/微信双开通用：</strong>支持单张账单列表、微信支付双卡凭证、滚动长截屏及相册一次多选 20 张图批量离线识账并自动去重。
+          <strong>vivo / OPPO / 荣耀等全品牌通用：</strong>手动截屏后后台离线自动入账；支持单张账单列表、微信支付双卡凭证、滚动长截屏及相册一次多选 20 张图批量识账。
         </div>
       </div>
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#EEF9F0" />
-  <meta name="description" content="日常账本（轻记）v1.2.0 — 薄荷青雾高颜值轻量记账 App，支持微信/支付宝付款页免截图自动记账、截屏多笔与多图离线批量识账、轻记悬浮入账弹窗、银行卡通知记账与免费云同步。" />
+  <meta name="description" content="日常账本（轻记）v1.2.0 — 薄荷青雾高颜值轻量记账 App，无感付款页自动记账目前仅实测支持小米/红米；vivo、OPPO、荣耀暂不支持无感记账，支持手动截屏单图多笔与多图离线批量识账、轻记悬浮入账弹窗与免费云同步。" />
   <title>日常账本 v1.2.0 · 轻盈治愈的自动记账 App 在线交互体验</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='20' y1='10' x2='80' y2='90' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2376E4C5'/%3E%3Cstop offset='1' stop-color='%234CC6A3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='%23EEF9F0'/%3E%3Cpath d='M50 16C34 16 20 34 20 57c0 18 11 27 30 27s30-9 30-27C80 34 66 16 50 16z' fill='url(%23g)'/%3E%3Ccircle cx='39' cy='48' r='4.5' fill='%231B1D21'/%3E%3Ccircle cx='61' cy='48' r='4.5' fill='%231B1D21'/%3E%3Ccircle cx='74' cy='74' r='16' fill='%231B1D21'/%3E%3Ctext x='74' y='80' text-anchor='middle' fill='%23FFF' font-size='18' font-weight='800' font-family='sans-serif'%3E%C2%A5%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
@@ -51,8 +51,18 @@
         <span class="title-highlight">账本自己帮你记好</span>
       </h1>
       <p class="hero-desc">
-        告别繁琐弹窗与开屏广告。薄荷青雾治愈界面、120Hz 丝滑切页，集齐<strong>微信/支付宝付款页免截图秒记</strong>、<strong>截屏多笔列表 &amp; 多图离线批量识账</strong>、<strong>轻记悬浮入账确认弹窗</strong>与<strong>免费云同步</strong>，全品牌安卓装好就能用。
+        告别繁琐弹窗与开屏广告。薄荷青雾治愈界面、120Hz 丝滑切页，集齐<strong>付款页无感自动记账</strong>、<strong>手动截屏多笔列表 &amp; 多图离线批量识账</strong>、<strong>轻记悬浮入账确认弹窗</strong>与<strong>免费云同步</strong>。
       </p>
+
+      <div class="compat-banner" role="note" aria-label="机型适配说明">
+        <div class="compat-tag-row">
+          <span class="compat-pill compat-mint">✓ 无感自动记账：小米 / 红米（已实测）</span>
+          <span class="compat-pill compat-warn">⚠ vivo / OPPO / 荣耀：暂不支持无感记账，仅支持手动截屏记账</span>
+        </div>
+        <p class="compat-note">
+          为了避免误导：目前免截图无感记账仅在<strong>小米 / 红米</strong>机型实测可用；<strong>vivo、OPPO、荣耀</strong>暂无法触发无感记账，请使用<strong>手动截屏记账</strong>或<strong>相册多图批量识账</strong>。
+        </p>
+      </div>
 
       <div class="hero-cta-row">
         <a href="#download-section" class="btn-ink btn-lg">
@@ -72,8 +82,8 @@
       <div class="feature-grid">
         <article class="feature-card">
           <div class="feature-badge app-circle-icon" data-app-icon="autoRecord"></div>
-          <h3>三合一自动记账</h3>
-          <p>微信/支付宝付款码与收款码免截图秒记；支持银行卡动账短信与截屏后台离线入账，四通道 45 秒自动去重不重记。</p>
+          <h3>无感记账 &amp; 截屏识账</h3>
+          <p><strong>小米/红米</strong>实测支持微信/支付宝付款页无感秒记；<strong>vivo/OPPO/荣耀</strong>暂不支持无感记账，请使用手动截屏自动入账与银行短信记账，四通道 45 秒自动去重。</p>
         </article>
         <article class="feature-card">
           <div class="feature-badge app-circle-icon" data-app-icon="dining"></div>
@@ -172,16 +182,17 @@
       <div class="download-left">
         <div class="download-pill-row">
           <span class="dl-tag primary">Android 正式版 · v1.2.0</span>
-          <span class="dl-tag">极速优化版</span>
+          <span class="dl-tag tag-mint">无感记账：小米 / 红米</span>
+          <span class="dl-tag tag-warn">vivo / OPPO / 荣耀：仅手动截屏记账</span>
           <span class="dl-tag">约 33 MB · Android 6.0+</span>
         </div>
         <h2 class="download-title">喜欢这个体验？直接下载安装到手机</h2>
         <p class="download-desc">
-          包含完整 <strong>微信/支付宝付款页免截图秒记</strong>、<strong>截屏多笔列表 &amp; 多图离线批量识账</strong>、<strong>轻记悬浮入账弹窗（一键撤销）</strong>、<strong>17 品牌银行短信通知记账</strong> 与 <strong>Supabase 免费云端自动同步</strong>。纯原生安装，零广告、零会员墙。
+          包含 <strong>小米/红米微信与支付宝付款页无感秒记</strong>、<strong>全机型手动截屏多笔列表 &amp; 多图离线批量识账</strong>、<strong>轻记悬浮入账弹窗（一键撤销）</strong> 与 <strong>Supabase 免费云端自动同步</strong>。纯原生安装，零广告、零会员墙。
         </p>
         <ul class="download-highlights">
-          <li>✓ 已深度适配小米/红米 HyperOS、OPPO/一加、vivo/iQOO、荣耀/华为等主流机型</li>
-          <li>✓ 微信付款码与收款码免截图直记，荣耀等机型开启截屏记账同样畅享多笔/多图离线批量识账</li>
+          <li>✓ <strong>无感自动记账</strong>：目前仅实测支持<strong>小米 / 红米</strong>（微信/支付宝付款页免截图直记）</li>
+          <li>⚠ <strong>vivo / OPPO / 荣耀说明</strong>：暂不支持无感记账，目前仅支持<strong>手动截屏记账</strong>（单图多笔列表 &amp; 多图离线批量识账）</li>
           <li>✓ 覆盖安装自动保留全部历史账单、账本与云同步状态，无需卸载旧版</li>
         </ul>
       </div>
