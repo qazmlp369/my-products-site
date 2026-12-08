@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#EEF9F0" />
+  <meta name="description" content="日常账本（轻记）v1.2.0 — 薄荷青雾高颜值轻量记账 App，支持微信/支付宝付款页免截图自动记账、截屏多笔与多图离线批量识账、轻记悬浮入账弹窗、银行卡通知记账与免费云同步。" />
+  <title>日常账本 v1.2.0 · 轻盈治愈的自动记账 App 在线交互体验</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='20' y1='10' x2='80' y2='90' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2376E4C5'/%3E%3Cstop offset='1' stop-color='%234CC6A3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='%23EEF9F0'/%3E%3Cpath d='M50 16C34 16 20 34 20 57c0 18 11 27 30 27s30-9 30-27C80 34 66 16 50 16z' fill='url(%23g)'/%3E%3Ccircle cx='39' cy='48' r='4.5' fill='%231B1D21'/%3E%3Ccircle cx='61' cy='48' r='4.5' fill='%231B1D21'/%3E%3Ccircle cx='74' cy='74' r='16' fill='%231B1D21'/%3E%3Ctext x='74' y='80' text-anchor='middle' fill='%23FFF' font-size='18' font-weight='800' font-family='sans-serif'%3E%C2%A5%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <div class="bg-orb orb-mint"></div>
+    <div class="bg-orb orb-lavender"></div>
+    <div class="bg-orb orb-mango"></div>
+  </div>
+
+  <!-- 顶部极简导航栏 -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-lockup">
+        <a href="../../" class="back-hub-pill" title="返回 XP 产品空间大厅">← 产品大厅</a>
+        <div class="brand-icon" id="brand-mascot"></div>
+        <div>
+          <div class="brand-name">日常账本 <span class="version-pill">v1.2.0</span></div>
+          <div class="brand-sub">轻记 · 三合一自动记账 · 零广告离线优先</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" id="btn-sim-top" title="在手机模拟器里触发一次轻记悬浮入账弹窗演示">
+          <span class="pulse-dot"></span> 试玩入账弹窗
+        </button>
+        <button type="button" class="btn-ghost btn-ghost-batch" id="btn-batch-top" title="体验账单列表与多图合并批量离线识账">
+          <span class="btn-svg-icon" data-vector="photoScan"></span> 批量识账
+        </button>
+        <a href="#download-section" class="btn-ink">立即下载 APK</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主展示区：左侧卖点推广 + 右侧 1:1 可交互真机预览 -->
+  <main class="hero-stage">
+    <section class="hero-copy">
+      <div class="eyebrow-badge">
+        <span class="eyebrow-dot"></span>
+        <span>v1.2.0 在线可交互体验 · 弹窗、批量识账与日历均可直接点击</span>
+      </div>
+      <h1 class="hero-title">
+        花钱不操心，<br />
+        <span class="title-highlight">账本自己帮你记好</span>
+      </h1>
+      <p class="hero-desc">
+        告别繁琐弹窗与开屏广告。薄荷青雾治愈界面、120Hz 丝滑切页，集齐<strong>微信/支付宝付款页免截图秒记</strong>、<strong>截屏多笔列表 &amp; 多图离线批量识账</strong>、<strong>轻记悬浮入账确认弹窗</strong>与<strong>免费云同步</strong>，全品牌安卓装好就能用。
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#download-section" class="btn-ink btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下载 v1.2.0 安卓极速版
+        </a>
+        <button type="button" class="btn-soft btn-lg" id="btn-sim-hero">
+          <span class="btn-svg-icon" data-vector="bolt" style="color:#24A683;"></span>
+          试玩自动入账弹窗
+        </button>
+        <button type="button" class="btn-soft btn-lg" id="btn-batch-hero">
+          <span class="btn-svg-icon" data-vector="photoScan" style="color:#7C65E5;"></span>
+          试玩截屏批量识账
+        </button>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-badge app-circle-icon" data-app-icon="autoRecord"></div>
+          <h3>三合一自动记账</h3>
+          <p>微信/支付宝付款码与收款码免截图秒记；支持银行卡动账短信与截屏后台离线入账，四通道 45 秒自动去重不重记。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-badge app-circle-icon" data-app-icon="dining"></div>
+          <h3>轻记悬浮入账弹窗</h3>
+          <p>自动入账后顶部轻盈弹出同款奶白薄荷确认卡片，支持一键「撤销 / 全部撤销」或「查看账单」，约 4.5 秒自动收起。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-badge app-circle-icon" data-app-icon="photoScan"></div>
+          <h3>单图多笔 &amp; 多图批量识账</h3>
+          <p>本机离线 OCR 通吃账单列表、微信支付多张凭证、滚动长截屏与相册一次多选 20 张图，跨图重叠自动去重批量入账。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-badge app-circle-icon" data-app-icon="backup"></div>
+          <h3>免费云同步 · 零广告</h3>
+          <p>邮箱注册 6 秒防抖自动上云，换机一键合并恢复；不登录也能 100% 离线记账，配多账本、自适应日历与元气团子陪伴。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 右侧真机可交互预览器 -->
+    <section class="phone-showcase" id="preview-stage" aria-label="日常账本实时交互预览">
+      <div class="phone-toolbar">
+        <span class="toolbar-hint">可直接点击底部栏、弹窗撤销、批量识账、改日期与查统计</span>
+        <button type="button" class="toolbar-reset" id="btn-reset-demo">恢复演示数据</button>
+      </div>
+
+      <div class="phone-bezel">
+        <div class="phone-notch" aria-hidden="true">
+          <span class="notch-cam"></span>
+        </div>
+
+        <div class="app-shell" id="app-shell" data-tab="home">
+          <!-- 状态栏 -->
+          <div class="status-bar">
+            <span class="status-time" id="status-time">14:20</span>
+            <div class="status-icons">
+              <span>5G</span>
+              <span class="battery-pill"><span class="battery-fill"></span></span>
+            </div>
+          </div>
+
+          <!-- 1:1 复刻真机「轻记」奶白薄荷悬浮入账确认弹窗（支持单笔/批量与真撤销） -->
+          <div class="tally-popup" id="tally-popup" role="status" aria-live="polite"></div>
+
+          <!-- 页面视图容器 -->
+          <div class="app-viewport" id="app-viewport">
+            <div class="tab-page active" id="page-home"></div>
+            <div class="tab-page" id="page-bills"></div>
+            <div class="tab-page" id="page-stats"></div>
+            <div class="tab-page" id="page-mine"></div>
+          </div>
+
+          <!-- 悬浮玻璃底栏 + 独立墨炭黑「+」浮球 -->
+          <nav class="floating-dock-wrap" aria-label="App 底部导航">
+            <div class="floating-dock">
+              <button type="button" class="dock-item active" data-tab="home">
+                <span class="dock-icon" data-icon="home"></span>
+                <span>首页</span>
+              </button>
+              <button type="button" class="dock-item" data-tab="bills">
+                <span class="dock-icon" data-icon="bills"></span>
+                <span>账单</span>
+              </button>
+              <button type="button" class="dock-item" data-tab="stats">
+                <span class="dock-icon" data-icon="stats"></span>
+                <span>统计</span>
+              </button>
+              <button type="button" class="dock-item" data-tab="mine">
+                <span class="dock-icon" data-icon="mine"></span>
+                <span>我的</span>
+              </button>
+            </div>
+            <button type="button" class="fab-add" id="btn-open-add" aria-label="记一笔">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </nav>
+
+          <!-- App 内部抽屉、主弹窗与二级弹窗宿主（记一笔、批量识账、自动记账、日历、日期选择等） -->
+          <div class="sheet-backdrop" id="sheet-backdrop"></div>
+          <div class="app-sheet" id="app-sheet" aria-hidden="true"></div>
+          <div class="app-modal" id="app-modal" aria-hidden="true"></div>
+          <div class="submodal-backdrop" id="submodal-backdrop"></div>
+          <div class="app-submodal" id="app-submodal" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="demo-disclaimer">
+        💡 当前网页版为前端交互演示（数据保存在浏览器本地），下方可直接下载完整 Android 客户端体验真机自动记账、离线 OCR 批量识账与云同步。
+      </p>
+    </section>
+  </main>
+
+  <!-- 体验页最下方：安卓官方极速版直链下载专区 -->
+  <section class="download-section" id="download-section">
+    <div class="download-card">
+      <div class="download-left">
+        <div class="download-pill-row">
+          <span class="dl-tag primary">Android 正式版 · v1.2.0</span>
+          <span class="dl-tag">极速优化版</span>
+          <span class="dl-tag">约 33 MB · Android 6.0+</span>
+        </div>
+        <h2 class="download-title">喜欢这个体验？直接下载安装到手机</h2>
+        <p class="download-desc">
+          包含完整 <strong>微信/支付宝付款页免截图秒记</strong>、<strong>截屏多笔列表 &amp; 多图离线批量识账</strong>、<strong>轻记悬浮入账弹窗（一键撤销）</strong>、<strong>17 品牌银行短信通知记账</strong> 与 <strong>Supabase 免费云端自动同步</strong>。纯原生安装，零广告、零会员墙。
+        </p>
+        <ul class="download-highlights">
+          <li>✓ 已深度适配小米/红米 HyperOS、OPPO/一加、vivo/iQOO、荣耀/华为等主流机型</li>
+          <li>✓ 微信付款码与收款码免截图直记，荣耀等机型开启截屏记账同样畅享多笔/多图离线批量识账</li>
+          <li>✓ 覆盖安装自动保留全部历史账单、账本与云同步状态，无需卸载旧版</li>
+        </ul>
+      </div>
+
+      <div class="download-right">
+        <a
+          class="btn-download-main"
+          id="btn-apk-download"
+          href="https://github.com/qazmlp369/my-products-site/releases/download/daily-tally-v1.2.0/daily-tally-v1.2.0.apk"
+          download="daily-tally-v1.2.0.apk"
+        >
+          <span class="dl-btn-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+          <span class="dl-btn-copy">
+            <strong>直接下载 Android 安装包 (.apk)</strong>
+            <small>日常账本 v1.2.0 极速版 · 约 33 MB · 免费无广告</small>
+          </span>
+        </a>
+
+        <div class="wechat-tip" id="wechat-tip">
+          <strong>📱 微信/QQ 内打开提示：</strong>
+          若点击下载无反应，请点右上角 <strong>「···」</strong> → 选择 <strong>「在默认浏览器打开」</strong> 即可高速下载安装。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>日常账本（轻记）v1.2.0 · 为轻盈无负担的日常记账而生 · 交流反馈微信：XPv9010</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
