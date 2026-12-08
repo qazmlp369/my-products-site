@@ -58,6 +58,34 @@
       "downloadUrl": "https://github.com/qazmlp369/my-products-site/releases/download/c-drive-cleaner-v2.0.1/c-drive-cleaner-v2.0.1-setup.exe",
       "downloadLabel": "下载安装包 (96.9 MB)",
       "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "birthday-card",
+      "name": "拾光礼匣 · 生日小展厅",
+      "version": "v1.0.0",
+      "status": "live",
+      "platforms": ["Web", "Android"],
+      "accent": "#8C3B38",
+      "softBg": "#F5EDE4",
+      "icon": "default",
+      "iconPath": "./apps/birthday-card/icon.svg",
+      "tagline": "把照片、礼盒、吹蜡烛和长信放进一间 3D 生日小展厅",
+      "badges": [
+        { "text": "手机 / 电脑浏览器直开", "tone": "mint" },
+        { "text": "端到端加密 · 3 天自动销毁", "tone": "" }
+      ],
+      "summary": "高定美术馆手工棉纸风 3D 生日电子贺卡。支持 360° 环形转筒/魔方/叠牌/长廊 4 种 3D 照片墙切换与隐藏趣味小彩蛋、可拆手工礼盒、吹蜡烛许愿放礼花、收卡人双向回信，链接端到端加密且最多保存 3 天自动清理。",
+      "highlights": [
+        "3D 环形转筒、立体魔方、拍立得叠牌与美术馆长廊 4 种照片切换 + 隐藏小彩蛋",
+        "支持点击/划过/麦克风真实吹灭蜡烛、绽放礼花、手刮秘密纸条与导出棉纸票根",
+        "支持 QQ 邮箱立即/定时发送与双向回信，手机浏览器与电脑大屏全端自适应",
+        "AES-GCM 256-bit 端到端加密封存，最多保存 3 天到期自动删除保护隐私"
+      ],
+      "entryUrl": "./apps/birthday-card/",
+      "entryLabel": "立即在线制作 / 打开展厅",
+      "downloadUrl": "",
+      "downloadLabel": "网页版打开即用（安卓版持续优化中）",
+      "updatedAt": "2026-12-08"
     }
   ]
 }
