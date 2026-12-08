@@ -19,12 +19,16 @@
         softBg: '#DFF7EF',
         icon: 'tally',
         tagline: '花钱不操心，账本自己帮你记好',
-        summary: '薄荷青雾治愈界面与 120Hz 丝滑交互，集齐微信/支付宝付款页免截图秒记、截屏单图多笔与多图离线批量识账、轻记悬浮入账弹窗（一键撤销）及免费云同步。',
+        badges: [
+          { text: '无感记账：小米 / 红米', tone: 'mint' },
+          { text: 'vivo / OPPO / 荣耀：仅手动截屏记账', tone: 'warn' },
+        ],
+        summary: '薄荷青雾治愈界面与 120Hz 丝滑交互。无感付款页自动记账目前仅实测支持小米/红米；vivo、OPPO、荣耀暂不支持无感记账，推荐使用手动截屏单图多笔与多图离线批量识账，配轻记悬浮弹窗与免费云同步。',
         highlights: [
-          '三合一自动记账（付款页 / 截屏 / 银行短信）',
-          '轻记奶白薄荷悬浮确认弹窗，支持一键撤销',
-          '单图账单列表 / 双卡凭证 & 多选 20 图去重识账',
-          '免费云端自动同步 · 纯净零广告 · 本地优先',
+          '无感自动记账：目前仅实测支持小米 / 红米（微信/支付宝）',
+          'vivo / OPPO / 荣耀暂不支持无感记账，仅支持手动截屏记账',
+          '支持单图账单列表 / 双卡凭证 & 多选 20 图离线批量识账',
+          '轻记悬浮入账弹窗（一键撤销）· 免费云同步 · 零广告',
         ],
         entryUrl: './apps/daily-tally/',
         entryLabel: '在线交互体验',
@@ -137,6 +141,10 @@
         ? `<img src="${escapeHtml(p.iconPath)}" alt="" style="width:32px;height:32px;object-fit:contain;" />`
         : productIconSvg(p.icon, accent);
       const platforms = (p.platforms || []).map((pl) => `<span class="platform-tag">${escapeHtml(pl)}</span>`).join('');
+      const badges = (p.badges || []).map((b) => {
+        const tone = b.tone === 'mint' ? ' tag-mint' : (b.tone === 'warn' ? ' tag-warn' : '');
+        return `<span class="platform-tag${tone}">${escapeHtml(b.text)}</span>`;
+      }).join('');
       const highlights = (p.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join('');
 
       return `
@@ -159,6 +167,7 @@
             <div class="platform-row">
               ${platforms}
               ${p.updatedAt ? `<span class="platform-tag">更新于 ${escapeHtml(p.updatedAt)}</span>` : ''}
+              ${badges}
             </div>
 
             <p class="card-summary">${escapeHtml(p.summary)}</p>

@@ -334,6 +334,18 @@ html, body {
   color: var(--text-2);
 }
 
+.platform-tag.tag-mint {
+  background: #DFF7EF;
+  color: #15775B;
+  border: 1px solid rgba(30, 138, 107, 0.16);
+}
+
+.platform-tag.tag-warn {
+  background: #FFF3E0;
+  color: #B45309;
+  border: 1px solid rgba(180, 83, 9, 0.18);
+}
+
 .card-summary {
   margin: 12px 0 0;
   font-size: 13.8px;
