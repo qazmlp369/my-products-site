@@ -10,8 +10,9 @@
 | 项目 | 精确值 |
 |---|---|
 | **本地空间根目录** | `D:\my-products-site` |
-| **GitHub 公开托管仓库** | `https://github.com/qazmlp369/my-products-site` |
-| **Git 推送地址（HTTPS）** | `https://github.com/qazmlp369/my-products-site.git` |
+| **GitHub 公开托管仓库（发布源）** | `https://github.com/qazmlp369/my-products-site` |
+| **GitHub 推送地址（`origin`）** | `https://github.com/qazmlp369/my-products-site.git` |
+| **Gitee 私有备份仓库（`gitee`）** | `https://gitee.com/XiongPeng03/my-products-site.git`（换电脑国内极速拉取备份） |
 | **部署分支与目录** | `main` 分支根目录 `/`（GitHub Pages 自动部署，推送后约 30～60 秒生效） |
 | **线上总展厅网址** | `https://qazmlp369.github.io/my-products-site/` |
 | **子产品访问规则** | `https://qazmlp369.github.io/my-products-site/apps/<product-slug>/` |
@@ -138,10 +139,11 @@ node -e "JSON.parse(require('fs').readFileSync('products.json','utf8')); console
 # 2. 检查仅改动了预期文件（严禁混入大体积安装包或密钥）
 git status
 
-# 3. 提交并推送至 main，GitHub Pages 将在 30~60 秒内自动完成线上部署
+# 3. 提交并推送至 GitHub（自动部署上线）并同步备份至 Gitee
 git add -A
 git commit -m "feat(<slug>): 上线 <产品名> vX.Y.Z 介绍页与下载链接"
 git push origin main
+git push gitee main
 ```
 
 4. **上线验收**：

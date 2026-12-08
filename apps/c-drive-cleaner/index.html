@@ -3,51 +3,302 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C盘空间清理工具 · 开发中</title>
-  <style>
-    :root { --ink: #181A1C; --sub: #5A6368; --blue: #4F7DF3; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #F7F8F7; color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 24px;
-    }
-    .card {
-      max-width: 520px; width: 100%; background: #FFFFFF; border: 1px solid #E6E8E5;
-      border-radius: 18px; padding: 32px 30px; text-align: center;
-    }
-    .icon {
-      width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 14px; background: #EDF3FF;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pill {
-      display: inline-block; padding: 3px 10px; border-radius: 6px; background: #F1F3F1; color: #555E63;
-      font-size: 12px; font-weight: 600; margin-bottom: 10px;
-    }
-    h1 { margin: 0 0 10px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-    p { margin: 0 0 22px; font-size: 14.5px; color: var(--sub); line-height: 1.65; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 10px;
-      background: var(--ink); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
-    }
-  </style>
+  <meta name="theme-color" content="#F7F8F7" />
+  <meta name="description" content="扫扫团子 v2.0.1 — 面向 Windows 10/11 的安全 C 盘清理与瘦身工具。4 重红线绝不误删重要文件，支持高速微批回收站与 24 路并发彻底删除、C 盘大文件安全转存 D 盘与空文件夹整理。" />
+  <title>扫扫团子 v2.0.1 — 安全、不误删的 Windows C 盘清理工具</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='8' y1='8' x2='56' y2='56' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14l3.6 10.4L46 28l-10.4 3.6L32 42l-3.6-10.4L18 28l10.4-3.6L32 14z' fill='%23fff'/%3E%3Ccircle cx='46' cy='46' r='4' fill='%23BAE6FD'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <main class="card">
-    <div class="icon">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4F7DF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="18" height="14" rx="3"/>
-        <path d="M3 14h18"/>
-        <circle cx="16.5" cy="16.5" r="1" fill="#4F7DF3" stroke="none"/>
-        <path d="M7.5 9.5h5"/>
-      </svg>
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-lockup">
+        <a href="../../" class="back-hub-pill" title="返回软件列表">← 软件列表</a>
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" fill="currentColor" stroke="none"/>
+            <circle cx="18.5" cy="18.5" r="1.8" fill="currentColor" stroke="none" opacity="0.72"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">扫扫团子 <span class="version-pill">v2.0.1</span></div>
+          <div class="brand-sub">Windows C 盘安全清理工具 · 无广告</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" id="btn-top-scan">试一下扫描清理</button>
+        <button type="button" class="btn-ghost" id="btn-top-theme">切换浅 / 深主题</button>
+        <a href="#download-section" class="btn-ink">下载安装包</a>
+      </div>
     </div>
-    <span class="pill">Windows · 开发中</span>
-    <h1>C盘空间清理工具</h1>
-    <p>
-      正在开发中的 Windows 轻量 C 盘清理工具，无弹窗广告、不常驻后台。<br />
-      完成后会直接在这里更新介绍并提供安装包下载。
-    </p>
-    <a class="btn" href="../../">← 返回软件列表</a>
+  </header>
+
+  <!-- 主展示区：左侧真诚介绍 + 右侧 1:1 可交互桌面窗口模拟器 -->
+  <main class="page-main">
+    <section class="hero-stage">
+      <div class="hero-copy">
+        <div class="meta-kicker">Windows 10 / 11 64 位 · v2.0.1 · 本地离线运行</div>
+        <h1 class="hero-title">
+          扫清 C 盘冗余缓存，<br />
+          绝不误碰重要文件。
+        </h1>
+        <p class="hero-desc">
+          自己平时用的一款 Windows 桌面 C 盘清理与瘦身工具。没有弹窗广告，也不在后台偷偷常驻。只扫描明确安全的临时缓存，同时提供 C 盘大文件安全转存 D 盘和空文件夹整理。右侧窗口可以直接点开体验主要操作流程。
+        </p>
+
+        <div class="guard-banner" role="note" aria-label="安全机制说明">
+          <div class="guard-row">
+            <span class="guard-tag tag-safe">4 重红线保护</span>
+            <span class="guard-text"><strong>系统目录、程序本体、文档桌面与浏览器登录态</strong> 全盘硬拦截，只读扫描绝不误伤</span>
+          </div>
+          <div class="guard-row">
+            <span class="guard-tag tag-blue">回收站 / 直删双选</span>
+            <span class="guard-text">支持 <strong>120 项微批高速移入回收站</strong>（随时可还原）与 <strong>24 路并发彻底删除</strong> 自由选择</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#download-section" class="btn-ink btn-lg">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            下载安装包 (96.9 MB)
+          </a>
+          <button type="button" class="btn-soft btn-lg" id="btn-hero-scan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            开始模拟扫描
+          </button>
+          <button type="button" class="btn-soft btn-lg" id="btn-hero-theme">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            切换云境 / 黑曜主题
+          </button>
+        </div>
+      </div>
+
+      <!-- 右侧可交互桌面预览器 -->
+      <section class="desktop-showcase" id="preview-stage" aria-label="扫扫团子桌面界面交互演示">
+        <div class="showcase-toolbar">
+          <span class="toolbar-hint">下方软件窗口可直接点击交互</span>
+          <div class="toolbar-right">
+            <span class="theme-indicator" id="theme-indicator">云境极光 · 浅色</span>
+            <button type="button" class="toolbar-reset" id="btn-reset-demo">重置演示</button>
+          </div>
+        </div>
+
+        <div class="app-window" id="sim-window" data-theme="frost">
+          <!-- 模拟软件顶栏 -->
+          <div class="win-titlebar">
+            <div class="win-brand">
+              <span class="win-app-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="#fff"><path d="M12 2l2.1 6.1L20 10l-5.9 1.9L12 18l-2.1-6.1L4 10l5.9-1.9L12 2z"/></svg>
+              </span>
+              <strong>扫扫团子</strong>
+            </div>
+
+            <nav class="win-mode-tabs" aria-label="功能模式切换">
+              <button type="button" class="mode-tab active" data-mode="cache">临时缓存</button>
+              <button type="button" class="mode-tab" data-mode="large">C 盘瘦身</button>
+              <button type="button" class="mode-tab" data-mode="empty">空文件夹</button>
+            </nav>
+
+            <div class="win-controls">
+              <button type="button" class="win-icon-btn" id="sim-theme-btn" title="切换云境浅色 / 黑曜深色" aria-label="切换主题">
+                <svg id="sim-theme-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </button>
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+
+          <!-- 模拟软件主体 -->
+          <div class="win-body">
+            <!-- 左侧伴侣舱 -->
+            <aside class="sim-sidebar">
+              <div class="char-header">
+                <div class="char-name-wrap">
+                  <strong id="sim-char-name">星澈 · 清理特工</strong>
+                  <span class="char-dot"></span>
+                </div>
+                <span class="char-status-pill" id="sim-status-pill">待机中</span>
+              </div>
+
+              <div class="char-speech" id="sim-speech">
+                我是星澈。点下方「开始扫描」，我帮你排查安全白名单里的旧临时缓存，绝不误碰重要文件。
+              </div>
+
+              <div class="char-stage">
+                <img class="char-sprite" id="sim-char-img" src="./assets/xingche-idle.png" alt="扫扫团子原创角色星澈" />
+                <div class="char-aura" aria-hidden="true"></div>
+              </div>
+
+              <button type="button" class="sim-primary-btn" id="sim-action-btn">开始扫描</button>
+
+              <div class="char-footer">
+                <div class="char-switcher" role="group" aria-label="切换搭档角色">
+                  <button type="button" class="char-pill active" data-char="xingche">星澈</button>
+                  <button type="button" class="char-pill" data-char="mochuan">墨川</button>
+                </div>
+                <span class="sim-safe-note">只读排查</span>
+              </div>
+            </aside>
+
+            <!-- 右侧主工作台 -->
+            <div class="sim-workspace" id="sim-workspace">
+              <!-- 由 app.js 动态渲染当前模式视图 -->
+            </div>
+          </div>
+
+          <!-- 模拟内部弹窗层（选择清理方式 / 操作结果提示） -->
+          <div class="sim-modal-backdrop" id="sim-modal-backdrop" hidden>
+            <div class="sim-modal" id="sim-modal" role="dialog" aria-modal="true"></div>
+          </div>
+        </div>
+
+        <p class="demo-disclaimer">
+          上方为浏览器离线模拟演示，不会读取您的本机硬盘；真实扫描、资源管理器实景桌宠与 3D 热舞请下载 Windows 客户端体验。
+        </p>
+      </section>
+    </section>
+
+    <!-- 四大核心能力卡片 -->
+    <section class="section-block" aria-labelledby="features-heading">
+      <div class="section-head">
+        <h2 id="features-heading">平时清理 C 盘，最省心的几个设计</h2>
+        <p>不做吓唬人的“红字恐吓评分”，只把真正安全、实用的清理步骤做到透明可控。</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>4 重红线，只扫白名单</h3>
+          <p>硬编码拦截 Windows 系统目录、Program Files、个人文档/桌面以及浏览器密码和登录态；仅扫描 7 类确认可再生的临时缓存，所有清单清理前均可逐项核对。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>回收站与直删双速引擎</h3>
+          <p>清理前可自由选择：常规推荐走 120 项微批引擎高速移入 Windows 回收站，随时可无损还原；遇到上万个零碎缓存文件，也可一键切换 24 路并发彻底删除。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-mint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6"/><path d="M9 14l3-3 3 3"/></svg>
+          </div>
+          <h3>C 盘大文件安全转存 D 盘</h3>
+          <p>自动找出 C 盘下载、视频、桌面等目录里的大体积文件与高占用软件排行。转存时严格执行「流式复制到 D 盘 → 校验字节一致 → 原文件进回收站」，杜绝剪切中断丢数据。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+          </div>
+          <h3>双主题与桌面陪伴动画</h3>
+          <p>内置「云境极光」浅色与「黑曜霓虹」深色主题，搭配星澈、墨川两位原创搭档。扫描时支持资源管理器定位查看真实垃圾目录，清理中还能欣赏 3D 舞者助兴彩蛋。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 实机界面一览 -->
+    <section class="section-block" aria-labelledby="gallery-heading">
+      <div class="section-head">
+        <h2 id="gallery-heading">Windows 实机界面截图</h2>
+        <p>以下均为 v2.0.1 客户端真实运行画面，点击任意截图可查看大图。</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="shot-card" data-full="./assets/shot-frost-home.jpg" data-caption="云境极光浅色模式 · C 盘状态仪表盘与 7 类安全白名单">
+          <div class="shot-frame">
+            <img src="./assets/shot-frost-home.jpg" alt="扫扫团子云境极光浅色界面截图" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>云境极光 · 浅色主界面</strong>
+            <span>环形磁盘状态仪表盘与白名单安全分类</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" data-full="./assets/shot-obsidian-home.jpg" data-caption="黑曜霓虹深色模式 · 夜间长时间使用更护眼">
+          <div class="shot-frame">
+            <img src="./assets/shot-obsidian-home.jpg" alt="扫扫团子黑曜霓虹深色界面截图" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>黑曜霓虹 · 深色护眼模式</strong>
+            <span>顶栏一键切换，低眩光柔和层次</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" data-full="./assets/shot-obsidian-large.jpg" data-caption="C 盘瘦身工作台 · 三步防丢跨盘转存与高占用软件排行">
+          <div class="shot-frame">
+            <img src="./assets/shot-obsidian-large.jpg" alt="扫扫团子 C 盘大文件转存界面截图" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>C 盘瘦身 · 大文件安全转存</strong>
+            <span>支持按体积筛选并校验转存到 D 盘</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 底部下载区 -->
+    <section class="download-section" id="download-section">
+      <div class="download-card">
+        <div class="download-left">
+          <div class="download-pill-row">
+            <span class="dl-tag primary">v2.0.1 正式版</span>
+            <span class="dl-tag tag-mint">Windows 10 / 11 64 位</span>
+            <span class="dl-tag tag-blue">4 重红线 · 可还原</span>
+            <span class="dl-tag">96.9 MB</span>
+          </div>
+          <h2 class="download-title">下载扫扫团子 v2.0.1</h2>
+          <p class="download-desc">
+            标准一键安装包，安装时可以自由选择安装到 D 盘，不占 C 盘空间；不捆绑其他软件，关闭即完全退出。
+          </p>
+          <ul class="download-highlights">
+            <li>支持临时缓存清理、C 盘大文件安全转存 D 盘、C 盘高占用软件排行与空文件夹整理</li>
+            <li>所有清理默认先进 Windows 回收站，亦支持按需切换 24 路并发彻底删除</li>
+            <li>完全离线运行，不收集任何个人文件目录信息，无广告、无会员限制</li>
+          </ul>
+        </div>
+
+        <div class="download-right">
+          <a
+            class="btn-download-main"
+            id="btn-exe-download"
+            href="https://github.com/qazmlp369/my-products-site/releases/download/c-drive-cleaner-v2.0.1/c-drive-cleaner-v2.0.1-setup.exe"
+            download="c-drive-cleaner-v2.0.1-setup.exe"
+          >
+            <span class="dl-btn-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+            <span class="dl-btn-copy">
+              <strong>下载 Windows 安装包 (.exe)</strong>
+              <small>v2.0.1 · 96.9 MB · GitHub 直链</small>
+            </span>
+          </a>
+
+          <div class="install-tip">
+            <strong>首次安装提示：</strong>个人开发工具未购买商业代码签名，若 Windows 弹出蓝色 SmartScreen 提示，点 <strong>「更多信息」→「仍要运行」</strong> 即可正常安装，安装目录建议直接选到 D 盘。
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>扫扫团子 v2.0.1 · 遇到问题或有建议欢迎加微信交流：XPv9010</p>
+  </footer>
+
+  <!-- 实机截图灯箱 -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
 </body>
 </html>
