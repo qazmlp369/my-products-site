@@ -3,67 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#F7F8F7" />
-  <meta name="description" content="XP 的软件主页 — 收录日常账本、C盘空间清理工具等无广告小工具，提供演示与直链下载。" />
-  <title>XP 的软件主页</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231B1D21'/%3E%3Crect x='14' y='14' width='16' height='16' rx='5' fill='%235AD4B3'/%3E%3Crect x='34' y='14' width='16' height='16' rx='5' fill='%239C83F6'/%3E%3Crect x='14' y='34' width='16' height='16' rx='5' fill='%23F8C35C'/%3E%3Ccircle cx='42' cy='42' r='8' fill='%23F37D87'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="description" content="XP Studio — 独立开发的 Android、Windows 与 Web 原创小工具。无广告、无会员套路，包含日常账本、扫扫团子 C 盘清理与拾光礼匣。" />
+  <title>XP Studio · 原创软件作品</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232C2C2E'/%3E%3Cstop offset='1' stop-color='%23111113'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 21l11 11-11 11M34 21h7.5a6.5 6.5 0 0 1 0 13H34V21Zm0 13v9' stroke='%23FFFFFF' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="bg-canvas" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-
-  <header class="top-nav">
-    <div class="top-nav-inner">
-      <a href="./" class="brand">
-        <span class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="3" width="8" height="8" rx="2.5" fill="#5AD4B3"/>
-            <rect x="13" y="3" width="8" height="8" rx="2.5" fill="#9C83F6"/>
-            <rect x="3" y="13" width="8" height="8" rx="2.5" fill="#F8C35C"/>
-            <circle cx="17" cy="17" r="4" fill="#F37D87"/>
+  <!-- 顶部极简高定毛玻璃导航栏 -->
+  <header class="site-nav" id="site-nav">
+    <div class="site-nav-inner">
+      <a href="./" class="brand" aria-label="XP Studio 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="11" fill="url(#xpMarkGrad)" />
+            <rect x="0.6" y="0.6" width="38.8" height="38.8" rx="10.4" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+            <path d="M11.5 14L18.5 20L11.5 26" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21.5 26V14H26C28.3 14 29.8 15.4 29.8 17.6C29.8 19.8 28.3 21.2 26 21.2H21.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="xpMarkGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2E2E32" />
+                <stop offset="1" stop-color="#121214" />
+              </linearGradient>
+            </defs>
           </svg>
         </span>
-        <span>
-          <strong id="studio-name">XP 的软件页</strong>
-          <small id="studio-sub">平时自己做的一些小工具</small>
+        <span class="brand-text">
+          <strong id="studio-name">XP Studio</strong>
         </span>
       </a>
-      <div class="nav-right">
-        <span class="stat-pill" id="product-count-pill">2 款产品</span>
-        <button type="button" class="wechat-btn" id="btn-copy-wx">微信交流：XPv9010</button>
+
+      <nav class="nav-links" id="nav-links" aria-label="作品直达"></nav>
+
+      <div class="nav-actions">
+        <span class="nav-count" id="product-count-pill">3 款作品</span>
+        <button type="button" class="nav-contact-btn" id="btn-copy-wx" title="点击复制微信号">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="wx-btn-label">微信交流</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-kicker">Android / Windows 个人作品</div>
-      <h1>
-        自己写的一些小工具，<br />
-        顺手、干净、没有广告。
-      </h1>
-      <p class="hero-lead">
-        这里放着我平时开发的软件，没有推广弹窗，也没有会员套路。点开可以直接看演示或下载安装包。
-      </p>
+  <main>
+    <!-- Apple 风格居中大留白 Hero 舞台 -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <p class="hero-eyebrow" id="studio-sub">XP STUDIO · 原创实用软件</p>
+        <h1 class="hero-headline">
+          顺手、干净，<br />
+          不打扰你的日常工具。
+        </h1>
+        <p class="hero-copy">
+          独立开发的 Android、Windows 与 Web 原创作品。无开屏广告，无会员套路，打开即可在线体验或直接下载。
+        </p>
 
-      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="按平台筛选产品">
-        <button type="button" class="filter-btn active" data-platform="all">全部</button>
-        <button type="button" class="filter-btn" data-platform="Android">Android</button>
-        <button type="button" class="filter-btn" data-platform="Windows">Windows</button>
-        <button type="button" class="filter-btn" data-platform="Web">Web</button>
+        <!-- 物理滑动分段控制器 -->
+        <div class="segmented-wrap">
+          <div class="segmented-control" id="filter-bar" role="tablist" aria-label="按平台筛选作品">
+            <span class="segmented-indicator" id="segmented-indicator" aria-hidden="true"></span>
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-platform="all">全部作品</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="Android">Android</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="Windows">Windows</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="Web">Web</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="product-grid" id="product-grid" aria-live="polite"></section>
+    <!-- 作品陈列舞台（全宽主打大舞台 + 精密双栏 Bento 网格） -->
+    <section class="showcase-section">
+      <div class="showcase-inner" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 极简理念条（Apple 式 3 列无框精简背书） -->
+    <section class="principles-section">
+      <div class="principles-inner">
+        <div class="principle-item reveal">
+          <div class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>本地优先，数据由你掌控</h3>
+          <p>离线识账、本地扫描与端到端加密均在你的设备完成，不上传无关隐私。</p>
+        </div>
+        <div class="principle-item reveal">
+          <div class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+          </div>
+          <h3>零广告，零会员墙</h3>
+          <p>没有开屏倒计时、没有诱导订阅弹窗，也没有悄悄常驻后台的冗余进程。</p>
+        </div>
+        <div class="principle-item reveal">
+          <div class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </div>
+          <h3>持续打磨，直链即用</h3>
+          <p>真实日常自用驱动迭代，支持国内免登录高速直链与客户端内一键更新。</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <p>遇到问题或有功能建议，欢迎加微信交流：<strong id="footer-wx">XPv9010</strong></p>
+  <!-- 极简页脚 -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-note">
+        本页收录的所有作品均由个人独立开发与维护。遇到使用问题或有新想法，欢迎通过微信 <button type="button" class="inline-copy-btn" id="footer-wx-btn"><span id="footer-wx">XPv9010</span></button> 交流反馈。
+      </div>
+      <div class="footer-bottom">
+        <span>XP Studio</span>
+        <span class="footer-sep">·</span>
+        <span>GitHub Pages 静态托管</span>
+      </div>
+    </div>
   </footer>
+
+  <!-- Apple 风格 Quick Look 快速详情浮层 -->
+  <div class="ql-backdrop" id="ql-backdrop" aria-hidden="true">
+    <div class="ql-dialog" id="ql-dialog" role="dialog" aria-modal="true" aria-labelledby="ql-title"></div>
+  </div>
+
+  <!-- 底部浮层 Toast -->
+  <div class="apple-toast" id="apple-toast" role="status" aria-live="polite"></div>
 
   <script src="./app.js"></script>
 </body>
