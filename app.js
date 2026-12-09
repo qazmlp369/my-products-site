@@ -161,32 +161,75 @@
     if (p.id === 'daily-tally') {
       return `
         <a class="visual-tally-link" href="${escapeHtml(p.entryUrl)}" aria-label="打开日常账本在线交互体验">
-          <div class="mock-phone">
-            <div class="mock-notch" aria-hidden="true"></div>
-            <div class="mock-popup">
-              <div class="mock-popup-top">
-                <span>轻记已自动入账 · 支付宝碰一下</span>
-                <span>立减已修正</span>
+          <div class="iphone-shell">
+            <span class="iphone-btn-side left-1" aria-hidden="true"></span>
+            <span class="iphone-btn-side left-2" aria-hidden="true"></span>
+            <span class="iphone-btn-side right-1" aria-hidden="true"></span>
+            <div class="iphone-screen">
+              <div class="iphone-statusbar" aria-hidden="true">
+                <span class="sb-time">14:28</span>
+                <span class="sb-island"></span>
+                <span class="sb-icons">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2.2" height="4" rx="0.8"/><rect x="3.5" y="4.2" width="2.2" height="5.8" rx="0.8"/><rect x="7" y="2.2" width="2.2" height="7.8" rx="0.8"/><rect x="10.5" y="0" width="2.2" height="10" rx="0.8"/></svg>
+                  <svg width="18" height="10" viewBox="0 0 18 10" fill="none"><rect x="0.6" y="1" width="14.2" height="8" rx="2.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.2" y="2.6" width="10.4" height="4.8" rx="1" fill="currentColor"/><path d="M16.2 3.4v3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                </span>
               </div>
-              <div class="mock-popup-row">
-                <div>
-                  <div class="mock-popup-title">日用 · 校园超市</div>
-                  <div class="mock-popup-sub">4.5 秒自动收起 · 支持一键撤销</div>
+
+              <div class="tally-toast-banner">
+                <div class="tally-toast-top">
+                  <span class="tally-toast-source"><i class="live-dot"></i>支付宝碰一下 · 自动入账</span>
+                  <span class="tally-toast-tag">立减修正</span>
                 </div>
-                <div class="mock-popup-amt">-¥4.85</div>
+                <div class="tally-toast-main">
+                  <div class="tally-toast-merchant">
+                    <strong>校园超市</strong>
+                    <span>日用百货 · 刚刚</span>
+                  </div>
+                  <div class="tally-toast-price">-¥4.85</div>
+                </div>
               </div>
-            </div>
-            <div class="mock-summary-card">
-              <div class="mock-sum-label">本月累计支出</div>
-              <div class="mock-sum-val">¥757.70</div>
-              <div class="mock-beads" aria-hidden="true">
-                <span class="mock-bead" style="background:#9C83F6">3</span>
-                <span class="mock-bead" style="background:#F5A25D">4</span>
-                <span class="mock-bead" style="background:#F6C344">5</span>
-                <span class="mock-bead" style="background:#8AD856">6</span>
-                <span class="mock-bead" style="background:#56CEB2">7</span>
-                <span class="mock-bead" style="background:#9681F5">8</span>
-                <span class="mock-bead today" style="background:#F37186">9</span>
+
+              <div class="tally-ledger-card">
+                <div class="tally-ledger-head">
+                  <span>12月支出</span>
+                  <span class="tally-ledger-book">默认账本</span>
+                </div>
+                <div class="tally-ledger-total">¥757.70</div>
+                <div class="tally-budget-track" aria-hidden="true">
+                  <span class="tally-budget-fill"></span>
+                </div>
+                <div class="tally-budget-meta">
+                  <span>预算 ¥2,000</span>
+                  <span>剩余 62%</span>
+                </div>
+              </div>
+
+              <div class="tally-feed-card">
+                <div class="tally-feed-head">今天</div>
+                <div class="tally-feed-row">
+                  <span class="feed-dot" style="background:#10B981"></span>
+                  <div class="feed-info">
+                    <strong>校园超市</strong>
+                    <span>日用 · 11:58</span>
+                  </div>
+                  <span class="feed-amt">-4.85</span>
+                </div>
+                <div class="tally-feed-row">
+                  <span class="feed-dot" style="background:#F59E0B"></span>
+                  <div class="feed-info">
+                    <strong>瑞幸咖啡</strong>
+                    <span>饮品 · 09:16</span>
+                  </div>
+                  <span class="feed-amt">-9.90</span>
+                </div>
+                <div class="tally-feed-row">
+                  <span class="feed-dot" style="background:#3B82F6"></span>
+                  <div class="feed-info">
+                    <strong>地铁出行</strong>
+                    <span>交通 · 08:32</span>
+                  </div>
+                  <span class="feed-amt">-4.00</span>
+                </div>
               </div>
             </div>
           </div>
@@ -406,6 +449,9 @@
 
       return `
         <article class="stage-card ${isFeatured ? 'featured' : ''} reveal" id="card-${escapeHtml(p.id)}" data-product-id="${escapeHtml(p.id)}">
+          <button type="button" class="quicklook-trigger" data-quicklook="${escapeHtml(p.id)}" title="查看功能详情" aria-label="查看 ${escapeHtml(p.name)} 功能详情">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
           <div class="stage-body">
             <div class="app-icon-row">
               <div class="app-icon-left">
@@ -415,9 +461,6 @@
                   <span class="plat-badge">${escapeHtml(platforms)}</span>
                 </div>
               </div>
-              <button type="button" class="quicklook-trigger" data-quicklook="${escapeHtml(p.id)}" title="查看功能详情" aria-label="查看 ${escapeHtml(p.name)} 功能详情">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              </button>
             </div>
 
             <h2 class="stage-title">${escapeHtml(p.name)}</h2>
