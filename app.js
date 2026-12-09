@@ -4,15 +4,15 @@
   // 兜底数据（当直接双击本地 index.html 走 file:// 协议无法 fetch 时自动生效）
   const FALLBACK_MANIFEST = {
     studio: {
-      name: 'XP 的软件页',
-      subtitle: '平时自己做的一些小工具',
+      name: 'XP Studio',
+      subtitle: 'XP STUDIO · 原创实用软件',
       wechat: 'XPv9010',
     },
     products: [
       {
         id: 'daily-tally',
         name: '日常账本',
-        version: 'v1.3.1',
+        version: 'v1.3.2',
         status: 'live',
         platforms: ['Android'],
         accent: '#24A683',
@@ -23,16 +23,16 @@
           { text: '无感记账：小米 / vivo / OPPO', tone: 'mint' },
           { text: '荣耀：仅支持手动截屏记账', tone: 'warn' },
         ],
-        summary: '平时自用的安卓记账软件，无广告无会员。小米、vivo、OPPO 实测支持微信与支付宝无感自动记账（已修复支付宝碰一下立减重复入账）；荣耀支持手动截屏单图多笔与多图离线识账。已开启代码混淆瘦身至 24.3 MB，支持 App 内检查更新覆盖安装。',
+        summary: '平时自用的安卓记账软件，无广告无会员。小米、vivo、OPPO 实测支持微信与支付宝无感自动记账（已修复支付宝碰一下立减重复入账）；荣耀支持手动截屏单图多笔与多图离线识账。已开启代码混淆瘦身至 24.3 MB，支持 App 内检查更新直装覆盖。',
         highlights: [
           '无感自动记账：小米 / 红米、vivo、OPPO 实测可用（立减自动修正实付）',
           '荣耀暂不支持无感记账，支持手动截屏与选图离线识账',
-          '支持 App 内检查更新（启动检测 + 关于页一键覆盖安装）',
+          '支持 App 内检查更新，已下载安装包自动缓存校验直装不重复耗流量',
           '正式签名 + R8 混淆瘦身至 24.3 MB · 免费云同步 · 无广告',
         ],
         entryUrl: './apps/daily-tally/',
-        entryLabel: '查看演示与介绍',
-        downloadUrl: 'https://mhwedkyksbdryvljljoc.supabase.co/storage/v1/object/public/releases/daily-tally-v1.3.1.apk?download=daily-tally-v1.3.1.apk',
+        entryLabel: '在线交互体验',
+        downloadUrl: 'https://mhwedkyksbdryvljljoc.supabase.co/storage/v1/object/public/releases/daily-tally-v1.3.2.apk?download=daily-tally-v1.3.2.apk',
         downloadLabel: '国内免登录下载 (24.3 MB)',
         updatedAt: '2026-12-09',
       },
@@ -86,52 +86,13 @@
           'AES-GCM 256-bit 端到端加密封存，最多保存 3 天到期自动删除保护隐私',
         ],
         entryUrl: './apps/birthday-card/',
-        entryLabel: '立即在线制作 / 打开展厅',
+        entryLabel: '立即在线制作',
         downloadUrl: '',
-        downloadLabel: '网页版打开即用（安卓版持续优化中）',
+        downloadLabel: '网页版打开即用',
         updatedAt: '2026-12-08',
       },
     ],
   };
-
-  function productIconSvg(kind, accent = '#24A683') {
-    if (kind === 'tally') {
-      return `
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="hubTallyG" x1="20" y1="10" x2="80" y2="90" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#76E4C5"/>
-              <stop offset="100%" stop-color="#4CC6A3"/>
-            </linearGradient>
-          </defs>
-          <path d="M50 14C31 14 18 33 18 57c0 18 12 29 32 29s32-11 32-29C82 33 69 14 50 14Z" fill="url(#hubTallyG)"/>
-          <circle cx="38" cy="48" r="4.5" fill="#1B1D21"/>
-          <circle cx="62" cy="48" r="4.5" fill="#1B1D21"/>
-          <circle cx="75" cy="75" r="16" fill="#1B1D21"/>
-          <text x="75" y="81" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800" font-family="sans-serif">¥</text>
-        </svg>
-      `;
-    }
-    if (kind === 'cleaner') {
-      return `
-        <svg viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="3"/>
-          <path d="M3 14h18"/>
-          <circle cx="16.5" cy="16.5" r="1" fill="${accent}" stroke="none"/>
-          <path d="M7.5 9.5h5"/>
-          <path d="M15.5 8l1 1.5L18 8"/>
-        </svg>
-      `;
-    }
-    return `
-      <svg viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="4" y="4" width="7" height="7" rx="2"/>
-        <rect x="13" y="4" width="7" height="7" rx="2"/>
-        <rect x="4" y="13" width="7" height="7" rx="2"/>
-        <circle cx="16.5" cy="16.5" r="3.5"/>
-      </svg>
-    `;
-  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -141,101 +102,402 @@
       .replace(/"/g, '&quot;');
   }
 
+  /** 高定 Squircle 应用图标（为每款产品提供精致矢量，支持自定义 iconPath） */
+  function renderAppIcon(p) {
+    if (p.iconPath) {
+      return `<img src="${escapeHtml(p.iconPath)}" alt="" />`;
+    }
+    if (p.icon === 'tally') {
+      return `
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="tallyBg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EFFBF5"/>
+              <stop offset="100%" stop-color="#DAF4E7"/>
+            </linearGradient>
+            <linearGradient id="tallyBody" x1="20" y1="14" x2="80" y2="86" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6CE0BE"/>
+              <stop offset="100%" stop-color="#36B893"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#tallyBg)"/>
+          <path d="M50 18C33 18 20 35 20 57c0 17 11 27 30 27s30-10 30-27C80 35 67 18 50 18Z" fill="url(#tallyBody)"/>
+          <circle cx="39" cy="49" r="4.2" fill="#1B1D21"/>
+          <circle cx="61" cy="49" r="4.2" fill="#1B1D21"/>
+          <path d="M44 59c2.2 2.4 9.8 2.4 12 0" stroke="#1B1D21" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <circle cx="74" cy="74" r="15" fill="#1D1D1F"/>
+          <text x="74" y="80" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" font-family="sans-serif">¥</text>
+        </svg>
+      `;
+    }
+    if (p.icon === 'cleaner') {
+      return `
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="cleanerBg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#0EA5E9"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#cleanerBg)"/>
+          <path d="M50 22l6.2 17.8L74 46l-17.8 6.2L50 70l-6.2-17.8L26 46l17.8-6.2L50 22Z" fill="#FFFFFF"/>
+          <circle cx="71" cy="71" r="6" fill="#BAE6FD"/>
+        </svg>
+      `;
+    }
+    return `
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" fill="#1D1D1F"/>
+        <rect x="24" y="24" width="22" height="22" rx="6" fill="#FFFFFF"/>
+        <rect x="54" y="24" width="22" height="22" rx="6" fill="rgba(255,255,255,0.45)"/>
+        <rect x="24" y="54" width="22" height="22" rx="6" fill="rgba(255,255,255,0.45)"/>
+        <circle cx="65" cy="65" r="11" fill="#FFFFFF"/>
+      </svg>
+    `;
+  }
+
+  /** 为每款产品渲染专属 Apple 风格视觉陈列舞台 */
+  function renderProductStage(p) {
+    if (p.id === 'daily-tally') {
+      return `
+        <a class="visual-tally-link" href="${escapeHtml(p.entryUrl)}" aria-label="打开日常账本在线交互体验">
+          <div class="mock-phone">
+            <div class="mock-notch" aria-hidden="true"></div>
+            <div class="mock-popup">
+              <div class="mock-popup-top">
+                <span>轻记已自动入账 · 支付宝碰一下</span>
+                <span>立减已修正</span>
+              </div>
+              <div class="mock-popup-row">
+                <div>
+                  <div class="mock-popup-title">日用 · 校园超市</div>
+                  <div class="mock-popup-sub">4.5 秒自动收起 · 支持一键撤销</div>
+                </div>
+                <div class="mock-popup-amt">-¥4.85</div>
+              </div>
+            </div>
+            <div class="mock-summary-card">
+              <div class="mock-sum-label">本月累计支出</div>
+              <div class="mock-sum-val">¥757.70</div>
+              <div class="mock-beads" aria-hidden="true">
+                <span class="mock-bead" style="background:#9C83F6">3</span>
+                <span class="mock-bead" style="background:#F5A25D">4</span>
+                <span class="mock-bead" style="background:#F6C344">5</span>
+                <span class="mock-bead" style="background:#8AD856">6</span>
+                <span class="mock-bead" style="background:#56CEB2">7</span>
+                <span class="mock-bead" style="background:#9681F5">8</span>
+                <span class="mock-bead today" style="background:#F37186">9</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    if (p.id === 'c-drive-cleaner') {
+      return `
+        <div class="mock-desktop-wrap" data-cleaner-preview>
+          <div class="mock-desktop-bar">
+            <span class="win-dots" aria-hidden="true">
+              <i style="background:#FF5F56"></i>
+              <i style="background:#FFBD2E"></i>
+              <i style="background:#27C93F"></i>
+            </span>
+            <button type="button" class="theme-toggle-chip" data-toggle-cleaner-theme>切换黑曜深色</button>
+          </div>
+          <a href="${escapeHtml(p.entryUrl)}" class="mock-desktop-shots" style="display:block;" aria-label="查看扫扫团子桌面预览">
+            <img src="./apps/c-drive-cleaner/assets/shot-frost-home.jpg" alt="扫扫团子云境浅色界面" loading="lazy" />
+            <img class="shot-dark" src="./apps/c-drive-cleaner/assets/shot-obsidian-home.jpg" alt="扫扫团子黑曜深色界面" loading="lazy" />
+          </a>
+        </div>
+      `;
+    }
+
+    if (p.id === 'birthday-card') {
+      return `
+        <a href="${escapeHtml(p.entryUrl)}" class="mock-gallery-stage" style="text-decoration:none;" aria-label="进入拾光礼匣 3D 生日小展厅">
+          <div class="gallery-card-stack">
+            <div class="gallery-polaroid back-left" aria-hidden="true"></div>
+            <div class="gallery-polaroid back-right" aria-hidden="true"></div>
+            <div class="gallery-polaroid front">
+              <div class="gallery-front-top">
+                <span>GALLERY · 3D</span>
+                <span>AES-256</span>
+              </div>
+              <div class="gallery-front-center">
+                <img src="./apps/birthday-card/icon.svg" alt="" />
+                <div>
+                  <div class="gallery-front-title">拾光礼匣</div>
+                  <div class="gallery-front-sub">360° 照片墙 · 吹蜡烛 · 双向回信</div>
+                </div>
+              </div>
+              <div class="gallery-front-bar">
+                <span>手工棉纸风展厅</span>
+                <span>3 天后自动销毁</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    // 未来新产品若提供 previewImage 则自动展示视窗图，否则优雅展示核心亮点列表
+    if (p.previewImage) {
+      return `
+        <a href="${escapeHtml(p.entryUrl || '#')}" class="mock-desktop-wrap" style="display:block;text-decoration:none;">
+          <div class="mock-desktop-shots">
+            <img src="${escapeHtml(p.previewImage)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+          </div>
+        </a>
+      `;
+    }
+    const items = (p.highlights || []).slice(0, 3).map((h) => `<li>${escapeHtml(h)}</li>`).join('');
+    return `
+      <div class="mock-generic-stage">
+        <ul>${items}</ul>
+      </div>
+    `;
+  }
+
   let manifest = FALLBACK_MANIFEST;
   let currentPlatform = 'all';
+  let toastTimer = null;
+  let revealObserver = null;
+
+  function showToast(text) {
+    const el = document.getElementById('apple-toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function copyWechat() {
+    const wx = (manifest.studio && manifest.studio.wechat) || 'XPv9010';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(wx).catch(() => {});
+    }
+    showToast(`已复制微信号 ${wx}`);
+  }
+
+  /** 更新分段控制器底层物理滑块位置 */
+  function syncSegmentedIndicator() {
+    const bar = document.getElementById('filter-bar');
+    const indicator = document.getElementById('segmented-indicator');
+    const active = bar && bar.querySelector('.seg-btn.active');
+    if (!bar || !indicator || !active) return;
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+  }
+
+  /** 绑定卡片微光跟踪与滚动入场渐现 */
+  function attachCardInteractions() {
+    if (revealObserver) revealObserver.disconnect();
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+      );
+      reveals.forEach((el) => revealObserver.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('in-view'));
+    }
+
+    document.querySelectorAll('.stage-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  /** 打开 Apple 风格 Quick Look 快速详情浮层 */
+  function openQuickLook(productId) {
+    const p = (manifest.products || []).find((item) => item.id === productId);
+    if (!p) return;
+    const backdrop = document.getElementById('ql-backdrop');
+    const dialog = document.getElementById('ql-dialog');
+    const badges = (p.badges || []).map((b) => {
+      const cls = b.tone === 'mint' ? ' tone-mint' : (b.tone === 'warn' ? ' tone-warn' : '');
+      return `<span class="spec-chip${cls}">${escapeHtml(b.text)}</span>`;
+    }).join('');
+    const highlights = (p.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join('');
+
+    dialog.innerHTML = `
+      <div class="ql-head">
+        <div class="ql-head-left">
+          <div class="squircle-icon" style="background:${escapeHtml(p.softBg || '#F5F5F7')};">${renderAppIcon(p)}</div>
+          <div>
+            <h2 class="ql-title" id="ql-title">${escapeHtml(p.name)}</h2>
+            <p class="ql-sub">${escapeHtml(p.version || '')} · ${(p.platforms || []).map(escapeHtml).join(' / ')}</p>
+          </div>
+        </div>
+        <button type="button" class="ql-close" id="ql-close-btn" aria-label="关闭">×</button>
+      </div>
+      ${badges ? `<div class="spec-chips" style="margin-bottom:14px;">${badges}</div>` : ''}
+      <p class="ql-summary">${escapeHtml(p.summary)}</p>
+      ${highlights ? `<ul class="ql-list">${highlights}</ul>` : ''}
+      <div class="ql-footer">
+        <span class="ql-meta">${p.updatedAt ? `最近更新：${escapeHtml(p.updatedAt)}` : ''}</span>
+        <div class="stage-actions" style="gap:12px;">
+          ${p.entryUrl ? `<a class="apple-btn-primary" href="${escapeHtml(p.entryUrl)}">${escapeHtml(p.entryLabel || '打开页面')}</a>` : ''}
+          ${p.downloadUrl ? `<a class="apple-link-cta" href="${escapeHtml(p.downloadUrl)}">${escapeHtml(p.downloadLabel || '立即下载')}<span class="chev">›</span></a>` : ''}
+        </div>
+      </div>
+    `;
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('ql-close-btn').addEventListener('click', closeQuickLook);
+  }
+
+  function closeQuickLook() {
+    const backdrop = document.getElementById('ql-backdrop');
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function renderNavLinks(allProducts) {
+    const nav = document.getElementById('nav-links');
+    if (!nav) return;
+    nav.innerHTML = allProducts
+      .map((p) => `<a class="nav-link" href="#card-${escapeHtml(p.id)}">${escapeHtml(p.name.split(' · ')[0])}</a>`)
+      .join('');
+  }
 
   function render() {
     const grid = document.getElementById('product-grid');
     const studio = manifest.studio || FALLBACK_MANIFEST.studio;
     const allProducts = Array.isArray(manifest.products) ? manifest.products : [];
 
-    document.getElementById('studio-name').textContent = studio.name || 'XP 产品空间';
-    document.getElementById('studio-sub').textContent = studio.subtitle || '';
-    document.getElementById('product-count-pill').textContent = `${allProducts.length} 款产品`;
+    document.getElementById('studio-name').textContent = 'XP Studio';
+    document.getElementById('product-count-pill').textContent = `${allProducts.length} 款作品`;
     const wx = studio.wechat || 'XPv9010';
-    document.getElementById('btn-copy-wx').textContent = `微信交流：${wx}`;
     document.getElementById('footer-wx').textContent = wx;
+    renderNavLinks(allProducts);
 
     const list = currentPlatform === 'all'
       ? allProducts
       : allProducts.filter((p) => Array.isArray(p.platforms) && p.platforms.includes(currentPlatform));
 
     if (!list.length) {
-      grid.innerHTML = `<div class="empty-state">该平台分类下暂时还没有产品，敬请期待后续更新。</div>`;
+      grid.innerHTML = `<div class="empty-state">该平台分类下暂时还没有作品，敬请期待后续更新。</div>`;
       return;
     }
 
-    grid.innerHTML = list.map((p) => {
-      const isLive = p.status === 'live';
-      const accent = p.accent || '#24A683';
-      const softBg = p.softBg || '#DFF7EF';
-      const iconHtml = p.iconPath
-        ? `<img src="${escapeHtml(p.iconPath)}" alt="" style="width:32px;height:32px;object-fit:contain;" />`
-        : productIconSvg(p.icon, accent);
-      const platforms = (p.platforms || []).map((pl) => `<span class="platform-tag">${escapeHtml(pl)}</span>`).join('');
-      const badges = (p.badges || []).map((b) => {
-        const tone = b.tone === 'mint' ? ' tag-mint' : (b.tone === 'warn' ? ' tag-warn' : '');
-        return `<span class="platform-tag${tone}">${escapeHtml(b.text)}</span>`;
+    grid.innerHTML = list.map((p, index) => {
+      const isFeatured = index === 0;
+      const platforms = (p.platforms || []).join(' · ');
+      const badges = (p.badges || []).slice(0, 2).map((b) => {
+        const cls = b.tone === 'mint' ? ' tone-mint' : (b.tone === 'warn' ? ' tone-warn' : '');
+        return `<span class="spec-chip${cls}">${escapeHtml(b.text)}</span>`;
       }).join('');
-      const highlights = (p.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join('');
 
       return `
-        <article class="product-card" data-product-id="${escapeHtml(p.id)}">
-          <div>
-            <div class="card-head">
-              <div class="card-title-group">
-                <div class="product-icon" style="background:${escapeHtml(softBg)};">${iconHtml}</div>
-                <div>
-                  <h2 class="card-name">${escapeHtml(p.name)}</h2>
-                  <p class="card-tagline">${escapeHtml(p.tagline)}</p>
+        <article class="stage-card ${isFeatured ? 'featured' : ''} reveal" id="card-${escapeHtml(p.id)}" data-product-id="${escapeHtml(p.id)}">
+          <div class="stage-body">
+            <div class="app-icon-row">
+              <div class="app-icon-left">
+                <div class="squircle-icon" style="background:${escapeHtml(p.softBg || '#FFFFFF')};">${renderAppIcon(p)}</div>
+                <div class="meta-pill-stack">
+                  <span class="ver-badge">${escapeHtml(p.version || '已上线')}</span>
+                  <span class="plat-badge">${escapeHtml(platforms)}</span>
                 </div>
               </div>
-              <span class="status-badge ${isLive ? 'live' : 'coming'}">
-                <span class="status-dot"></span>
-                ${isLive ? `已上线 · ${escapeHtml(p.version || '')}` : escapeHtml(p.version || '筹备中')}
-              </span>
+              <button type="button" class="quicklook-trigger" data-quicklook="${escapeHtml(p.id)}" title="查看功能详情" aria-label="查看 ${escapeHtml(p.name)} 功能详情">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
             </div>
 
-            <div class="platform-row">
-              ${platforms}
-              ${p.updatedAt ? `<span class="platform-tag">更新于 ${escapeHtml(p.updatedAt)}</span>` : ''}
-              ${badges}
-            </div>
+            <h2 class="stage-title">${escapeHtml(p.name)}</h2>
+            <p class="stage-tagline">${escapeHtml(p.tagline)}</p>
+            ${badges ? `<div class="spec-chips">${badges}</div>` : ''}
 
-            <p class="card-summary">${escapeHtml(p.summary)}</p>
-            ${highlights ? `<ul class="highlights">${highlights}</ul>` : ''}
+            <div class="stage-actions">
+              ${p.entryUrl ? `<a class="apple-btn-primary" href="${escapeHtml(p.entryUrl)}">${escapeHtml(p.entryLabel || '了解更多')}</a>` : ''}
+              ${p.downloadUrl
+                ? `<a class="apple-link-cta" href="${escapeHtml(p.downloadUrl)}">${escapeHtml(p.downloadLabel || '立即下载')}<span class="chev">›</span></a>`
+                : `<button type="button" class="apple-link-cta" data-quicklook="${escapeHtml(p.id)}">功能亮点<span class="chev">›</span></button>`}
+            </div>
           </div>
 
-          <div class="card-actions">
-            ${p.entryUrl ? `<a class="btn-primary" href="${escapeHtml(p.entryUrl)}">${escapeHtml(p.entryLabel || '查看详情')} →</a>` : ''}
-            ${p.downloadUrl
-              ? `<a class="btn-secondary" href="${escapeHtml(p.downloadUrl)}">${escapeHtml(p.downloadLabel || '立即下载')}</a>`
-              : `<span class="btn-secondary btn-disabled">${escapeHtml(p.downloadLabel || '开发中')}</span>`}
+          <div class="stage-visual">
+            ${renderProductStage(p)}
           </div>
         </article>
       `;
     }).join('');
+
+    attachCardInteractions();
   }
 
   function bindEvents() {
+    // 顶部滚动阴影状态
+    const nav = document.getElementById('site-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 8);
+    }, { passive: true });
+
+    // 分段控制器切换（丝滑淡入淡出 + 弹簧滑块）
     document.getElementById('filter-bar').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
+      const btn = e.target.closest('.seg-btn');
+      if (!btn || btn.dataset.platform === currentPlatform) return;
       currentPlatform = btn.dataset.platform;
-      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      render();
+      document.querySelectorAll('.seg-btn').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      syncSegmentedIndicator();
+
+      const grid = document.getElementById('product-grid');
+      grid.classList.add('switching');
+      setTimeout(() => {
+        render();
+        grid.classList.remove('switching');
+      }, 150);
     });
 
-    const wxBtn = document.getElementById('btn-copy-wx');
-    wxBtn.addEventListener('click', () => {
-      const wx = (manifest.studio && manifest.studio.wechat) || 'XPv9010';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(wx).catch(() => {});
+    window.addEventListener('resize', syncSegmentedIndicator);
+
+    // 卡片内事件委托：Quick Look 与扫扫团子浅/深主题实时预览切换
+    document.getElementById('product-grid').addEventListener('click', (e) => {
+      const qlBtn = e.target.closest('[data-quicklook]');
+      if (qlBtn) {
+        openQuickLook(qlBtn.dataset.quicklook);
+        return;
       }
-      const old = wxBtn.textContent;
-      wxBtn.textContent = `已复制微信：${wx} ✓`;
-      setTimeout(() => (wxBtn.textContent = old), 2000);
+      const themeBtn = e.target.closest('[data-toggle-cleaner-theme]');
+      if (themeBtn) {
+        const wrap = themeBtn.closest('[data-cleaner-preview]');
+        if (!wrap) return;
+        const isDark = wrap.classList.toggle('is-dark');
+        themeBtn.textContent = isDark ? '切换云境浅色' : '切换黑曜深色';
+      }
     });
+
+    // Quick Look 关闭
+    document.getElementById('ql-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'ql-backdrop') closeQuickLook();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeQuickLook();
+    });
+
+    // 复制微信
+    document.getElementById('btn-copy-wx').addEventListener('click', copyWechat);
+    document.getElementById('footer-wx-btn').addEventListener('click', copyWechat);
   }
 
   const SUPABASE_RELEASES_URL = 'https://mhwedkyksbdryvljljoc.supabase.co/rest/v1/app_releases?select=version_name,download_url,created_at&active=eq.true&order=version_code.desc&limit=1';
@@ -279,6 +541,7 @@
       // file:// 本地直接打开时使用内置兜底数据
     }
     render();
+    requestAnimationFrame(syncSegmentedIndicator);
     syncDailyTallyLatestRelease();
   }
 
