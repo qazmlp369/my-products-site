@@ -2104,6 +2104,49 @@
     });
   }
 
+  async function syncLatestReleaseFromSupabase() {
+    try {
+      const resp = await fetch(
+        'https://mhwedkyksbdryvljljoc.supabase.co/rest/v1/app_releases?select=version_name,download_url,backup_url&active=eq.true&order=version_code.desc&limit=1',
+        {
+          headers: { apikey: 'sb_publishable_9unlwIjRpeahxEP7VaqpmQ_pc10ETRc' },
+          cache: 'no-store',
+        },
+      );
+      if (!resp.ok) return;
+      const rows = await resp.json();
+      const latest = Array.isArray(rows) ? rows[0] : null;
+      if (!latest || !latest.version_name || !/^https:\/\//i.test(latest.download_url || '')) return;
+      const ver = String(latest.version_name).trim();
+      const dlUrl = String(latest.download_url).trim();
+      const backupUrl = typeof latest.backup_url === 'string' && /^https:\/\//i.test(latest.backup_url)
+        ? latest.backup_url.trim()
+        : '';
+
+      document.title = `日常账本 ${ver} — 顺手、无广告的安卓记账软件`;
+      document.querySelectorAll('[data-release-version]').forEach((el) => {
+        el.textContent = ver;
+      });
+      const mainBtn = document.getElementById('btn-apk-download');
+      if (mainBtn) {
+        mainBtn.href = dlUrl;
+        mainBtn.setAttribute('download', `daily-tally-${ver}.apk`);
+      }
+      const backupBtn = document.getElementById('btn-apk-backup');
+      if (backupBtn) {
+        if (backupUrl) {
+          backupBtn.href = backupUrl;
+          backupBtn.setAttribute('download', `daily-tally-${ver}.apk`);
+          backupBtn.style.display = '';
+        } else {
+          backupBtn.style.display = 'none';
+        }
+      }
+    } catch (_) {
+      // 网络波动时保留页面静态版本与直链
+    }
+  }
+
   function init() {
     document.getElementById('brand-mascot').innerHTML = mascotSvg('mint');
     hydrateStaticIcons();
@@ -2123,6 +2166,7 @@
 
     bindEvents();
     renderAll();
+    syncLatestReleaseFromSupabase();
   }
 
   init();

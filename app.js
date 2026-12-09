@@ -12,7 +12,7 @@
       {
         id: 'daily-tally',
         name: '日常账本',
-        version: 'v1.3.0',
+        version: 'v1.3.1',
         status: 'live',
         platforms: ['Android'],
         accent: '#24A683',
@@ -23,18 +23,18 @@
           { text: '无感记账：小米 / vivo / OPPO', tone: 'mint' },
           { text: '荣耀：仅支持手动截屏记账', tone: 'warn' },
         ],
-        summary: '平时自用的安卓记账软件，无广告无会员。小米、vivo、OPPO 实测支持微信与支付宝无感自动记账；荣耀支持手动截屏单图多笔与多图离线识账。v1.3.0 已开启代码混淆瘦身至 24.3 MB，支持 App 内检查更新直接覆盖安装。',
+        summary: '平时自用的安卓记账软件，无广告无会员。小米、vivo、OPPO 实测支持微信与支付宝无感自动记账（已修复支付宝碰一下立减重复入账）；荣耀支持手动截屏单图多笔与多图离线识账。已开启代码混淆瘦身至 24.3 MB，支持 App 内检查更新覆盖安装。',
         highlights: [
-          '无感自动记账：小米 / 红米、vivo、OPPO 实测可用',
+          '无感自动记账：小米 / 红米、vivo、OPPO 实测可用（立减自动修正实付）',
           '荣耀暂不支持无感记账，支持手动截屏与选图离线识账',
-          '新增 App 内检查更新（启动检测 + 关于页一键覆盖安装）',
+          '支持 App 内检查更新（启动检测 + 关于页一键覆盖安装）',
           '正式签名 + R8 混淆瘦身至 24.3 MB · 免费云同步 · 无广告',
         ],
         entryUrl: './apps/daily-tally/',
         entryLabel: '查看演示与介绍',
-        downloadUrl: 'https://mhwedkyksbdryvljljoc.supabase.co/storage/v1/object/public/releases/daily-tally-v1.3.0.apk?download=daily-tally-v1.3.0.apk',
+        downloadUrl: 'https://mhwedkyksbdryvljljoc.supabase.co/storage/v1/object/public/releases/daily-tally-v1.3.1.apk?download=daily-tally-v1.3.1.apk',
         downloadLabel: '国内免登录下载 (24.3 MB)',
-        updatedAt: '2026-12-08',
+        updatedAt: '2026-12-09',
       },
       {
         id: 'c-drive-cleaner',
@@ -238,6 +238,33 @@
     });
   }
 
+  const SUPABASE_RELEASES_URL = 'https://mhwedkyksbdryvljljoc.supabase.co/rest/v1/app_releases?select=version_name,download_url,created_at&active=eq.true&order=version_code.desc&limit=1';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9unlwIjRpeahxEP7VaqpmQ_pc10ETRc';
+
+  async function syncDailyTallyLatestRelease() {
+    try {
+      const resp = await fetch(SUPABASE_RELEASES_URL, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+        cache: 'no-store',
+      });
+      if (!resp.ok) return;
+      const rows = await resp.json();
+      const latest = Array.isArray(rows) ? rows[0] : null;
+      if (!latest || !latest.version_name || !latest.download_url) return;
+      if (!/^https:\/\//i.test(latest.download_url)) return;
+      const target = (manifest.products || []).find((p) => p.id === 'daily-tally');
+      if (!target) return;
+      target.version = String(latest.version_name).trim();
+      target.downloadUrl = String(latest.download_url).trim();
+      if (typeof latest.created_at === 'string' && latest.created_at.length >= 10) {
+        target.updatedAt = latest.created_at.slice(0, 10);
+      }
+      render();
+    } catch (_) {
+      // 网络异常时静默使用静态兜底版本
+    }
+  }
+
   async function init() {
     bindEvents();
     try {
@@ -252,6 +279,7 @@
       // file:// 本地直接打开时使用内置兜底数据
     }
     render();
+    syncDailyTallyLatestRelease();
   }
 
   init();
