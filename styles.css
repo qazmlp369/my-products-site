@@ -160,6 +160,17 @@ a {
   transform: scale(0.96);
 }
 
+.nav-support-btn {
+  background: rgba(255, 248, 240, 0.92);
+  border-color: rgba(180, 96, 14, 0.18);
+  color: #7C4410;
+}
+
+.nav-support-btn:hover {
+  background: #FFF3E5;
+  border-color: rgba(180, 96, 14, 0.3);
+}
+
 /* ===== 居中 Hero 大舞台 ===== */
 .hero-section {
   padding: 76px 24px 44px;
@@ -1145,6 +1156,282 @@ a {
   color: var(--text-2);
 }
 
+/* ===== 温和克制的鼓励支持区（Apple Bento 双收款码模块） ===== */
+.support-section {
+  background: var(--bg);
+  border-top: 1px solid var(--hairline-soft);
+  padding: 64px 24px 72px;
+}
+
+.support-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.support-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: center;
+  padding: 40px 42px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #FAFAFC 0%, #F5F5F7 100%);
+  border: 1px solid rgba(0, 0, 0, 0.055);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+}
+
+.support-eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9A5B1F;
+}
+
+.support-title {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.support-desc {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.support-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.support-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: #424245;
+}
+
+.community-box {
+  margin-top: 22px;
+  padding: 15px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.community-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.community-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  letter-spacing: 0.04em;
+}
+
+.community-num {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.community-sub {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.community-copy-btn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 980px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s var(--ease-apple);
+}
+
+.community-copy-btn:hover {
+  background: #333336;
+}
+
+.community-copy-btn:active {
+  transform: scale(0.96);
+}
+
+.support-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.qr-tile {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 22px;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.045);
+  transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple), border-color 0.2s ease;
+}
+
+.qr-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.09);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.qr-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.qr-tile-head strong {
+  font-weight: 700;
+}
+
+.qr-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.qr-wechat .qr-dot {
+  background: #07C160;
+  box-shadow: 0 0 0 3px rgba(7, 193, 96, 0.16);
+}
+
+.qr-alipay .qr-dot {
+  background: #1677FF;
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.16);
+}
+
+.qr-zoom-hint {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 2px 7px;
+  border-radius: 980px;
+  background: var(--surface);
+}
+
+.qr-frame {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.qr-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+.qr-tile-foot {
+  font-size: 11.5px;
+  color: var(--text-3);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 打赏弹窗内部样式（复用 Quick Look 磨砂玻璃弹层） */
+.support-modal-tabs {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 980px;
+  background: var(--surface);
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.support-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 18px;
+  border-radius: 980px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.support-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.support-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.support-modal-qr {
+  width: min(300px, 76vw);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+  background: #FFFFFF;
+}
+
+.support-modal-qr img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.support-modal-caption {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
 /* ===== 极简页脚 ===== */
 .site-footer {
   background: var(--surface);
@@ -1413,9 +1700,51 @@ a {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+
+  .support-card {
+    grid-template-columns: 1fr;
+    padding: 30px 24px;
+    gap: 26px;
+  }
 }
 
 @media (max-width: 560px) {
+  .nav-support-btn span,
+  #btn-copy-qq-group span {
+    display: none;
+  }
+
+  .community-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .community-copy-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .support-section {
+    padding: 44px 16px 52px;
+  }
+
+  .support-card {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .support-qr-grid {
+    gap: 10px;
+  }
+
+  .qr-tile {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .qr-zoom-hint {
+    display: none;
+  }
   .hero-section {
     padding: 52px 18px 32px;
   }

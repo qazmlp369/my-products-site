@@ -7,6 +7,7 @@
       name: 'XP Studio',
       subtitle: 'XP STUDIO · 原创实用软件',
       wechat: 'XPv9010',
+      qqGroup: '1090290768',
     },
     products: [
       {
@@ -73,23 +74,23 @@
         softBg: '#F5EDE4',
         icon: 'default',
         iconPath: './apps/birthday-card/icon.svg',
-        tagline: '把照片、礼盒、吹蜡烛和长信放进一间 3D 生日小展厅',
+        tagline: '把照片、礼盒、三层蛋糕和长信放进一间 3D 生日小展厅',
         badges: [
           { text: '手机 / 电脑浏览器直开', tone: 'mint' },
           { text: '端到端加密 · 3 天自动销毁', tone: '' },
         ],
-        summary: '高定美术馆手工棉纸风 3D 生日电子贺卡。支持 360° 环形转筒/魔方/叠牌/长廊 4 种 3D 照片墙切换与隐藏趣味小彩蛋、可拆手工礼盒、吹蜡烛许愿放礼花、收卡人双向回信，链接端到端加密且最多保存 3 天自动清理。',
+        summary: '高定美术馆手工棉纸风 3D 生日电子贺卡。支持 3D 扇形叠卡/胶片流/纵深转场 3 种画册动效、原地翻面读手记、可拆手工礼盒与刮刮卡、三层高定立体法甜蛋糕 5 支烛火吹灭许愿与漫天礼花、无黑边邮件立即/定时直发与隐私回信，链接端到端加密且最多保存 3 天自动清理。',
         highlights: [
-          '3D 环形转筒、立体魔方、拍立得叠牌与美术馆长廊 4 种照片切换 + 隐藏小彩蛋',
-          '支持点击/划过/麦克风真实吹灭蜡烛、绽放礼花、手刮秘密纸条与导出棉纸票根',
-          '支持 QQ 邮箱立即/定时发送与双向回信，手机浏览器与电脑大屏全端自适应',
-          'AES-GCM 256-bit 端到端加密封存，最多保存 3 天到期自动删除保护隐私',
+          'Swiper 3D 扇形叠卡、电影胶片流与纵深转场（仅制作者可选），轻点照片原地 180° 翻看背面手记',
+          '4K 三层高定立体法甜蛋糕 + 5 支高低错落蜡烛，支持划过/点击/麦克风真实吹灭并绽放漫天礼花',
+          '无黑边纯白棉纸邮件模板，支持 QQ 邮箱立即/定时发送与隐私脱敏双向回信，进门自动柔和配乐',
+          'AES-GCM 256-bit 端到端加密封存，定时发送等待期不计入有效期，发出后保存 3 天自动销毁',
         ],
         entryUrl: './apps/birthday-card/',
-        entryLabel: '立即在线制作',
+        entryLabel: '立即在线制作 / 打开展厅',
         downloadUrl: '',
-        downloadLabel: '网页版打开即用',
-        updatedAt: '2026-12-08',
+        downloadLabel: '网页版打开即用（安卓版 10.8 MB 即将上架）',
+        updatedAt: '2026-12-13',
       },
     ],
   };
@@ -271,7 +272,7 @@
                 <img src="./apps/birthday-card/icon.svg" alt="" />
                 <div>
                   <div class="gallery-front-title">拾光礼匣</div>
-                  <div class="gallery-front-sub">360° 照片墙 · 吹蜡烛 · 双向回信</div>
+                  <div class="gallery-front-sub">3D 扇形叠卡 · 三层蛋糕 · 双向回信</div>
                 </div>
               </div>
               <div class="gallery-front-bar">
@@ -322,6 +323,14 @@
       navigator.clipboard.writeText(wx).catch(() => {});
     }
     showToast(`已复制微信号 ${wx}`);
+  }
+
+  function copyQqGroup() {
+    const qq = (manifest.studio && manifest.studio.qqGroup) || '1090290768';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(qq).catch(() => {});
+    }
+    showToast(`已复制 QQ 学习交流群号 ${qq}`);
   }
 
   /** 更新分段控制器底层物理滑块位置 */
@@ -411,6 +420,65 @@
     document.body.style.overflow = '';
   }
 
+  /** 打开 Apple 风格「鼓励作者 / 请喝杯咖啡」双收款码放大浮层 */
+  function openSupportModal(initialMethod = 'wechat') {
+    const backdrop = document.getElementById('ql-backdrop');
+    const dialog = document.getElementById('ql-dialog');
+    const channels = {
+      wechat: {
+        label: '微信支付',
+        src: './assets/donate-wechat.jpg',
+        caption: '打开微信扫一扫（手机端可直接长按识别）· Sean Peng(*鹏)',
+      },
+      alipay: {
+        label: '支付宝',
+        src: './assets/donate-alipay.jpg',
+        caption: '打开支付宝扫一扫（手机端可直接保存后识别）· *鹏',
+      },
+    };
+    let current = initialMethod === 'alipay' ? 'alipay' : 'wechat';
+
+    function renderSupportDialog() {
+      const ch = channels[current];
+      dialog.innerHTML = `
+        <div class="ql-head">
+          <div class="ql-head-left">
+            <div class="squircle-icon" style="background:#FFF3E5;color:#9A5B1F;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+            </div>
+            <div>
+              <h2 class="ql-title" id="ql-title">请作者喝杯咖啡</h2>
+              <p class="ql-sub">所有软件免费无广告 · 金额随意，谢谢你的鼓励</p>
+            </div>
+          </div>
+          <button type="button" class="ql-close" id="ql-close-btn" aria-label="关闭">×</button>
+        </div>
+        <div class="support-modal-body">
+          <div class="support-modal-tabs" role="tablist" aria-label="选择打赏方式">
+            <button type="button" class="support-tab-btn ${current === 'wechat' ? 'active' : ''}" data-pay-tab="wechat">微信支付</button>
+            <button type="button" class="support-tab-btn ${current === 'alipay' ? 'active' : ''}" data-pay-tab="alipay">支付宝</button>
+          </div>
+          <div class="support-modal-qr">
+            <img src="${ch.src}" alt="${ch.label}收款码" />
+          </div>
+          <p class="support-modal-caption">${ch.caption}</p>
+        </div>
+      `;
+      document.getElementById('ql-close-btn').addEventListener('click', closeQuickLook);
+      dialog.querySelectorAll('[data-pay-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          current = btn.dataset.payTab === 'alipay' ? 'alipay' : 'wechat';
+          renderSupportDialog();
+        });
+      });
+    }
+
+    renderSupportDialog();
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
   function renderNavLinks(allProducts) {
     const nav = document.getElementById('nav-links');
     if (!nav) return;
@@ -427,7 +495,12 @@
     document.getElementById('studio-name').textContent = 'XP Studio';
     document.getElementById('product-count-pill').textContent = `${allProducts.length} 款作品`;
     const wx = studio.wechat || 'XPv9010';
+    const qq = studio.qqGroup || '1090290768';
     document.getElementById('footer-wx').textContent = wx;
+    const footerQq = document.getElementById('footer-qq');
+    if (footerQq) footerQq.textContent = qq;
+    const supportQq = document.getElementById('support-qq-group');
+    if (supportQq) supportQq.textContent = qq;
     renderNavLinks(allProducts);
 
     const list = currentPlatform === 'all'
@@ -538,9 +611,22 @@
       if (e.key === 'Escape') closeQuickLook();
     });
 
-    // 复制微信
+    // 复制微信 & QQ 学习交流群
     document.getElementById('btn-copy-wx').addEventListener('click', copyWechat);
     document.getElementById('footer-wx-btn').addEventListener('click', copyWechat);
+    ['btn-copy-qq-group', 'btn-support-copy-qq', 'footer-qq-btn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', copyQqGroup);
+    });
+
+    // 鼓励作者 / 放大查看收款码
+    const supportBtn = document.getElementById('btn-open-support');
+    if (supportBtn) {
+      supportBtn.addEventListener('click', () => openSupportModal('wechat'));
+    }
+    document.querySelectorAll('[data-support-zoom]').forEach((tile) => {
+      tile.addEventListener('click', () => openSupportModal(tile.dataset.supportZoom));
+    });
   }
 
   const SUPABASE_RELEASES_URL = 'https://mhwedkyksbdryvljljoc.supabase.co/rest/v1/app_releases?select=version_name,download_url,created_at&active=eq.true&order=version_code.desc&limit=1';

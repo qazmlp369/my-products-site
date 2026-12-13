@@ -7,7 +7,7 @@
   <meta name="description" content="XP Studio — 独立开发的 Android、Windows 与 Web 原创小工具。无广告、无会员套路，包含日常账本、扫扫团子 C 盘清理与拾光礼匣。" />
   <title>XP Studio · 原创软件作品</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232C2C2E'/%3E%3Cstop offset='1' stop-color='%23111113'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 21l11 11-11 11M34 21h7.5a6.5 6.5 0 0 1 0 13H34V21Zm0 13v9' stroke='%23FFFFFF' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=20261209c" />
+  <link rel="stylesheet" href="./styles.css?v=20261213b" />
 </head>
 <body>
   <!-- 顶部极简高定毛玻璃导航栏 -->
@@ -37,6 +37,14 @@
 
       <div class="nav-actions">
         <span class="nav-count" id="product-count-pill">3 款作品</span>
+        <button type="button" class="nav-contact-btn nav-support-btn" id="btn-open-support" title="觉得好用可以请作者喝杯咖啡">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>请喝杯咖啡</span>
+        </button>
+        <button type="button" class="nav-contact-btn" id="btn-copy-qq-group" title="点击复制 QQ 学习交流群号">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>QQ 交流群</span>
+        </button>
         <button type="button" class="nav-contact-btn" id="btn-copy-wx" title="点击复制微信号">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <span id="wx-btn-label">微信交流</span>
@@ -102,13 +110,67 @@
         </div>
       </div>
     </section>
+
+    <!-- 温和克制的鼓励支持区（Apple Bento 风格双收款码卡片） -->
+    <section class="support-section" id="support">
+      <div class="support-inner">
+        <div class="support-card reveal">
+          <div class="support-copy">
+            <p class="support-eyebrow">BUY ME A COFFEE · 鼓励作者</p>
+            <h2 class="support-title">如果觉得好用，欢迎给我一点鼓励</h2>
+            <p class="support-desc">
+              这里收录的所有软件均为个人业余独立开发与维护，零广告、无会员墙、也不做收费解锁。如果刚好帮到了你的日常效率或生活，欢迎随心请我喝杯咖啡，成为继续更新的小动力。
+            </p>
+            <div class="support-chips">
+              <span class="support-chip">全部功能保持免费</span>
+              <span class="support-chip">纯属自愿 · 金额随意</span>
+              <span class="support-chip">点击二维码可放大扫码</span>
+            </div>
+            <div class="community-box">
+              <div class="community-info">
+                <span class="community-kicker">QQ 学习交流群</span>
+                <strong class="community-num" id="support-qq-group">1090290768</strong>
+                <span class="community-sub">工具反馈、日常开发学习交流、优先体验内测新版本</span>
+              </div>
+              <button type="button" class="community-copy-btn" id="btn-support-copy-qq">复制群号</button>
+            </div>
+          </div>
+
+          <div class="support-qr-grid">
+            <button type="button" class="qr-tile qr-wechat" data-support-zoom="wechat" aria-label="放大查看微信支付收款码">
+              <div class="qr-tile-head">
+                <span class="qr-dot"></span>
+                <strong>微信支付</strong>
+                <span class="qr-zoom-hint">放大</span>
+              </div>
+              <div class="qr-frame">
+                <img src="./assets/donate-wechat.jpg" alt="微信支付收款码" loading="lazy" />
+              </div>
+              <span class="qr-tile-foot">微信扫一扫 · Sean Peng(*鹏)</span>
+            </button>
+
+            <button type="button" class="qr-tile qr-alipay" data-support-zoom="alipay" aria-label="放大查看支付宝收款码">
+              <div class="qr-tile-head">
+                <span class="qr-dot"></span>
+                <strong>支付宝</strong>
+                <span class="qr-zoom-hint">放大</span>
+              </div>
+              <div class="qr-frame">
+                <img src="./assets/donate-alipay.jpg" alt="支付宝收款码" loading="lazy" />
+              </div>
+              <span class="qr-tile-foot">支付宝扫一扫 · *鹏</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- 极简页脚 -->
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-note">
-        本页收录的所有作品均由个人独立开发与维护。遇到使用问题或有新想法，欢迎通过微信 <button type="button" class="inline-copy-btn" id="footer-wx-btn"><span id="footer-wx">XPv9010</span></button> 交流反馈。
+        本页收录的所有作品均由个人独立开发与维护。遇到使用问题或想一起学习交流，欢迎加入 QQ 学习交流群 <button type="button" class="inline-copy-btn" id="footer-qq-btn"><span id="footer-qq">1090290768</span></button>，或添加微信 <button type="button" class="inline-copy-btn" id="footer-wx-btn"><span id="footer-wx">XPv9010</span></button> 联系反馈。
       </div>
       <div class="footer-bottom">
         <span>XP Studio</span>
@@ -126,6 +188,6 @@
   <!-- 底部浮层 Toast -->
   <div class="apple-toast" id="apple-toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=20261209c"></script>
+  <script src="./app.js?v=20261213b"></script>
 </body>
 </html>
