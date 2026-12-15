@@ -33,8 +33,9 @@
         ],
         entryUrl: './apps/daily-tally/',
         entryLabel: '在线交互体验',
-        downloadUrl: 'https://mhwedkyksbdryvljljoc.supabase.co/storage/v1/object/public/releases/daily-tally-v1.3.2.apk?download=daily-tally-v1.3.2.apk',
-        downloadLabel: '国内免登录下载 (24.3 MB)',
+        downloadUrl: 'https://wwbdc.lanzoub.com/ikXUn4ju9uyh',
+        downloadCode: '7vjn',
+        downloadLabel: '国内免登录下载 (24.3 MB · 码 7vjn)',
         updatedAt: '2026-12-09',
       },
       {
@@ -403,7 +404,7 @@
         <span class="ql-meta">${p.updatedAt ? `最近更新：${escapeHtml(p.updatedAt)}` : ''}</span>
         <div class="stage-actions" style="gap:12px;">
           ${p.entryUrl ? `<a class="apple-btn-primary" href="${escapeHtml(p.entryUrl)}">${escapeHtml(p.entryLabel || '打开页面')}</a>` : ''}
-          ${p.downloadUrl ? `<a class="apple-link-cta" href="${escapeHtml(p.downloadUrl)}">${escapeHtml(p.downloadLabel || '立即下载')}<span class="chev">›</span></a>` : ''}
+          ${p.downloadUrl ? `<a class="apple-link-cta" href="${escapeHtml(p.downloadUrl)}"${p.downloadCode ? ` target="_blank" rel="noopener noreferrer" data-download-code="${escapeHtml(p.downloadCode)}"` : ''}>${escapeHtml(p.downloadLabel || '立即下载')}<span class="chev">›</span></a>` : ''}
         </div>
       </div>
     `;
@@ -543,7 +544,7 @@
             <div class="stage-actions">
               ${p.entryUrl ? `<a class="apple-btn-primary" href="${escapeHtml(p.entryUrl)}">${escapeHtml(p.entryLabel || '了解更多')}</a>` : ''}
               ${p.downloadUrl
-                ? `<a class="apple-link-cta" href="${escapeHtml(p.downloadUrl)}">${escapeHtml(p.downloadLabel || '立即下载')}<span class="chev">›</span></a>`
+                ? `<a class="apple-link-cta" href="${escapeHtml(p.downloadUrl)}"${p.downloadCode ? ` target="_blank" rel="noopener noreferrer" data-download-code="${escapeHtml(p.downloadCode)}"` : ''}>${escapeHtml(p.downloadLabel || '立即下载')}<span class="chev">›</span></a>`
                 : `<button type="button" class="apple-link-cta" data-quicklook="${escapeHtml(p.id)}">功能亮点<span class="chev">›</span></button>`}
             </div>
           </div>
@@ -603,6 +604,19 @@
       }
     });
 
+    // 全局点击带提取码的网盘下载链接时，自动复制提取码并弹出提示
+    document.addEventListener('click', (e) => {
+      const dl = e.target.closest('a[data-download-code]');
+      if (!dl) return;
+      const code = dl.dataset.downloadCode;
+      if (code && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      if (code) {
+        showToast(`已复制提取码 ${code}，跳转后粘贴即可高速下载`);
+      }
+    });
+
     // Quick Look 关闭
     document.getElementById('ql-backdrop').addEventListener('click', (e) => {
       if (e.target.id === 'ql-backdrop') closeQuickLook();
@@ -646,7 +660,12 @@
       const target = (manifest.products || []).find((p) => p.id === 'daily-tally');
       if (!target) return;
       target.version = String(latest.version_name).trim();
-      target.downloadUrl = String(latest.download_url).trim();
+      const latestDl = String(latest.download_url).trim();
+      // 若远端仍指向 Supabase Storage 限流直链，保留本地高速蓝奏云分流入口，避免继续消耗免费额度
+      if (!/supabase\.co\/storage\//i.test(latestDl)) {
+        target.downloadUrl = latestDl;
+        delete target.downloadCode;
+      }
       if (typeof latest.created_at === 'string' && latest.created_at.length >= 10) {
         target.updatedAt = latest.created_at.slice(0, 10);
       }
