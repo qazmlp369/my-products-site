@@ -29,7 +29,7 @@
       ],
       "entryUrl": "./apps/daily-tally/",
       "entryLabel": "在线交互体验",
-      "downloadUrl": "https://mhwedkyksbdryvljljoc.supabase.co/storage/v1/object/public/releases/daily-tally-v1.3.2.apk?download=daily-tally-v1.3.2.apk",
+      "downloadUrl": "https://dl.xptally.dpdns.org/daily-tally-v1.3.2/daily-tally-v1.3.2.apk",
       "downloadLabel": "国内免登录下载 (24.3 MB)",
       "updatedAt": "2026-12-09"
     },
