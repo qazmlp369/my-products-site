@@ -2128,9 +2128,8 @@
         el.textContent = ver;
       });
       const mainBtn = document.getElementById('btn-apk-download');
-      if (mainBtn && !/supabase\.co\/storage\//i.test(dlUrl)) {
+      if (mainBtn) {
         mainBtn.href = dlUrl;
-        mainBtn.removeAttribute('data-download-code');
         mainBtn.setAttribute('download', `daily-tally-${ver}.apk`);
       }
       const backupBtn = document.getElementById('btn-apk-backup');
@@ -2163,24 +2162,6 @@
         tip.style.borderColor = '#E05D44';
         tip.style.background = '#FFF5EE';
       }
-    }
-
-    const mainDlBtn = document.getElementById('btn-apk-download');
-    if (mainDlBtn) {
-      mainDlBtn.addEventListener('click', () => {
-        const code = mainDlBtn.dataset.downloadCode;
-        if (!code) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).catch(() => {});
-        }
-        showTallyPopup({
-          brandText: '蓝奏云高速下载 · 提取码已复制',
-          title: `提取码：${code}`,
-          subtitle: '已自动复制到剪贴板，跳转后粘贴即可免登录 5 秒下载',
-          showView: false,
-          iconHtml: appIconBox('backup', 34),
-        });
-      });
     }
 
     bindEvents();
