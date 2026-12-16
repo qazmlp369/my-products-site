@@ -56,7 +56,7 @@
       maxSharedLedgersPerUser: 3,
       maxMembersCouple: 2,
       maxMembersGroup: 10,
-      syncPollIntervalSeconds: 20,
+      syncPollIntervalSeconds: 10,
       sharedBannerNotice: '',
       h5ShareBaseUrl: 'https://share.xptally.dpdns.org/',
     },
@@ -250,7 +250,7 @@
         maxSharedLedgersPerUser: parseInt(map.max_shared_ledgers_per_user, 10) || 3,
         maxMembersCouple: parseInt(map.max_members_couple, 10) || 2,
         maxMembersGroup: parseInt(map.max_members_group, 10) || 10,
-        syncPollIntervalSeconds: Math.min(180, Math.max(10, parseInt(map.sync_poll_interval_seconds, 10) || 20)),
+        syncPollIntervalSeconds: Math.min(180, Math.max(8, parseInt(map.sync_poll_interval_seconds, 10) || 10)),
         sharedBannerNotice: (map.shared_banner_notice || '').trim(),
         h5ShareBaseUrl: (map.h5_share_base_url || 'https://share.xptally.dpdns.org/').trim() || 'https://share.xptally.dpdns.org/',
       };
@@ -538,11 +538,24 @@
 
   function startPolling() {
     clearInterval(state.pollTimer);
-    const ms = (state.config.syncPollIntervalSeconds || 20) * 1000;
+    const ms = (state.config.syncPollIntervalSeconds || 10) * 1000;
     state.pollTimer = setInterval(() => {
       if (document.hidden || !state.session || !state.activeLedgerId || state.modal) return;
       refreshActiveLedgerData(state.activeLedgerId, true).then(() => render()).catch(() => {});
     }, ms);
+  }
+
+  let lastFocusRefreshMs = 0;
+  function bindResumeRefresh() {
+    const trigger = () => {
+      if (document.hidden || !state.session || state.modal) return;
+      const now = Date.now();
+      if (now - lastFocusRefreshMs < 3000) return;
+      lastFocusRefreshMs = now;
+      refreshAllLedgers(true).catch(() => {});
+    };
+    document.addEventListener('visibilitychange', trigger);
+    window.addEventListener('focus', trigger);
   }
 
   function shouldShowIosInstallTip() {
@@ -1609,6 +1622,7 @@
   }
 
   async function boot() {
+    bindResumeRefresh();
     await fetchFeatureConfig();
     reportH5HeartbeatOnceDaily();
     if (state.session) {
