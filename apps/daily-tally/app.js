@@ -132,6 +132,8 @@
     calendar: { vector: 'calendar', color: '#F8C35C', bg: '#FFF5DD' },
     photoScan: { vector: 'photoScan', color: '#7C65E5', bg: '#EFEAFE' },
     dining: { vector: 'dining', color: '#F37D87', bg: '#FFE8EA' },
+    shared: { vector: 'book', color: '#E0657D', bg: '#FFEBF0' },
+    webShare: { vector: 'phone', color: '#2F80ED', bg: '#E8F2FF' },
   };
 
   const CATEGORIES = {
@@ -198,10 +200,10 @@
       record: { type: 'income', category: 'other_income', note: '微信 · SeanPeng（个人收款码到账）', amountCents: 6600, auto: true, source: 'wechat' },
     },
     {
-      channel: '银行短信通知记账',
-      source: 'auto',
-      sourceLabel: '建设银行 95533',
-      record: { type: 'expense', category: 'transport', note: '建设银行 · 自动记录（滴滴出行）', amountCents: 2180, auto: true, source: 'auto' },
+      channel: '微信支付通知记账',
+      source: 'wechat',
+      sourceLabel: '微信支付通知',
+      record: { type: 'expense', category: 'dining', note: '微信 · 蜜雪冰城（通知自动入账）', amountCents: 900, auto: true, source: 'wechat' },
     },
   ];
 
@@ -1648,7 +1650,7 @@
           <div>
             <div style="font-size:13px;font-weight:800;">通知记账（可选 · 免无障碍）</div>
             <div style="font-size:10.5px;font-weight:700;color:${s.notifyAutoEnabled ? 'var(--mint-deep)' : 'var(--text-muted)'};">
-              ${s.notifyAutoEnabled ? '已开启 · 监听微信/支付宝与 17 品牌银行短信' : '关闭中'}
+              ${s.notifyAutoEnabled ? '已开启 · 严格仅监听微信支付与支付宝通知（防陌生短信误记）' : '关闭中'}
             </div>
           </div>
           <button type="button" class="mini-switch ${s.notifyAutoEnabled ? 'on' : ''}" data-auto-toggle="notifyAutoEnabled" style="border:none;cursor:pointer;"><span></span></button>
@@ -1815,15 +1817,15 @@
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
         <div style="width:48px;height:48px;flex-shrink:0;">${mascotSvg('mint')}</div>
         <div>
-          <div style="font-size:14.5px;font-weight:900;">日常账本 v1.2.0</div>
-          <div style="font-size:11.5px;color:var(--text-secondary);">薄荷青雾轻盈自动记账 · 零广告离线优先</div>
+          <div style="font-size:14.5px;font-weight:900;">日常账本 v1.4.0</div>
+          <div style="font-size:11.5px;color:var(--text-secondary);">薄荷青雾轻盈自动记账 · 情侣/寝室多人共享</div>
         </div>
       </div>
       <p style="font-size:12px;color:var(--text-secondary);margin:0 0 12px;line-height:1.6;">
-        支持付款页免截图识别、截屏单图多笔与多图合并批量离线 OCR、轻记悬浮入账弹窗（一键撤销）、银行卡动账通知记账与 Supabase 免费云同步。
+        支持微信/支付宝付款页免截图识别、截屏单图多笔与多图合并离线 OCR、轻记悬浮入账弹窗（一键撤销）、情侣/寝室多人共享账本与一键 AA 算账，以及苹果/电脑网页版（share.xptally.dpdns.org）实时互通。
       </p>
       <div class="auto-green-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <div><strong>作者微信：</strong>XPv9010</div>
+        <div><strong>QQ 群：</strong>1090290768 · <strong>微信：</strong>XPv9010</div>
         <button type="button" class="date-capsule-btn" id="copy-wechat-btn" style="background:var(--ink);color:#fff;">复制微信号</button>
       </div>
     `;
@@ -1920,7 +1922,7 @@
   }
 
   function exportDemoJson() {
-    const blob = new Blob([JSON.stringify({ app: '日常账本', version: 'v1.2.0', exportedAt: new Date().toISOString(), ledgers: state.ledgers, records: state.records }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ app: '日常账本', version: 'v1.4.0', exportedAt: new Date().toISOString(), ledgers: state.ledgers, records: state.records }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

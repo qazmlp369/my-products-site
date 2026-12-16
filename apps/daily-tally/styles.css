@@ -152,6 +152,7 @@ body {
 
 .btn-ink,
 .btn-soft,
+.btn-mint-soft,
 .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -186,6 +187,17 @@ body {
 .btn-soft:hover {
   background: #F4F5F3;
   border-color: #CFD3CE;
+}
+
+.btn-mint-soft {
+  background: #E8F7F1;
+  color: #146E54;
+  border: 1px solid #C6EBDD;
+}
+
+.btn-mint-soft:hover {
+  background: #DCF3EA;
+  border-color: #A7DFCB;
 }
 
 .btn-ghost {
@@ -281,6 +293,24 @@ body {
 .compat-tag.compat-warn {
   background: #FDF2E4;
   color: #A5540E;
+}
+
+.compat-tag.compat-sky {
+  background: #E8F2FF;
+  color: #1D5FA8;
+}
+
+.compat-text a,
+.feature-card p a {
+  color: #167258;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(22, 114, 88, 0.45);
+}
+
+.compat-text a:hover,
+.feature-card p a:hover {
+  border-bottom-style: solid;
 }
 
 .compat-text strong {
