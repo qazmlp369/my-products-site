@@ -1,0 +1,25 @@
+{
+  "name": "日常账本 · 共享记账",
+  "short_name": "日常账本",
+  "description": "情侣、寝室、合租与朋友多人共同记账，支持电费/日用分摊与一键 AA 算账",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF9F0",
+  "theme_color": "#1E8A6B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
