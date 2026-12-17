@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'daily_tally_web_preview_v2';
+  const STORAGE_KEY = 'daily_tally_web_preview_v4';
 
   // ===== 1:1 复刻 App 原生 TallyVectors.kt 圆润矢量路径（24x24 viewBox） =====
   const VECTORS = {
@@ -297,6 +297,23 @@
     `;
   }
 
+  const DORM_QUICK_TAGS = [
+    { label: '⚡ 电费', note: '寝室电费充值', category: 'daily' },
+    { label: '💧 桶装水', note: '寝室桶装水两桶', category: 'daily' },
+    { label: '🧻 抽纸日用', note: '维达抽纸整箱', category: 'daily' },
+    { label: '🌐 网费', note: '校园宽带月费', category: 'communication' },
+    { label: '🍲 寝室聚餐', note: '寝室一起吃火锅', category: 'dining' },
+    { label: '🧹 清洁公用', note: '垃圾袋和清洁用品', category: 'daily' },
+  ];
+
+  const EGG_QUIPS = [
+    '今天也很自律呀 ✨',
+    '记完这笔就去休息吧~',
+    'AA 算账交给我！',
+    '省下一杯奶茶钱 🧋',
+    '再戳我就要变圆啦！',
+  ];
+
   function buildSeedState() {
     const now = new Date();
     const mkTime = (daysAgo, hour, minute) => {
@@ -306,9 +323,41 @@
     return {
       nickname: '元气记账官',
       activeLedgerId: 'default',
+      activeSharedLedgerId: 'shared_dorm',
+      announcementRead: false,
       ledgers: [
         { id: 'default', name: '默认账本', budgetCents: 250000 },
         { id: 'travel', name: '周末出游', budgetCents: 120000 },
+      ],
+      sharedLedgers: [
+        {
+          id: 'shared_dorm',
+          name: '302 寝室公费本',
+          scene: 'dorm',
+          emoji: '🏠',
+          inviteCode: 'D30288',
+          budgetCents: 80000,
+          allowMemberEdit: true,
+          members: [
+            { id: 'me', name: '我', role: '房主', mood: 'mint', bg: '#E3F8F0', color: '#147A5E' },
+            { id: 'chen', name: '室友小陈', role: '成员', mood: 'mango', bg: '#FFF3DA', color: '#B86A0B' },
+            { id: 'wang', name: '室友老王', role: '成员', mood: 'lavender', bg: '#EFEAFE', color: '#644CD2' },
+            { id: 'jie', name: '室友阿杰', role: '成员', mood: 'coral', bg: '#FFEBEF', color: '#C84364' },
+          ],
+        },
+        {
+          id: 'shared_couple',
+          name: '甜蜜双人小账本',
+          scene: 'couple',
+          emoji: '💕',
+          inviteCode: 'X87MRQ',
+          budgetCents: 200000,
+          allowMemberEdit: true,
+          members: [
+            { id: 'me', name: '我', role: '房主', mood: 'mint', bg: '#E3F8F0', color: '#147A5E' },
+            { id: 'baobao', name: '宝宝', role: '成员', mood: 'coral', bg: '#FFEBEF', color: '#D4476B' },
+          ],
+        },
       ],
       settings: {
         pageAutoEnabled: true,
@@ -326,16 +375,27 @@
       records: [
         { id: 101, ledgerId: 'default', type: 'expense', category: 'dining', note: '微信 · 瑞幸拿铁+三明治', amountCents: 2450, recordedAt: mkTime(0, 12, 8), auto: true, source: 'wechat' },
         { id: 102, ledgerId: 'default', type: 'expense', category: 'transport', note: '支付宝 · 地铁乘车码', amountCents: 400, recordedAt: mkTime(0, 8, 42), auto: true, source: 'alipay' },
-        { id: 103, ledgerId: 'default', type: 'expense', category: 'dining', note: '招商银行 · 美团外卖盖浇饭', amountCents: 2680, recordedAt: mkTime(1, 18, 25), auto: true, source: 'auto' },
+        { id: 103, ledgerId: 'default', type: 'expense', category: 'dining', note: '微信 · 美团外卖盖浇饭', amountCents: 2680, recordedAt: mkTime(1, 18, 25), auto: true, source: 'wechat' },
         { id: 104, ledgerId: 'default', type: 'expense', category: 'daily', note: '全家便利店纸巾和矿泉水', amountCents: 1990, recordedAt: mkTime(1, 14, 10), auto: false, source: null },
         { id: 105, ledgerId: 'default', type: 'expense', category: 'shopping', note: '京东自营蓝牙鼠标', amountCents: 15900, recordedAt: mkTime(2, 21, 15), auto: false, source: null },
         { id: 106, ledgerId: 'default', type: 'expense', category: 'entertainment', note: '周末电影票两张', amountCents: 8800, recordedAt: mkTime(3, 19, 30), auto: false, source: null },
         { id: 107, ledgerId: 'default', type: 'expense', category: 'dining', note: '和朋友吃潮汕牛肉火锅', amountCents: 16800, recordedAt: mkTime(4, 19, 50), auto: false, source: null },
         { id: 108, ledgerId: 'default', type: 'expense', category: 'communication', note: '支付宝 · 中国移动话费充值', amountCents: 5000, recordedAt: mkTime(5, 11, 20), auto: true, source: 'alipay' },
-        { id: 109, ledgerId: 'default', type: 'income', category: 'salary', note: '农业银行 · 月度工资入账', amountCents: 850000, recordedAt: mkTime(6, 9, 30), auto: true, source: 'auto' },
+        { id: 109, ledgerId: 'default', type: 'income', category: 'salary', note: '本月兼职与补贴到账', amountCents: 280000, recordedAt: mkTime(6, 9, 30), auto: false, source: null },
         { id: 110, ledgerId: 'default', type: 'expense', category: 'clothing', note: '优衣库基础款卫衣', amountCents: 19900, recordedAt: mkTime(6, 16, 40), auto: false, source: null },
         { id: 111, ledgerId: 'travel', type: 'expense', category: 'travel', note: '高铁往返车票', amountCents: 28600, recordedAt: mkTime(2, 10, 0), auto: false, source: null },
         { id: 112, ledgerId: 'travel', type: 'expense', category: 'dining', note: '景区特色小吃街', amountCents: 7600, recordedAt: mkTime(2, 13, 20), auto: false, source: null },
+      ],
+      sharedRecords: [
+        { id: 501, ledgerId: 'shared_dorm', memberId: 'me', type: 'expense', category: 'daily', note: '寝室电费充值（12月）', amountCents: 12000, recordedAt: mkTime(0, 19, 30), source: null },
+        { id: 502, ledgerId: 'shared_dorm', memberId: 'chen', type: 'expense', category: 'daily', note: '寝室桶装水两桶（iPhone 网页版记账）', amountCents: 3200, recordedAt: mkTime(0, 14, 15), source: null },
+        { id: 503, ledgerId: 'shared_dorm', memberId: 'wang', type: 'expense', category: 'daily', note: '维达抽纸整箱 + 垃圾袋', amountCents: 4590, recordedAt: mkTime(1, 20, 10), source: null },
+        { id: 504, ledgerId: 'shared_dorm', memberId: 'me', type: 'expense', category: 'dining', note: '期末寝室火锅聚餐', amountCents: 18600, recordedAt: mkTime(2, 20, 45), source: null },
+        { id: 505, ledgerId: 'shared_dorm', memberId: 'jie', type: 'expense', category: 'communication', note: '校园宽带续费', amountCents: 6000, recordedAt: mkTime(4, 11, 20), source: null },
+        { id: 601, ledgerId: 'shared_couple', memberId: 'me', type: 'expense', category: 'entertainment', note: '周末双人 IMAX 电影票', amountCents: 9600, recordedAt: mkTime(0, 18, 20), source: null },
+        { id: 602, ledgerId: 'shared_couple', memberId: 'baobao', type: 'expense', category: 'dining', note: '日式炭火烤肉双人餐（iPhone 网页版）', amountCents: 21800, recordedAt: mkTime(1, 19, 40), source: null },
+        { id: 603, ledgerId: 'shared_couple', memberId: 'me', type: 'expense', category: 'dining', note: '瑞幸生椰拿铁两杯', amountCents: 2980, recordedAt: mkTime(2, 15, 10), source: null },
+        { id: 604, ledgerId: 'shared_couple', memberId: 'baobao', type: 'expense', category: 'shopping', note: '周末游乐园纪念徽章', amountCents: 12800, recordedAt: mkTime(3, 16, 5), source: null },
       ],
     };
   }
@@ -345,7 +405,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.records) && Array.isArray(parsed.ledgers) && parsed.ledgers.length) {
+        if (parsed && Array.isArray(parsed.records) && Array.isArray(parsed.ledgers) && parsed.ledgers.length && Array.isArray(parsed.sharedLedgers)) {
           parsed.settings = Object.assign(
             { pageAutoEnabled: true, screenshotAutoEnabled: true, notifyAutoEnabled: true, popupEnabled: true },
             parsed.settings || {}
@@ -368,7 +428,9 @@
     tab: 'home',
     homePeriod: 'month',
     selectedWeekIdx: 6,
+    billsMode: 'personal',
     billsMonth: null,
+    sharedMemberFilter: 'all',
     statsType: 'expense',
     statsScope: 'month',
     selectedWaveIdx: null,
@@ -377,6 +439,8 @@
     batchModal: null,
     popupTimer: null,
     popupContext: null,
+    eggBubble: '',
+    eggBubbleTimer: null,
   };
 
   function formatMoney(cents) {
@@ -423,10 +487,129 @@
     return state.ledgers.find((l) => l.id === state.activeLedgerId) || state.ledgers[0];
   }
 
+  function activeSharedLedger() {
+    return (state.sharedLedgers || []).find((l) => l.id === state.activeSharedLedgerId) || (state.sharedLedgers || [])[0] || null;
+  }
+
   function ledgerRecords() {
     return state.records
       .filter((r) => r.ledgerId === state.activeLedgerId)
       .sort((a, b) => b.recordedAt - a.recordedAt || b.id - a.id);
+  }
+
+  function sharedLedgerRecords(ledgerId) {
+    return (state.sharedRecords || [])
+      .filter((r) => r.ledgerId === ledgerId)
+      .sort((a, b) => b.recordedAt - a.recordedAt || b.id - a.id);
+  }
+
+  // 与真机 SharedLedgerSettlement.kt 同源的纯整型分最少转账次数 AA 算法
+  function computeAaSettlement(ledger, records) {
+    const members = ledger.members || [];
+    const expenses = records.filter((r) => r.type === 'expense');
+    const totalCents = expenses.reduce((s, r) => s + r.amountCents, 0);
+    const count = Math.max(1, members.length);
+    const avgCents = Math.round(totalCents / count);
+    const paidMap = {};
+    members.forEach((m) => (paidMap[m.id] = 0));
+    expenses.forEach((r) => {
+      const mid = r.memberId in paidMap ? r.memberId : members[0]?.id;
+      if (mid) paidMap[mid] += r.amountCents;
+    });
+    const rows = members.map((m) => ({
+      member: m,
+      paidCents: paidMap[m.id] || 0,
+      netCents: (paidMap[m.id] || 0) - avgCents,
+    }));
+    const creditors = rows.filter((x) => x.netCents > 0).map((x) => ({ member: x.member, rem: x.netCents })).sort((a, b) => b.rem - a.rem);
+    const debtors = rows.filter((x) => x.netCents < 0).map((x) => ({ member: x.member, rem: -x.netCents })).sort((a, b) => b.rem - a.rem);
+    const transfers = [];
+    let ci = 0;
+    let di = 0;
+    while (ci < creditors.length && di < debtors.length) {
+      const amt = Math.min(creditors[ci].rem, debtors[di].rem);
+      if (amt > 0) {
+        transfers.push({ from: debtors[di].member, to: creditors[ci].member, amountCents: amt });
+      }
+      creditors[ci].rem -= amt;
+      debtors[di].rem -= amt;
+      if (creditors[ci].rem <= 0) ci += 1;
+      if (debtors[di].rem <= 0) di += 1;
+    }
+    return { totalCents, avgCents, rows, transfers };
+  }
+
+  function openAnnouncementOverlay() {
+    const overlay = document.getElementById('announce-overlay');
+    if (!overlay) return;
+    overlay.classList.remove('flying');
+    overlay.innerHTML = `
+      <div class="announce-card" id="announce-card">
+        <div class="announce-hero">
+          <div class="announce-hero-egg">${mascotSvg('mint')}</div>
+          <div>
+            <span class="announce-tag">✨ 小蛋来信 · v1.4.0</span>
+            <h3 class="announce-title">日常账本 v1.4.0 重磅上线 🎉</h3>
+          </div>
+        </div>
+        <div class="announce-body">
+          <div class="announce-letter">全新 v1.4.0 正式版来啦！本次重点新增：
+
+1. 情侣 / 寝室公费 / 多人共享账本：账单页顶部一键切「共享账单」，支持微信口令自动弹窗加入、寝室电费/桶装水/抽纸快捷填、下拉刷新与一键 AA 算账。
+2. 苹果 / 电脑网页互通版已上线：share.xptally.dpdns.org ，iPhone 室友或对象点链接 3 秒登录也能一起看账和记账！
+3. 全新中式柔彩图标 + 蛋蛋互动升级，修复支付宝首页与陌生短信误记问题。</div>
+          <a href="#download-section" class="announce-cta" id="announce-download-btn">立即更新 v1.4.0 正式版</a>
+          <div class="announce-subhint">若当前为 v1.2.0 或更早版本请先云同步后卸载旧版再装</div>
+          <div class="announce-foot">
+            <span>收起后飞入首页右上角，随时可重看</span>
+            <button type="button" class="announce-dismiss-btn" id="announce-dismiss-btn">收起</button>
+          </div>
+        </div>
+      </div>
+    `;
+    overlay.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => overlay.classList.add('open'));
+    document.getElementById('announce-dismiss-btn').addEventListener('click', dismissAnnouncementWithFlight);
+    document.getElementById('announce-download-btn').addEventListener('click', dismissAnnouncementWithFlight);
+    overlay.onclick = (e) => {
+      if (e.target === overlay) dismissAnnouncementWithFlight();
+    };
+  }
+
+  function dismissAnnouncementWithFlight() {
+    const overlay = document.getElementById('announce-overlay');
+    const card = document.getElementById('announce-card');
+    if (!overlay || !card || overlay.classList.contains('flying')) return;
+    state.announcementRead = true;
+    saveState();
+
+    const dock = document.getElementById('announce-dock-pill');
+    if (dock && ui.tab === 'home') {
+      const cr = card.getBoundingClientRect();
+      const dr = dock.getBoundingClientRect();
+      const dx = (dr.left + dr.width / 2) - (cr.left + cr.width / 2);
+      const dy = (dr.top + dr.height / 2) - (cr.top + cr.height / 2);
+      overlay.classList.add('flying');
+      card.style.transform = `translate(${dx}px, ${dy - 14}px) scale(0.14) rotate(8deg)`;
+      card.style.opacity = '0.08';
+      setTimeout(() => {
+        overlay.classList.remove('open', 'flying');
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.innerHTML = '';
+        renderHome();
+        const freshDock = document.getElementById('announce-dock-pill');
+        if (freshDock) {
+          freshDock.classList.remove('dock-pulse');
+          void freshDock.offsetWidth;
+          freshDock.classList.add('dock-pulse');
+        }
+      }, 390);
+    } else {
+      overlay.classList.remove('open', 'flying');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.innerHTML = '';
+      renderHome();
+    }
   }
 
   function getLast7Days() {
@@ -580,15 +763,22 @@
     const recent = all.slice(0, 4);
 
     el.innerHTML = `
-      <div class="app-top-bar">
+      <div class="app-top-bar" style="align-items:flex-start;">
         <button type="button" class="pill-btn" data-action="open-ledgers">
           <span class="tp-dot" style="box-shadow:none;"></span>
           <span>${escapeHtml(ledger.name)}</span>
           <span class="icon-svg-inline" style="width:13px;height:13px;color:var(--text-secondary);">${vectorSvg('chevronDown')}</span>
         </button>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="icon-circle-btn" data-action="open-calendar" title="记账日历" aria-label="记账日历">${vectorSvg('calendar')}</button>
-          <button type="button" class="icon-circle-btn" data-action="open-search" title="搜索账单" aria-label="搜索账单">${vectorSvg('search')}</button>
+        <div class="home-header-right">
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="icon-circle-btn" data-action="open-calendar" title="记账日历" aria-label="记账日历">${vectorSvg('calendar')}</button>
+            <button type="button" class="icon-circle-btn" data-action="open-search" title="搜索账单" aria-label="搜索账单">${vectorSvg('search')}</button>
+          </div>
+          <button type="button" class="announce-dock-pill" id="announce-dock-pill" data-action="open-announcement" title="点击打开小蛋来信公告，收起时体验飞行动画">
+            <span class="announce-dock-egg">${mascotSvg('mint')}</span>
+            <span>公告</span>
+            ${state.announcementRead ? '' : '<span class="announce-unread-dot" aria-hidden="true"></span>'}
+          </button>
         </div>
       </div>
 
@@ -664,11 +854,14 @@
           <div class="mascot-title">${moodCopy.title}</div>
           <div class="mascot-text">${moodCopy.text}</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="sim-chip" data-action="goto-shared-bills" style="background:#FFF0F3;color:#D4476B;">
+              ♥ 情侣/寝室共享
+            </button>
             <button type="button" class="sim-chip" data-action="simulate-auto">
-              <span class="icon-svg-inline" style="width:12px;height:12px;">${vectorSvg('bolt')}</span> 弹出入账卡片
+              <span class="icon-svg-inline" style="width:12px;height:12px;">${vectorSvg('bolt')}</span> 弹出入账卡
             </button>
             <button type="button" class="sim-chip" data-action="open-batch-scan" style="background:var(--lavender-soft);color:var(--lavender-deep);">
-              <span class="icon-svg-inline" style="width:12px;height:12px;">${vectorSvg('photoScan')}</span> 截屏批量识账
+              <span class="icon-svg-inline" style="width:12px;height:12px;">${vectorSvg('photoScan')}</span> 批量识账
             </button>
           </div>
         </div>
@@ -705,9 +898,162 @@
     `;
   }
 
-  // ===== 渲染：账单 =====
+  function renderSharedRecordRow(r, ledger) {
+    const cat = CATEGORIES[r.category] || CATEGORIES.other;
+    const sign = r.type === 'income' ? '+' : '-';
+    const member = (ledger.members || []).find((m) => m.id === r.memberId) || (ledger.members || [])[0];
+    const memberPill = member
+      ? `<span class="member-tag" style="background:${member.bg};color:${member.color};">${escapeHtml(member.name)}</span>`
+      : '';
+    return `
+      <div class="record-row" data-edit-shared-id="${r.id}">
+        ${catIconBox(cat, 38)}
+        <div class="record-meta">
+          <div class="record-title">
+            <span>${cat.label}</span>
+            ${memberPill}
+          </div>
+          <div class="record-note">${escapeHtml(r.note || '未填写备注')}</div>
+        </div>
+        <div class="record-right">
+          <div class="record-amt tnum ${r.type}">${sign}¥${formatMoney(r.amountCents)}</div>
+          <div class="record-time tnum">${dayLabel(dateKey(r.recordedAt))} ${formatTime(r.recordedAt)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ===== 渲染：账单（v1.4.0 我的账单 / 共享账单 双模式 1:1 复刻） =====
   function renderBills() {
     const el = document.getElementById('page-bills');
+    const sharedList = state.sharedLedgers || [];
+    const isShared = ui.billsMode === 'shared';
+
+    const modeSwitchHtml = `
+      <div class="bills-mode-switch" role="tablist" aria-label="个人账单与共享账单切换">
+        <button type="button" class="bills-mode-btn ${!isShared ? 'active' : ''}" data-bills-mode="personal">我的账单</button>
+        <button type="button" class="bills-mode-btn shared-tab ${isShared ? 'active' : ''}" data-bills-mode="shared">
+          <span>♥ 共享账单</span>
+          <span class="mode-count-badge">${sharedList.length}</span>
+        </button>
+      </div>
+    `;
+
+    if (isShared) {
+      const sLedger = activeSharedLedger();
+      if (!sLedger) {
+        el.innerHTML = `
+          <div class="app-top-bar">
+            <div>
+              <h2 class="greeting-title" style="font-size:20px;">账单时光</h2>
+              <p class="greeting-sub">情侣 / 寝室 / 旅游多人共同记账</p>
+            </div>
+          </div>
+          ${modeSwitchHtml}
+          <div class="tally-card" style="text-align:center;padding:28px 14px;">
+            <div style="width:68px;height:68px;margin:0 auto 8px;">${mascotSvg('mint')}</div>
+            <div style="font-weight:800;font-size:14px;">还没有共享账本</div>
+            <div style="font-size:12px;color:var(--text-muted);margin:4px 0 12px;">创建寝室公费本或情侣账本，安卓与苹果网页端实时互通</div>
+            <button type="button" class="btn-ink" data-action="open-create-shared">+ 新建 / 邀请码加入</button>
+          </div>
+        `;
+        return;
+      }
+
+      const rawShared = sharedLedgerRecords(sLedger.id);
+      const filteredShared = ui.sharedMemberFilter === 'all'
+        ? rawShared
+        : rawShared.filter((r) => r.memberId === ui.sharedMemberFilter);
+
+      const sExp = filteredShared.filter((r) => r.type === 'expense').reduce((s, r) => s + r.amountCents, 0);
+      const memberCnt = Math.max(1, (sLedger.members || []).length);
+      const perPerson = Math.round(sExp / memberCnt);
+
+      const groups = new Map();
+      filteredShared.forEach((r) => {
+        const k = dateKey(r.recordedAt);
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(r);
+      });
+
+      el.innerHTML = `
+        <div class="app-top-bar">
+          <div>
+            <h2 class="greeting-title" style="font-size:20px;">账单时光</h2>
+            <p class="greeting-sub">${escapeHtml(sLedger.name)} · ${memberCnt} 人共同记账 · 安卓/苹果互通</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="icon-circle-btn" data-action="open-shared-invite" title="邀请 TA / 苹果网页入口" aria-label="邀请">
+              <span style="font-size:13px;font-weight:900;">码</span>
+            </button>
+            <button type="button" class="icon-circle-btn" data-action="open-shared-aa" title="一键 AA 算账" aria-label="AA算账">
+              <span style="font-size:11.5px;font-weight:900;">AA</span>
+            </button>
+          </div>
+        </div>
+
+        ${modeSwitchHtml}
+
+        <div class="shared-ledger-strip">
+          ${sharedList.map((sl) => `
+            <button type="button" class="shared-ledger-pill ${sl.id === sLedger.id ? 'active' : ''}" data-shared-ledger="${sl.id}">
+              <span>${sl.emoji || '📒'} ${escapeHtml(sl.name)}</span>
+              <span class="shared-pill-members">${(sl.members || []).length}人</span>
+            </button>
+          `).join('')}
+          <button type="button" class="shared-ledger-pill add-pill" data-action="open-create-shared">+ 新建 / 加入</button>
+        </div>
+
+        <div class="shared-quick-grid">
+          <button type="button" class="shared-quick-btn invite" data-action="open-shared-invite">💌 邀请 TA</button>
+          <button type="button" class="shared-quick-btn aa" data-action="open-shared-aa">🧮 AA 算账</button>
+          <button type="button" class="shared-quick-btn manage" data-action="open-shared-manage">⚙️ 管理账本</button>
+        </div>
+
+        <div class="chip-row">
+          <button type="button" class="filter-chip ${ui.sharedMemberFilter === 'all' ? 'active' : ''}" data-shared-member="all">全部成员 (${rawShared.length})</button>
+          ${(sLedger.members || []).map((m) => `
+            <button type="button" class="filter-chip ${ui.sharedMemberFilter === m.id ? 'active' : ''}" data-shared-member="${m.id}">
+              ${escapeHtml(m.name)}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="bento-2">
+          <div class="tally-card strong">
+            <div class="mini-title"><span>共同支出</span><span style="color:var(--coral-deep)">${filteredShared.length} 笔</span></div>
+            <div class="mini-val tnum">¥${formatMoney(sExp)}</div>
+            <div class="mini-sub">${sLedger.budgetCents > 0 ? `共同预算 ¥${formatMoney(sLedger.budgetCents)}` : '自动记账默认不入共享本'}</div>
+          </div>
+          <div class="tally-card strong mini-card" data-action="open-shared-aa">
+            <div class="mini-title"><span>当前人均 AA</span><span style="color:var(--mint-deep)">去算账 ↗</span></div>
+            <div class="mini-val tnum" style="color:var(--mint-deep)">¥${formatMoney(perPerson)}</div>
+            <div class="mini-sub">点击一键生成最少转账清单</div>
+          </div>
+        </div>
+
+        ${groups.size === 0 ? `
+          <div class="tally-card" style="text-align:center;padding:24px 14px;">
+            <div style="width:58px;height:58px;margin:0 auto 6px;">${mascotSvg('mango')}</div>
+            <div style="font-weight:800;font-size:13.5px;">该成员暂未记账</div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">点右下角「+」即可快速记入「${escapeHtml(sLedger.name)}」</div>
+          </div>
+        ` : Array.from(groups.entries()).map(([k, list]) => {
+          const dayExp = list.filter((r) => r.type === 'expense').reduce((s, r) => s + r.amountCents, 0);
+          return `
+            <div class="tally-card">
+              <div class="day-group-head">
+                <span>${dayLabel(k)} <span style="color:var(--text-muted);font-weight:500;">(${k.slice(5)})</span></span>
+                <span class="tnum">共支 ¥${formatMoney(dayExp)}</span>
+              </div>
+              ${list.map((item) => renderSharedRecordRow(item, sLedger)).join('')}
+            </div>
+          `;
+        }).join('')}
+      `;
+      return;
+    }
+
     const all = ledgerRecords();
     const now = new Date();
     const filtered = ui.billsMonth == null
@@ -731,7 +1077,7 @@
     el.innerHTML = `
       <div class="app-top-bar">
         <div>
-          <h2 class="greeting-title" style="font-size:20px;">账单时光流</h2>
+          <h2 class="greeting-title" style="font-size:20px;">账单时光</h2>
           <p class="greeting-sub">共 ${filtered.length} 笔 · 点击条目编辑或右上角选图识账</p>
         </div>
         <div style="display:flex;gap:6px;">
@@ -740,6 +1086,8 @@
           <button type="button" class="icon-circle-btn" data-action="open-search" aria-label="搜索">${vectorSvg('search')}</button>
         </div>
       </div>
+
+      ${modeSwitchHtml}
 
       <div class="chip-row">
         ${months.map((m) => `
@@ -948,7 +1296,7 @@
           </div>
           <div style="font-size:11.5px;color:var(--mint-deep);font-weight:700;margin-top:2px;display:flex;align-items:center;gap:4px;">
             <span class="icon-svg-inline" style="width:13px;height:13px;">${vectorSvg('cloudUp')}</span>
-            <span>安卓版支持免费云账号 6 秒自动同步</span>
+            <span>云同步已开 · ${(state.sharedLedgers || []).length} 个共享账本互通中</span>
           </div>
         </div>
       </div>
@@ -1005,7 +1353,7 @@
           </div>
           <div>
             <div style="font-size:13.5px;font-weight:800;">账本管理</div>
-            <div style="font-size:11px;color:var(--text-secondary);">${escapeHtml(ledger.name)} · ${state.ledgers.length}个</div>
+            <div style="font-size:11px;color:var(--text-secondary);">共享 ${(state.sharedLedgers || []).length} · 个人 ${state.ledgers.length}</div>
           </div>
         </div>
 
@@ -1025,8 +1373,8 @@
         <div style="display:flex;align-items:center;gap:10px;">
           ${appIconBox('about', 34)}
           <div>
-            <div style="font-size:13.5px;font-weight:800;">关于日常账本 · v1.2.0</div>
-            <div style="font-size:11px;color:var(--text-secondary);">纯净零广告 · 点击查看作者微信</div>
+            <div style="font-size:13.5px;font-weight:800;">关于轻记 · v1.4.0</div>
+            <div style="font-size:11px;color:var(--text-secondary);">纯净零广告 · 检查更新 / QQ群与作者微信</div>
           </div>
         </div>
         <span class="icon-svg-inline" style="color:var(--text-muted);">${vectorSvg('chevronRight')}</span>
@@ -1034,8 +1382,8 @@
 
       <div class="tally-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
         <div>
-          <div style="font-size:13.5px;font-weight:800;">下载真机 v1.2.0 极速版</div>
-          <div style="font-size:11px;color:var(--text-secondary);">体验付款页秒记、批量识图与云同步</div>
+          <div style="font-size:13.5px;font-weight:800;">下载真机 v1.4.0 正式版</div>
+          <div style="font-size:11px;color:var(--text-secondary);">体验付款页秒记、共享账本与苹果网页互通</div>
         </div>
         <a href="#download-section" class="pill-btn dark" style="text-decoration:none;flex-shrink:0;">去下载 ↓</a>
       </div>
@@ -1066,11 +1414,29 @@
     renderMine();
   }
 
-  // ===== 抽屉：记一笔 / 编辑（1:1 复刻 App 分类网格、薄荷日期胶囊与自绘数字键盘） =====
-  function openRecordSheet(record = null) {
+  function getEditorMascotMood(ed) {
+    if (ed.type === 'income') return 'mint';
+    const v = Number(ed.amountStr);
+    if (!Number.isFinite(v) || v <= 0) return 'mango';
+    if (v <= 50) return 'mint';
+    if (v <= 200) return 'lavender';
+    return 'coral';
+  }
+
+  function getAllTargetLedgers() {
+    const personal = state.ledgers.map((l) => ({ kind: 'personal', id: l.id, name: l.name, emoji: '🔒' }));
+    const shared = (state.sharedLedgers || []).map((l) => ({ kind: 'shared', id: l.id, name: l.name, emoji: l.emoji || '♥' }));
+    return [...personal, ...shared];
+  }
+
+  // ===== 抽屉：记一笔 / 编辑（v1.4.0 防呆选本 + 寝室快捷填 + 柔彩选中 + 蛋蛋互动） =====
+  function openRecordSheet(record = null, isSharedRecord = false) {
+    const defaultShared = ui.tab === 'bills' && ui.billsMode === 'shared' && activeSharedLedger();
     ui.editor = record
       ? {
           id: record.id,
+          targetKind: isSharedRecord ? 'shared' : 'personal',
+          targetLedgerId: record.ledgerId,
           type: record.type,
           category: record.category,
           amountStr: (record.amountCents / 100).toFixed(2).replace(/\.00$/, ''),
@@ -1079,6 +1445,8 @@
         }
       : {
           id: null,
+          targetKind: defaultShared ? 'shared' : 'personal',
+          targetLedgerId: defaultShared ? defaultShared.id : state.activeLedgerId,
           type: 'expense',
           category: 'dining',
           amountStr: '',
@@ -1095,15 +1463,28 @@
     if (!keys.includes(ed.category)) ed.category = keys[0];
     const activeCat = CATEGORIES[ed.category];
     const dateChipText = dayLabel(dateKey(ed.recordedAt));
+    const allTargets = getAllTargetLedgers();
+    const curTarget = allTargets.find((t) => t.kind === ed.targetKind && t.id === ed.targetLedgerId) || allTargets[0];
+    const isSharedTarget = curTarget && curTarget.kind === 'shared';
+    const eggMood = getEditorMascotMood(ed);
+
     const sheet = document.getElementById('app-sheet');
     sheet.innerHTML = `
       <div class="sheet-handle"></div>
       <div class="sheet-top">
-        <div class="segmented-pill">
-          <button type="button" class="${ed.type === 'expense' ? 'active' : ''}" data-ed-type="expense">支出</button>
-          <button type="button" class="${ed.type === 'income' ? 'active' : ''}" data-ed-type="income">收入</button>
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+          <div class="segmented-pill">
+            <button type="button" class="${ed.type === 'expense' ? 'active' : ''}" data-ed-type="expense">支出</button>
+            <button type="button" class="${ed.type === 'income' ? 'active' : ''}" data-ed-type="income">收入</button>
+          </div>
+          ${!ed.id ? `
+            <button type="button" class="ledger-pick-pill ${isSharedTarget ? 'is-shared' : ''}" data-cycle-target-ledger="1" title="点击切换记入的个人/共享账本">
+              <span>${curTarget.emoji} ${escapeHtml(curTarget.name)}</span>
+              <span>▾</span>
+            </button>
+          ` : ''}
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
           ${ed.id ? '<button type="button" class="link-btn" style="color:var(--coral-deep);" data-ed-delete="1">删除</button>' : ''}
           <button type="button" class="link-btn" data-close-overlay="1">取消</button>
         </div>
@@ -1113,20 +1494,23 @@
         <div>
           <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:${activeCat.color};">
             <span style="width:6px;height:6px;border-radius:50%;background:${activeCat.color};display:inline-block;"></span>
-            <span>${activeCat.label}</span>
+            <span>${activeCat.label}${isSharedTarget ? ' · 记入共享账本' : ''}</span>
           </div>
           <div class="amount-big tnum" style="color:${ed.type === 'income' ? 'var(--mint-deep)' : 'var(--ink)'}">
             ¥${ed.amountStr || '0.00'}
           </div>
         </div>
-        <div style="width:44px;height:44px;flex-shrink:0;">${mascotSvg(ed.type === 'income' ? 'mint' : 'mango')}</div>
+        <div class="egg-interactive" id="editor-egg" data-poke-egg="1" style="width:46px;height:46px;flex-shrink:0;" title="戳一戳小蛋触发互动彩蛋">
+          ${ui.eggBubble ? `<span class="egg-speech-bubble">${escapeHtml(ui.eggBubble)}</span>` : ''}
+          ${mascotSvg(eggMood)}
+        </div>
       </div>
 
       <div class="cat-grid">
         ${keys.map((k) => {
           const c = CATEGORIES[k];
           return `
-            <button type="button" class="cat-pick ${ed.category === k ? 'active' : ''}" data-ed-cat="${k}">
+            <button type="button" class="cat-pick ${ed.category === k ? 'active' : ''}" data-ed-cat="${k}" style="--cat-bg:${c.bg};--cat-accent:${c.color};">
               ${catIconBox(c, 32)}
               <span>${c.label}</span>
             </button>
@@ -1134,9 +1518,17 @@
         }).join('')}
       </div>
 
+      ${isSharedTarget && ed.type === 'expense' ? `
+        <div class="dorm-quick-row">
+          ${DORM_QUICK_TAGS.map((t, idx) => `
+            <button type="button" class="dorm-quick-chip" data-dorm-quick="${idx}">${t.label}</button>
+          `).join('')}
+        </div>
+      ` : ''}
+
       <div class="note-date-row">
         <span style="font-size:11.5px;font-weight:700;color:var(--text-secondary);">备注</span>
-        <input class="note-input" id="ed-note-input" type="text" maxlength="24" placeholder="写一句小记，例如：冰美式…" value="${escapeHtml(ed.note)}" />
+        <input class="note-input" id="ed-note-input" type="text" maxlength="24" placeholder="${isSharedTarget ? '例如：寝室电费 / 双人晚餐…' : '写一句小记，例如：冰美式…'}" value="${escapeHtml(ed.note)}" />
         <button type="button" class="date-capsule-btn" data-action="open-date-picker">${escapeHtml(dateChipText)}</button>
       </div>
 
@@ -1198,22 +1590,61 @@
         return;
       }
       const cents = Math.round(val * 100);
-      if (ui.editor.id) {
+      const isShared = ui.editor.targetKind === 'shared';
+      const noteText = ui.editor.note.trim() || `${CATEGORIES[ui.editor.category].label}记录`;
+
+      if (isShared) {
+        if (ui.editor.id) {
+          const target = (state.sharedRecords || []).find((r) => r.id === ui.editor.id);
+          if (target) {
+            target.type = ui.editor.type;
+            target.category = ui.editor.category;
+            target.note = noteText;
+            target.amountCents = cents;
+            target.recordedAt = ui.editor.recordedAt;
+          }
+        } else {
+          state.sharedRecords.unshift({
+            id: Date.now(),
+            ledgerId: ui.editor.targetLedgerId,
+            memberId: 'me',
+            type: ui.editor.type,
+            category: ui.editor.category,
+            note: noteText,
+            amountCents: cents,
+            recordedAt: ui.editor.recordedAt,
+            source: null,
+          });
+          state.activeSharedLedgerId = ui.editor.targetLedgerId;
+          ui.tab = 'bills';
+          ui.billsMode = 'shared';
+        }
+        const sl = (state.sharedLedgers || []).find((x) => x.id === ui.editor.targetLedgerId);
+        showTallyPopup({
+          brandText: `已同步至「${sl ? sl.name : '共享账本'}」✨`,
+          title: `${CATEGORIES[ui.editor.category].label} · ${noteText}`,
+          subtitle: '安卓 App 与 iPhone 网页版成员均已可见',
+          amountText: `${ui.editor.type === 'income' ? '+' : '-'}¥${formatMoney(cents)}`,
+          amountType: ui.editor.type,
+          showView: false,
+          iconHtml: catIconBox(CATEGORIES[ui.editor.category], 34),
+        });
+      } else if (ui.editor.id) {
         const target = state.records.find((r) => r.id === ui.editor.id);
         if (target) {
           target.type = ui.editor.type;
           target.category = ui.editor.category;
-          target.note = ui.editor.note.trim() || `${CATEGORIES[ui.editor.category].label}消费`;
+          target.note = noteText;
           target.amountCents = cents;
           target.recordedAt = ui.editor.recordedAt;
         }
       } else {
         state.records.unshift({
           id: Date.now(),
-          ledgerId: state.activeLedgerId,
+          ledgerId: ui.editor.targetLedgerId || state.activeLedgerId,
           type: ui.editor.type,
           category: ui.editor.category,
-          note: ui.editor.note.trim() || `${CATEGORIES[ui.editor.category].label}记录`,
+          note: noteText,
           amountCents: cents,
           recordedAt: ui.editor.recordedAt,
           auto: false,
@@ -1758,6 +2189,226 @@
     });
   }
 
+  function openSharedInviteModal() {
+    const ledger = activeSharedLedger();
+    if (!ledger) return;
+    const h5Url = `https://share.xptally.dpdns.org/?code=${ledger.inviteCode}`;
+    const wechatCopy = `我邀请你加入日常账本共享本「${ledger.name}」，邀请码：${ledger.inviteCode}（安卓复制后打开日常账本自动弹窗加入；iPhone/电脑点链接 3 秒登录互通：${h5Url}）`;
+    const modal = document.getElementById('app-modal');
+    modal.innerHTML = `
+      <div class="sheet-top">
+        <strong style="font-size:15px;">💌 邀请 TA 一起记账</strong>
+        <button type="button" class="link-btn" data-close-overlay="1">完成</button>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);">将下方口令发给微信好友或寝室群，安卓自动弹窗加入，苹果点链接直接登录：</div>
+      <div class="invite-code-hero">
+        <div style="font-size:11px;font-weight:700;color:#147A5E;">${ledger.emoji || '📒'} ${escapeHtml(ledger.name)} · 6位邀请码</div>
+        <div class="invite-code-digits tnum">${escapeHtml(ledger.inviteCode)}</div>
+        <div style="font-size:10.5px;color:#5A6E68;">苹果 / 电脑直达：share.xptally.dpdns.org/?code=${escapeHtml(ledger.inviteCode)}</div>
+      </div>
+      <button type="button" class="btn-ink" id="btn-copy-invite-full" style="width:100%;padding:11px;">一键复制微信邀请口令（含苹果链接）</button>
+      <a href="${h5Url}" target="_blank" rel="noopener" class="btn-mint-soft" style="width:100%;margin-top:8px;padding:10px;text-align:center;">在浏览器打开真实苹果网页版 →</a>
+    `;
+    openOverlay('modal');
+    document.getElementById('btn-copy-invite-full').addEventListener('click', (e) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(wechatCopy).catch(() => {});
+      }
+      e.target.textContent = '已复制口令 ✓ 快发去微信群吧';
+    });
+  }
+
+  function openSharedAaModal() {
+    const ledger = activeSharedLedger();
+    if (!ledger) return;
+    const recs = sharedLedgerRecords(ledger.id);
+    const res = computeAaSettlement(ledger, recs);
+    const summaryLines = [
+      `【${ledger.name} · AA 结账清单】`,
+      `共同总支出：¥${formatMoney(res.totalCents)}（${ledger.members.length}人，人均 ¥${formatMoney(res.avgCents)}）`,
+      ...(res.transfers.length
+        ? res.transfers.map((t) => `• ${t.from.name} 转给 ${t.to.name} ¥${formatMoney(t.amountCents)}`)
+        : ['• 大家已经平账，无需互相转账！']),
+    ].join('\n');
+
+    const modal = document.getElementById('app-modal');
+    modal.innerHTML = `
+      <div class="sheet-top">
+        <strong style="font-size:15px;">🧮 一键 AA 算账</strong>
+        <button type="button" class="link-btn" data-close-overlay="1">完成</button>
+      </div>
+      <div class="bento-2" style="margin-bottom:10px;">
+        <div class="tally-card" style="padding:10px 12px;">
+          <div class="mini-title"><span>共同总支出</span></div>
+          <div class="mini-val tnum" style="font-size:17px;">¥${formatMoney(res.totalCents)}</div>
+        </div>
+        <div class="tally-card" style="padding:10px 12px;">
+          <div class="mini-title"><span>每人均摊</span></div>
+          <div class="mini-val tnum" style="font-size:17px;color:var(--mint-deep);">¥${formatMoney(res.avgCents)}</div>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:800;margin:4px 0 6px;">最少转账结账方案</div>
+      ${res.transfers.length ? res.transfers.map((t) => `
+        <div class="aa-transfer-card">
+          <span><strong>${escapeHtml(t.from.name)}</strong> → 转给 <strong>${escapeHtml(t.to.name)}</strong></span>
+          <span class="tnum" style="color:#147A5E;font-size:14px;">¥${formatMoney(t.amountCents)}</span>
+        </div>
+      `).join('') : '<div class="auto-green-box" style="margin-bottom:8px;">当前收支完全持平，大家不用互相转账啦 🎉</div>'}
+
+      <div style="font-size:11.5px;font-weight:800;margin:10px 0 4px;">各成员垫付明细</div>
+      <div class="tally-card" style="padding:4px 10px;margin-bottom:10px;">
+        ${res.rows.map((row) => `
+          <div class="aa-member-row">
+            <span><span class="member-tag" style="background:${row.member.bg};color:${row.member.color};">${escapeHtml(row.member.name)}</span></span>
+            <span class="tnum" style="color:var(--text-secondary);">已付 ¥${formatMoney(row.paidCents)}</span>
+            <span class="tnum" style="font-weight:800;color:${row.netCents >= 0 ? 'var(--mint-deep)' : 'var(--coral-deep)'};">
+              ${row.netCents >= 0 ? `应收 +¥${formatMoney(row.netCents)}` : `应付 -¥${formatMoney(-row.netCents)}`}
+            </span>
+          </div>
+        `).join('')}
+      </div>
+      <button type="button" class="btn-ink" id="btn-copy-aa-summary" style="width:100%;padding:10px;">一键复制结账单发微信群</button>
+    `;
+    openOverlay('modal');
+    document.getElementById('btn-copy-aa-summary').addEventListener('click', (e) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryLines).catch(() => {});
+      }
+      e.target.textContent = '结账清单已复制 ✓';
+    });
+  }
+
+  function openSharedManageModal() {
+    const ledger = activeSharedLedger();
+    if (!ledger) return;
+    const modal = document.getElementById('app-modal');
+    modal.innerHTML = `
+      <div class="sheet-top">
+        <strong style="font-size:15px;">⚙️ ${escapeHtml(ledger.name)}</strong>
+        <button type="button" class="link-btn" data-close-overlay="1">完成</button>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;color:var(--text-secondary);">账本成员（${ledger.members.length} 人 · 微信群式管理）</div>
+      <div class="member-wall">
+        ${ledger.members.map((m) => `
+          <div class="member-wall-item">
+            <div class="member-wall-egg">${mascotSvg(m.mood)}</div>
+            <span>${escapeHtml(m.name)}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="auto-block">
+        <div class="auto-block-head">
+          <div>
+            <div style="font-size:13px;font-weight:800;">允许成员互相修改账单</div>
+            <div style="font-size:10.5px;color:var(--text-secondary);">关闭后仅房主与记账人本人可修改删除</div>
+          </div>
+          <button type="button" class="mini-switch ${ledger.allowMemberEdit ? 'on' : ''}" id="toggle-shared-edit" style="border:none;cursor:pointer;"><span></span></button>
+        </div>
+      </div>
+      <div class="auto-green-box" style="margin-top:8px;">
+        <strong>防剧透保护默认开启：</strong>手机自动记账默认只落入你的个人默认账本，不会误把买礼物或私人开销同步进共享本。
+      </div>
+    `;
+    openOverlay('modal');
+    document.getElementById('toggle-shared-edit').addEventListener('click', () => {
+      ledger.allowMemberEdit = !ledger.allowMemberEdit;
+      saveState();
+      openSharedManageModal();
+    });
+  }
+
+  function openCreateOrJoinSharedModal() {
+    const modal = document.getElementById('app-modal');
+    modal.innerHTML = `
+      <div class="sheet-top">
+        <strong style="font-size:15px;">新建或加入共享账本</strong>
+        <button type="button" class="link-btn" data-close-overlay="1">取消</button>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">一键按场景新建</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px;">
+        <button type="button" class="shared-quick-btn aa" data-preset-shared="dorm">🏠 寝室公费</button>
+        <button type="button" class="shared-quick-btn invite" data-preset-shared="couple">💕 情侣双人</button>
+        <button type="button" class="shared-quick-btn manage" data-preset-shared="trip">✈️ 旅游聚会</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="text" class="search-input" id="new-shared-name" maxlength="14" placeholder="输入新共享账本名（如 毕业旅行AA本）" />
+        <button type="button" class="btn-ink" id="btn-create-shared-ok" style="flex-shrink:0;">创建</button>
+      </div>
+      <div style="border-top:1px solid var(--divider);padding-top:10px;">
+        <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">已有 6 位邀请码？立即演示加入</div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" class="search-input" id="join-shared-code" maxlength="6" placeholder="输入任意 6 位码体验加入" />
+          <button type="button" class="btn-mint-soft" id="btn-join-shared-ok" style="flex-shrink:0;">加入</button>
+        </div>
+      </div>
+    `;
+    openOverlay('modal');
+    const presets = {
+      dorm: { name: '405 寝室公费本', emoji: '🏠' },
+      couple: { name: '恋爱日常小账本', emoji: '💕' },
+      trip: { name: '川西自驾 AA 本', emoji: '✈️' },
+    };
+    modal.querySelectorAll('[data-preset-shared]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const p = presets[b.dataset.presetShared];
+        document.getElementById('new-shared-name').value = p.name;
+      });
+    });
+    document.getElementById('btn-create-shared-ok').addEventListener('click', () => {
+      const name = document.getElementById('new-shared-name').value.trim() || '新建共享小账本';
+      const code = Math.random().toString(36).slice(2, 8).toUpperCase();
+      const id = `shared_${Date.now()}`;
+      state.sharedLedgers.push({
+        id,
+        name,
+        scene: 'trip',
+        emoji: '✈️',
+        inviteCode: code,
+        budgetCents: 150000,
+        allowMemberEdit: true,
+        members: [{ id: 'me', name: '我', role: '房主', mood: 'mint', bg: '#E3F8F0', color: '#147A5E' }],
+      });
+      state.activeSharedLedgerId = id;
+      ui.tab = 'bills';
+      ui.billsMode = 'shared';
+      ui.sharedMemberFilter = 'all';
+      saveState();
+      renderAll();
+      openSharedInviteModal();
+    });
+    document.getElementById('btn-join-shared-ok').addEventListener('click', () => {
+      const code = (document.getElementById('join-shared-code').value.trim() || 'TALLY6').toUpperCase();
+      const id = `shared_join_${Date.now()}`;
+      state.sharedLedgers.push({
+        id,
+        name: `好友共享本 (${code})`,
+        scene: 'couple',
+        emoji: '🤝',
+        inviteCode: code,
+        budgetCents: 100000,
+        allowMemberEdit: true,
+        members: [
+          { id: 'host', name: '邀请人', role: '房主', mood: 'mango', bg: '#FFF3DA', color: '#B86A0B' },
+          { id: 'me', name: '我', role: '成员', mood: 'mint', bg: '#E3F8F0', color: '#147A5E' },
+        ],
+      });
+      state.activeSharedLedgerId = id;
+      ui.tab = 'bills';
+      ui.billsMode = 'shared';
+      ui.sharedMemberFilter = 'all';
+      saveState();
+      closeOverlays();
+      renderAll();
+      showTallyPopup({
+        brandText: '已加入共享账本 ✨',
+        title: `欢迎加入「好友共享本 (${code})」`,
+        subtitle: '现在记一笔或点 AA 算账即可体验多人协作',
+        showView: false,
+      });
+    });
+  }
+
   function openLedgersModal() {
     const modal = document.getElementById('app-modal');
     modal.innerHTML = `
@@ -1768,7 +2419,23 @@
         </div>
         <button type="button" class="link-btn" data-close-overlay="1">完成</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:11.5px;font-weight:800;color:#C43B5E;">♥ 情侣 / 多人共享账本（${(state.sharedLedgers || []).length}）</span>
+        <button type="button" class="link-btn" id="btn-modal-new-shared" style="color:var(--mint-deep);">+ 新建 / 加入</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
+        ${(state.sharedLedgers || []).map((sl) => `
+          <button type="button" class="tally-card" data-open-shared-from-modal="${sl.id}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;border:1px solid #E5EFEA;">
+            <div>
+              <div style="font-size:13px;font-weight:800;">${sl.emoji || '📒'} ${escapeHtml(sl.name)}</div>
+              <div style="font-size:11px;color:var(--text-muted);">${sl.members.length} 人互通 · 邀请码 ${escapeHtml(sl.inviteCode)}</div>
+            </div>
+            <span style="font-size:11.5px;font-weight:800;color:var(--mint-deep);">去查看 →</span>
+          </button>
+        `).join('')}
+      </div>
+      <div style="font-size:11.5px;font-weight:800;color:var(--text-secondary);margin-bottom:6px;">🔒 个人私密账本（仅本人可见）</div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
         ${state.ledgers.map((l) => `
           <button type="button" class="tally-card" data-switch-ledger="${l.id}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;border:${l.id === state.activeLedgerId ? '1.5px solid var(--ink)' : '1px solid var(--divider)'};">
             <div>
@@ -1782,11 +2449,23 @@
         `).join('')}
       </div>
       <div style="display:flex;gap:8px;">
-        <input type="text" class="search-input" id="new-ledger-name" maxlength="12" placeholder="新建账本名称（如 装修账本）" />
+        <input type="text" class="search-input" id="new-ledger-name" maxlength="12" placeholder="新建个人账本（如 装修账本）" />
         <button type="button" class="btn-ink" id="btn-create-ledger" style="flex-shrink:0;">新建</button>
       </div>
     `;
     openOverlay('modal');
+    document.getElementById('btn-modal-new-shared').addEventListener('click', openCreateOrJoinSharedModal);
+    modal.querySelectorAll('[data-open-shared-from-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeSharedLedgerId = btn.dataset.openSharedFromModal;
+        ui.tab = 'bills';
+        ui.billsMode = 'shared';
+        ui.sharedMemberFilter = 'all';
+        saveState();
+        closeOverlays();
+        renderAll();
+      });
+    });
     modal.querySelectorAll('[data-switch-ledger]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.activeLedgerId = btn.dataset.switchLedger;
@@ -1950,6 +2629,19 @@
     document.getElementById('btn-open-add').addEventListener('click', () => openRecordSheet(null));
     document.getElementById('sheet-backdrop').addEventListener('click', closeOverlays);
     document.getElementById('submodal-backdrop').addEventListener('click', closeSubModal);
+    const sharedTopBtn = document.getElementById('btn-shared-top');
+    if (sharedTopBtn) {
+      sharedTopBtn.addEventListener('click', () => {
+        closeOverlays();
+        ui.tab = 'bills';
+        ui.billsMode = 'shared';
+        ui.sharedMemberFilter = 'all';
+        renderAll();
+        if (window.innerWidth <= 960) {
+          document.getElementById('preview-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
     document.getElementById('btn-sim-top').addEventListener('click', simulateAutoRecord);
     document.getElementById('btn-sim-hero').addEventListener('click', simulateAutoRecord);
     document.getElementById('btn-batch-top').addEventListener('click', () => openBatchScanModal('list'));
@@ -1958,14 +2650,16 @@
       state = buildSeedState();
       saveState();
       ui.billsMonth = null;
+      ui.billsMode = 'personal';
+      ui.sharedMemberFilter = 'all';
       ui.homePeriod = 'month';
       ui.selectedWeekIdx = 6;
       closeOverlays();
       renderAll();
       showTallyPopup({
         brandText: '日常账本 · 演示已重置',
-        title: '已恢复精选演示账单与初始预算',
-        subtitle: '可重新体验自动入账弹窗与批量识账',
+        title: '已恢复 v1.4.0 个人与情侣/寝室共享演示数据',
+        subtitle: '可重新体验自动入账、共享 AA 与小蛋公告飞行动画',
         showView: false,
       });
     });
@@ -2008,10 +2702,57 @@
     });
 
     document.getElementById('app-shell').addEventListener('click', (e) => {
-      const target = e.target.closest('[data-action],[data-period],[data-week-idx],[data-edit-id],[data-bill-month],[data-stats-type],[data-stats-scope],[data-wave-idx],[data-ed-type],[data-ed-cat],[data-ed-delete],[data-key],[data-close-overlay]');
+      const target = e.target.closest('[data-action],[data-period],[data-week-idx],[data-edit-id],[data-edit-shared-id],[data-bill-month],[data-bills-mode],[data-shared-ledger],[data-shared-member],[data-stats-type],[data-stats-scope],[data-wave-idx],[data-ed-type],[data-ed-cat],[data-ed-delete],[data-cycle-target-ledger],[data-dorm-quick],[data-poke-egg],[data-key],[data-close-overlay]');
       if (!target) return;
 
       if (target.dataset.closeOverlay) return closeOverlays();
+      if (target.dataset.billsMode) {
+        ui.billsMode = target.dataset.billsMode;
+        ui.sharedMemberFilter = 'all';
+        return renderBills();
+      }
+      if (target.dataset.sharedLedger) {
+        state.activeSharedLedgerId = target.dataset.sharedLedger;
+        ui.sharedMemberFilter = 'all';
+        saveState();
+        return renderBills();
+      }
+      if (target.dataset.sharedMember) {
+        ui.sharedMemberFilter = target.dataset.sharedMember;
+        return renderBills();
+      }
+      if (target.dataset.cycleTargetLedger && ui.editor) {
+        const list = getAllTargetLedgers();
+        const curIdx = list.findIndex((t) => t.kind === ui.editor.targetKind && t.id === ui.editor.targetLedgerId);
+        const next = list[(curIdx + 1) % list.length];
+        ui.editor.targetKind = next.kind;
+        ui.editor.targetLedgerId = next.id;
+        return renderRecordSheet();
+      }
+      if (target.dataset.dormQuick !== undefined && ui.editor) {
+        const tag = DORM_QUICK_TAGS[Number(target.dataset.dormQuick)];
+        if (tag) {
+          ui.editor.note = tag.note;
+          ui.editor.category = tag.category;
+          return renderRecordSheet();
+        }
+      }
+      if (target.dataset.pokeEgg && ui.editor) {
+        ui.eggBubble = EGG_QUIPS[Math.floor(Math.random() * EGG_QUIPS.length)];
+        clearTimeout(ui.eggBubbleTimer);
+        renderRecordSheet();
+        const eggEl = document.getElementById('editor-egg');
+        if (eggEl) {
+          eggEl.classList.remove('squish');
+          void eggEl.offsetWidth;
+          eggEl.classList.add('squish');
+        }
+        ui.eggBubbleTimer = setTimeout(() => {
+          ui.eggBubble = '';
+          if (ui.editor) renderRecordSheet();
+        }, 1800);
+        return;
+      }
       if (target.dataset.period) {
         ui.homePeriod = target.dataset.period;
         return renderHome();
@@ -2040,7 +2781,12 @@
       }
       if (target.dataset.editId) {
         const rec = state.records.find((r) => r.id === Number(target.dataset.editId));
-        if (rec) openRecordSheet(rec);
+        if (rec) openRecordSheet(rec, false);
+        return;
+      }
+      if (target.dataset.editSharedId) {
+        const rec = (state.sharedRecords || []).find((r) => r.id === Number(target.dataset.editSharedId));
+        if (rec) openRecordSheet(rec, true);
         return;
       }
       if (target.dataset.edType && ui.editor) {
@@ -2052,7 +2798,11 @@
         return renderRecordSheet();
       }
       if (target.dataset.edDelete && ui.editor && ui.editor.id) {
-        state.records = state.records.filter((r) => r.id !== ui.editor.id);
+        if (ui.editor.targetKind === 'shared') {
+          state.sharedRecords = (state.sharedRecords || []).filter((r) => r.id !== ui.editor.id);
+        } else {
+          state.records = state.records.filter((r) => r.id !== ui.editor.id);
+        }
         saveState();
         closeOverlays();
         return renderAll();
@@ -2060,6 +2810,17 @@
       if (target.dataset.key) return handleKeypad(target.dataset.key);
 
       switch (target.dataset.action) {
+        case 'open-announcement': openAnnouncementOverlay(); break;
+        case 'open-shared-invite': openSharedInviteModal(); break;
+        case 'open-shared-aa': openSharedAaModal(); break;
+        case 'open-shared-manage': openSharedManageModal(); break;
+        case 'open-create-shared': openCreateOrJoinSharedModal(); break;
+        case 'goto-shared-bills':
+          ui.tab = 'bills';
+          ui.billsMode = 'shared';
+          ui.sharedMemberFilter = 'all';
+          renderAll();
+          break;
         case 'open-ledgers': openLedgersModal(); break;
         case 'open-calendar': openCalendarModal(); break;
         case 'open-search': openSearchModal(); break;

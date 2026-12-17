@@ -128,6 +128,8 @@ body {
   display: flex;
   align-items: center;
   gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .version-pill {
@@ -941,6 +943,7 @@ body {
   font-size: 9.5px;
   color: var(--text-secondary);
   font-weight: 600;
+  margin-top: 3px;
 }
 
 /* Bento 2列卡片 */
@@ -1184,9 +1187,12 @@ body {
 /* 账单月份筛选条 */
 .chip-row {
   display: flex;
+  align-items: center;
   gap: 6px;
   overflow-x: auto;
-  padding-bottom: 2px;
+  padding: 2px 0;
+  flex-shrink: 0;
+  min-height: 32px;
   scrollbar-width: none;
 }
 
@@ -1911,14 +1917,15 @@ body {
 }
 
 .cat-pick.active {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #fff;
+  border-color: var(--cat-accent, #24A683);
+  background: var(--cat-bg, #E8F6F0);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(27, 29, 33, 0.08);
+  transform: translateY(-1px);
 }
 
 .cat-pick.active .tally-icon-box {
-  background: rgba(255, 255, 255, 0.16) !important;
-  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(27, 29, 33, 0.08);
 }
 
 .keypad {
@@ -2216,12 +2223,21 @@ body {
   }
 }
 
+@media (max-width: 860px) {
+  #btn-shared-top,
+  #btn-sim-top,
+  #btn-batch-top {
+    display: none;
+  }
+}
+
 @media (max-width: 520px) {
   .site-header-inner {
     padding: 10px 14px;
   }
 
   .brand-sub,
+  #btn-shared-top,
   #btn-sim-top,
   #btn-batch-top {
     display: none;
@@ -2260,4 +2276,546 @@ body {
   .download-section {
     padding: 0 14px 34px;
   }
+}
+
+
+/* =========================================================
+ * v1.4.0 新增真机复刻样式：小蛋来信公告挂件、共享账本、AA算账、蛋蛋互动
+ * ========================================================= */
+
+/* 首页右上角迷你蛋蛋公告挂件 */
+.home-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.announce-dock-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(53, 182, 137, 0.24);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 12px rgba(27, 29, 33, 0.06);
+  color: #1B4338;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.14s ease;
+}
+
+.announce-dock-pill:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.announce-dock-pill.dock-pulse {
+  animation: dockAbsorb 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dockAbsorb {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); box-shadow: 0 0 0 6px rgba(53, 182, 137, 0.22); }
+  100% { transform: scale(1); }
+}
+
+.announce-dock-egg {
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.announce-unread-dot {
+  position: absolute;
+  top: -2px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F05252;
+  border: 1.5px solid #FFFFFF;
+}
+
+/* 首页同坐标系「小蛋来信」公告浮层与抛物飞行收起 */
+.announce-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 62;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 18px;
+  background: rgba(20, 25, 29, 0.36);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.announce-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.announce-overlay.flying {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.announce-card {
+  width: 100%;
+  border-radius: 26px;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(18, 28, 26, 0.22);
+  transform-origin: center center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+  will-change: transform, opacity;
+}
+
+.announce-hero {
+  background: linear-gradient(135deg, #E3F8F0 0%, #F0ECFE 58%, #FFF4E4 100%);
+  padding: 13px 16px 11px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  position: relative;
+}
+
+.announce-hero-egg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  animation: mascotFloat 2.8s ease-in-out infinite;
+}
+
+.announce-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #167258;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.announce-title {
+  margin: 5px 0 0;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #16181A;
+  line-height: 1.3;
+}
+
+.announce-body {
+  padding: 14px 16px 16px;
+}
+
+.announce-letter {
+  background: #FAFBF9;
+  border: 1px solid #ECEFE9;
+  border-radius: 16px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  line-height: 1.62;
+  color: #3E464B;
+  white-space: pre-line;
+  max-height: 145px;
+  overflow-y: auto;
+}
+
+.announce-cta {
+  margin-top: 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #27AE88, #198768);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.announce-subhint {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 10.5px;
+  color: #7E878C;
+}
+
+.announce-foot {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #F0F2EF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #889297;
+}
+
+.announce-dismiss-btn {
+  border: none;
+  background: #EEF8F4;
+  color: #167258;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 账单页顶部 [ 我的账单 | ♥ 共享账单 ] 大号切换条 */
+.bills-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 12px rgba(27, 29, 33, 0.04);
+}
+
+.bills-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+}
+
+.bills-mode-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(27, 29, 33, 0.16);
+}
+
+.bills-mode-btn.shared-tab.active {
+  background: linear-gradient(135deg, #24A683, #1B8A6B);
+}
+
+.mode-count-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.bills-mode-btn:not(.active) .mode-count-badge {
+  background: #FFE8EE;
+  color: #D94F70;
+}
+
+/* 防止纵向 flex 容器压扁横向滚动条与卡片 */
+.tab-page > * {
+  flex-shrink: 0;
+}
+
+/* 共享账本横向切换条 */
+.shared-ledger-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0;
+  flex-shrink: 0;
+  min-height: 36px;
+  scrollbar-width: none;
+}
+
+.shared-ledger-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.shared-ledger-pill {
+  flex-shrink: 0;
+  border: 1px solid rgba(27, 29, 33, 0.08);
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 14px;
+  padding: 7px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.shared-ledger-pill.active {
+  border-color: #24A683;
+  background: #E8F8F2;
+  color: #136B52;
+  box-shadow: 0 4px 10px rgba(36, 166, 131, 0.14);
+}
+
+.shared-ledger-pill.add-pill {
+  border-style: dashed;
+  border-color: #B8C4C0;
+  color: var(--text-secondary);
+}
+
+.shared-pill-members {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(27, 29, 33, 0.06);
+  color: var(--text-secondary);
+}
+
+.shared-ledger-pill.active .shared-pill-members {
+  background: rgba(22, 114, 88, 0.14);
+  color: #136B52;
+}
+
+/* 共享账本三颗糖果快捷操作钮 */
+.shared-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.shared-quick-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 9px 6px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.12s ease;
+}
+
+.shared-quick-btn:active {
+  transform: scale(0.96);
+}
+
+.shared-quick-btn.invite {
+  background: #FFF0F3;
+  color: #D4476B;
+}
+
+.shared-quick-btn.aa {
+  background: #E5F8F1;
+  color: #167A5E;
+}
+
+.shared-quick-btn.manage {
+  background: #EFEAFE;
+  color: #6750D6;
+}
+
+/* 共享账本成员筛选与彩色花名标签 */
+.member-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* 邀请码双端凭证大卡 & AA 结账卡 */
+.invite-code-hero {
+  margin: 10px 0;
+  padding: 16px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #E8F8F2 0%, #F2EEFF 100%);
+  border: 1px solid #D5EDE4;
+  text-align: center;
+}
+
+.invite-code-digits {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  color: #136B52;
+  margin: 4px 0 6px;
+  padding-left: 0.22em;
+}
+
+.aa-transfer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #F4FBF8;
+  border: 1px solid #D4EFE4;
+  margin-bottom: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.aa-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 4px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.aa-member-row:last-child {
+  border-bottom: none;
+}
+
+/* 成员小蛋头像墙 */
+.member-wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.member-wall-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.member-wall-egg {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: #F4F7F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+}
+
+/* 记一笔防呆选本胶囊 & 寝室高频快捷标签 */
+.ledger-pick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(36, 166, 131, 0.28);
+  background: #EDF9F4;
+  color: #146E54;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  max-width: 155px;
+}
+
+.ledger-pick-pill.is-shared {
+  background: #FFF0F4;
+  border-color: rgba(212, 71, 107, 0.28);
+  color: #C43B5E;
+}
+
+.ledger-pick-pill span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dorm-quick-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 0 8px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.dorm-quick-row::-webkit-scrollbar {
+  display: none;
+}
+
+.dorm-quick-chip {
+  flex-shrink: 0;
+  border: 1px solid rgba(27, 29, 33, 0.08);
+  background: #FFFFFF;
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.dorm-quick-chip:hover {
+  background: #EDF9F4;
+  border-color: #8FDAC2;
+  color: #146E54;
+}
+
+/* 蛋蛋戳一戳压扁弹跳动画 */
+.egg-interactive {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.egg-interactive.squish {
+  animation: eggSquish 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes eggSquish {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.22, 0.78); }
+  70% { transform: scale(0.94, 1.08); }
+  100% { transform: scale(1, 1); }
+}
+
+.egg-speech-bubble {
+  position: absolute;
+  top: -26px;
+  right: -2px;
+  white-space: nowrap;
+  background: #181A1C;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
 }

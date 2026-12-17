@@ -7,7 +7,7 @@
   <meta name="description" content="日常账本 v1.4.0 — 无广告、本地优先的安卓记账软件。小米、vivo、OPPO 实测支持微信/支付宝无感自动记账；荣耀支持手动截屏与相册多图离线批量识账，全新支持情侣/寝室多人共享账本与苹果/电脑网页互通版。" />
   <title>日常账本 v1.4.0 — 顺手、无广告的安卓记账软件</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='20' y1='10' x2='80' y2='90' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2376E4C5'/%3E%3Cstop offset='1' stop-color='%234CC6A3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='%23EEF9F0'/%3E%3Cpath d='M50 16C34 16 20 34 20 57c0 18 11 27 30 27s30-9 30-27C80 34 66 16 50 16z' fill='url(%23g)'/%3E%3Ccircle cx='39' cy='48' r='4.5' fill='%231B1D21'/%3E%3Ccircle cx='61' cy='48' r='4.5' fill='%231B1D21'/%3E%3Ccircle cx='74' cy='74' r='16' fill='%231B1D21'/%3E%3Ctext x='74' y='80' text-anchor='middle' fill='%23FFF' font-size='18' font-weight='800' font-family='sans-serif'%3E%C2%A5%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=20261216c" />
+  <link rel="stylesheet" href="./styles.css?v=20261216e" />
 </head>
 <body>
   <div class="page-bg" aria-hidden="true">
@@ -28,6 +28,9 @@
         </div>
       </div>
       <div class="header-actions">
+        <button type="button" class="btn-ghost" id="btn-shared-top" title="在右侧预览里体验情侣/寝室共享账本与 AA 算账">
+          试一下情侣/寝室共享
+        </button>
         <button type="button" class="btn-ghost" id="btn-sim-top" title="在右侧预览里触发一次自动入账顶部卡片">
           试一下入账弹窗
         </button>
@@ -177,7 +180,10 @@
             </button>
           </nav>
 
-          <!-- App 内部抽屉、主弹窗与二级弹窗宿主（记一笔、批量识账、自动记账、日历、日期选择等） -->
+          <!-- 首页「小蛋来信」同坐标系全屏公告浮层（支持抛物飞入右上角小蛋挂件） -->
+          <div class="announce-overlay" id="announce-overlay" aria-hidden="true"></div>
+
+          <!-- App 内部抽屉、主弹窗与二级弹窗宿主（记一笔、批量识账、自动记账、日历、日期选择、共享管理/AA/邀请卡等） -->
           <div class="sheet-backdrop" id="sheet-backdrop"></div>
           <div class="app-sheet" id="app-sheet" aria-hidden="true"></div>
           <div class="app-modal" id="app-modal" aria-hidden="true"></div>
@@ -259,6 +265,6 @@
     <p>日常账本 <span data-release-version>v1.4.0</span> · 遇到问题或有建议欢迎加微信交流：XPv9010</p>
   </footer>
 
-  <script src="./app.js?v=20261216c"></script>
+  <script src="./app.js?v=20261216d"></script>
 </body>
 </html>
