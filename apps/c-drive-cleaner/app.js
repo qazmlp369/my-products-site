@@ -1,66 +1,39 @@
 (() => {
   'use strict';
 
-  const CHARACTERS = {
-    xingche: {
-      name: '星澈 · 清理特工',
-      idle: './assets/xingche-idle.png',
-      scan: './assets/xingche-scan.png',
-      cheer: './assets/xingche-cheer.png',
-      speech: {
-        cache_idle: '我是星澈。点下方「开始扫描」，我帮你排查白名单里的旧临时缓存，绝不误碰重要文件。',
-        large_idle: '切到 C 盘瘦身了！可以直接勾选大文件安全转存到 D 盘，或查看高占用软件排行。',
-        empty_idle: '选好要整理的目录后点「扫描空文件夹」，套娃空目录会自动折叠，放心清理。',
-        scanning: '正在只读扫描白名单目录，系统核心、程序本体与个人文档已全程锁定保护…',
-        confirm: '扫描完成！核对勾选清单后点击「开始清理」，可选移入回收站或 24 路极速直删。',
-        done: '任务漂亮完成！选中冗余已安全清理完毕，C 盘清爽多了 ✨',
-      },
-    },
-    mochuan: {
-      name: '墨川 · 首席管家',
-      idle: './assets/mochuan-idle.png',
-      scan: './assets/mochuan-scan.png',
-      cheer: './assets/mochuan-cheer.png',
-      speech: {
-        cache_idle: '您好，我是墨川。按下「开始扫描」，我将为您梳理可安全释放的系统与浏览器冗余缓存。',
-        large_idle: 'C 盘大文件转存严格执行“复制 → 校验一致 → 原文件入回收站”，零丢失风险。',
-        empty_idle: '已为您保护 .git、node_modules 与系统软链接，仅定位确认无文件的空目录。',
-        scanning: '正在逐项核验白名单路径与文件占用状态，请稍候片刻…',
-        confirm: '清单已整理妥当，请您确认勾选范围后再执行清理操作。',
-        done: '全部清理完毕，空间已顺利释放，可随时在 Windows 回收站中查看记录。',
-      },
-    },
-  };
-
-  const WHITELIST_RULES = [
-    { name: '用户临时文件', desc: '24 小时前临时与日志', badge: '安全推荐', tone: '' },
-    { name: '系统视图缓存', desc: '资源管理器缩略图缓存', badge: '安全推荐', tone: '' },
-    { name: '浏览器网页缓存', desc: 'Edge / Chrome 静态缓存', badge: '安全推荐', tone: '' },
-    { name: '诊断与崩溃日志', desc: '应用崩溃转储报告', badge: '安全推荐', tone: '' },
-    { name: '应用更新残留', desc: 'Electron 升级临时包', badge: '安全推荐', tone: '' },
-    { name: '图形着色器缓存', desc: 'DirectX 着色器缓存', badge: '谨慎可选', tone: 'warn' },
-  ];
-
-  const PROTECTED_ZONES = [
-    { name: 'Windows 系统目录', desc: 'System32 / WinSxS 绝不触碰', badge: '硬拦截', tone: 'lock' },
-    { name: '已安装程序本体', desc: 'Program Files 全盘保护', badge: '硬拦截', tone: 'lock' },
-    { name: '个人文档与桌面', desc: '桌面 / 文档 / 图片不自动清理', badge: '硬拦截', tone: 'lock' },
-    { name: '浏览器账号与密码', desc: 'Cookie / 书签 / 登录态锁定', badge: '硬拦截', tone: 'lock' },
+  const SCOPE_CATEGORIES = [
+    { name: '用户临时文件', warn: false },
+    { name: '旧安装残留', warn: false },
+    { name: '浏览器网页缓存', warn: false },
+    { name: '常用软件纯缓存', warn: false },
+    { name: '系统视图缓存', warn: false },
+    { name: '诊断与崩溃日志', warn: false },
+    { name: '应用更新残留', warn: false },
+    { name: '图形着色器缓存', warn: true },
+    { name: '开发包管理缓存', warn: true },
   ];
 
   const INITIAL_CACHE_ITEMS = [
-    { id: 'c1', name: '用户临时文件 (Temp)', detail: '312 个超过 24 小时的旧临时文件', sizeMb: 642, checked: true },
-    { id: 'c2', name: 'Edge / Chrome 网页缓存', detail: '486 个网页图片与脚本静态缓存', sizeMb: 418, checked: true },
-    { id: 'c3', name: '应用升级残留 (SquirrelTemp)', detail: '19 个已完成更新的历史安装包', sizeMb: 294, checked: true },
-    { id: 'c4', name: '系统缩略图与图标缓存', detail: '14 个视图索引缓存文件', sizeMb: 86, checked: true },
-    { id: 'c5', name: 'DirectX 着色器缓存', detail: '8 个可自动重建的图形缓存', sizeMb: 124, checked: false },
+    { id: 'c1', name: '用户临时文件 (Temp)', detail: '342 个超过 24 小时的临时与日志文件', sizeMb: 684, checked: true },
+    { id: 'c2', name: 'Edge / Chrome 网页缓存', detail: '518 个网页图片与脚本静态缓存', sizeMb: 462, checked: true },
+    { id: 'c3', name: '常用软件纯缓存 (VS Code / 飞书)', detail: 'GPUCache 与 Code Cache 可再生目录', sizeMb: 386, checked: true },
+    { id: 'c4', name: '应用升级残留 (SquirrelTemp)', detail: '16 个已完成升级的历史安装包', sizeMb: 274, checked: true },
+    { id: 'c5', name: 'DirectX / NVIDIA 着色器缓存', detail: '9 个可自动重建的图形缓存', sizeMb: 148, checked: false },
+  ];
+
+  const INITIAL_DEEP_ITEMS = [
+    { id: 'd1', name: '系统休眠文件 (hiberfil.sys)', detail: '关闭休眠立刻释放，可随时一键恢复，绝不碰个人文件', sizeMb: 12697, checked: true },
+    { id: 'd2', name: 'Windows 更新下载缓存', detail: 'SoftwareDistribution\\Download 旧系统更新安装包', sizeMb: 1640, checked: true },
+    { id: 'd3', name: '系统临时目录与蓝屏转储', detail: 'Windows\\Temp、Minidump 与旧 CBS 日志', sizeMb: 428, checked: true },
+    { id: 'd4', name: '显卡旧驱动安装包 (NVIDIA / AMD)', detail: '仅清理历史解压安装包，不影响当前显卡驱动', sizeMb: 392, checked: true },
+    { id: 'd5', name: 'DISM 官方组件精简 (WinSxS)', detail: '系统自带 StartComponentCleanup 清理旧补丁备份', sizeMb: 2450, checked: false },
   ];
 
   const INITIAL_LARGE_FILES = [
     { id: 'l1', name: '2026_旅行航拍原片.mp4', path: '视频 · Videos', sizeMb: 2480, checked: true },
     { id: 'l2', name: '设计素材归档_合集.zip', path: '下载 · Downloads', sizeMb: 1620, checked: true },
-    { id: 'l3', name: '项目演示录屏_高清.mkv', path: '桌面 · Desktop', sizeMb: 890, checked: false },
-    { id: 'l4', name: '安装包_旧版SDK.iso', path: '下载 · Downloads', sizeMb: 1140, checked: true },
+    { id: 'l3', name: '安装包_旧版SDK.iso', path: '下载 · Downloads', sizeMb: 1140, checked: true },
+    { id: 'l4', name: '项目演示录屏_高清.mkv', path: '桌面 · Desktop', sizeMb: 890, checked: false },
   ];
 
   const TOP_APPS = [
@@ -68,14 +41,6 @@
     { name: '微信本地聊天数据', sizeGb: 7.8, pct: 76 },
     { name: 'Docker Desktop 镜像缓存', sizeGb: 6.2, pct: 61 },
     { name: 'Adobe Photoshop 2025', sizeGb: 4.5, pct: 44 },
-    { name: '网易云 / 剪映本地素材', sizeGb: 3.1, pct: 31 },
-  ];
-
-  const EMPTY_ROOTS = [
-    { id: 'desktop', name: '桌面', path: 'C:\\Users\\Demo\\Desktop', selected: true },
-    { id: 'downloads', name: '下载', path: 'C:\\Users\\Demo\\Downloads', selected: true },
-    { id: 'documents', name: '文档', path: 'C:\\Users\\Demo\\Documents', selected: true },
-    { id: 'pictures', name: '图片', path: 'C:\\Users\\Demo\\Pictures', selected: true },
   ];
 
   const INITIAL_EMPTY_RESULTS = [
@@ -85,8 +50,8 @@
     { id: 'e4', name: '导出素材缓存\\空目录', path: 'C:\\Users\\Demo\\Pictures\\导出素材缓存', checked: true },
   ];
 
-  function clone(obj) {
-    return JSON.parse(JSON.stringify(obj));
+  function clone(v) {
+    return JSON.parse(JSON.stringify(v));
   }
 
   function formatSize(mb) {
@@ -95,28 +60,26 @@
   }
 
   let state = createInitialState();
-  let scanTimer = null;
+  let timer = null;
 
   function createInitialState() {
     return {
-      theme: 'frost',
-      charId: 'xingche',
-      mode: 'cache',        // cache | large | empty
-      cacheSubTab: 'rules', // rules | protected
-      largeSubTab: 'files', // files | apps
-      phase: 'idle',        // idle | scanning | results | done
-      scanProgress: 0,
-      scanPath: '',
-      freeGb: 217.0,
+      theme: 'light', // light | dark
+      mode: 'cache',  // cache | deep | large | empty
+      phase: 'idle',  // idle | running | results
+      drawerOpen: false,
+      largeTab: 'files',
+      progress: 0,
+      logs: [],
+      freeGb: 205.0,
       totalGb: 475.0,
       releasedMbTotal: 0,
-      deleteMethod: 'recycle', // recycle | permanent
       cacheItems: clone(INITIAL_CACHE_ITEMS),
+      deepItems: clone(INITIAL_DEEP_ITEMS),
       largeFiles: clone(INITIAL_LARGE_FILES),
-      emptyRoots: clone(EMPTY_ROOTS),
       emptyResults: clone(INITIAL_EMPTY_RESULTS),
       emptyScanned: false,
-      lastNotice: '',
+      statusText: '待机中 · 点击下方按钮体验扫描或深度清理',
     };
   }
 
@@ -124,592 +87,560 @@
     simWindow: document.getElementById('sim-window'),
     themeIndicator: document.getElementById('theme-indicator'),
     themeIcon: document.getElementById('sim-theme-icon'),
-    charName: document.getElementById('sim-char-name'),
-    statusPill: document.getElementById('sim-status-pill'),
-    speech: document.getElementById('sim-speech'),
-    charImg: document.getElementById('sim-char-img'),
-    actionBtn: document.getElementById('sim-action-btn'),
+    statusDot: document.getElementById('sim-status-dot'),
+    statusText: document.getElementById('sim-status-text'),
     workspace: document.getElementById('sim-workspace'),
     modalBackdrop: document.getElementById('sim-modal-backdrop'),
     modal: document.getElementById('sim-modal'),
   };
 
+  function clearTimer() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function setStatus(text, busy = false) {
+    state.statusText = text;
+    els.statusText.textContent = text;
+    els.statusDot.classList.toggle('busy', busy);
+  }
+
   function toggleTheme() {
-    state.theme = state.theme === 'frost' ? 'obsidian' : 'frost';
+    state.theme = state.theme === 'light' ? 'dark' : 'light';
     renderAll();
   }
 
-  function updateSidebar() {
-    const ch = CHARACTERS[state.charId];
-    els.charName.textContent = ch.name;
-
-    let sprite = ch.idle;
-    let spriteClass = 'char-sprite';
-    let pill = '待机中';
-    let speechText = ch.speech[`${state.mode}_idle`];
-
-    if (state.phase === 'scanning') {
-      sprite = ch.scan;
-      spriteClass = 'char-sprite is-scanning';
-      pill = '扫描中';
-      speechText = ch.speech.scanning;
-    } else if (state.phase === 'results') {
-      sprite = ch.idle;
-      pill = '待确认';
-      speechText = ch.speech.confirm;
-    } else if (state.phase === 'done') {
-      sprite = ch.cheer;
-      spriteClass = 'char-sprite is-cheer';
-      pill = '已释放';
-      speechText = state.lastNotice || ch.speech.done;
-    }
-
-    els.charImg.src = sprite;
-    els.charImg.className = spriteClass;
-    els.statusPill.textContent = pill;
-    els.speech.textContent = speechText;
-
-    const btnLabels = {
-      cache: state.phase === 'scanning' ? '扫描中…' : (state.phase === 'results' ? '重新扫描' : '开始扫描'),
-      large: state.phase === 'scanning' ? '排查中…' : '扫描 C 盘大文件',
-      empty: state.phase === 'scanning' ? '排查中…' : '扫描空文件夹',
+  function switchMode(mode) {
+    clearTimer();
+    state.mode = mode;
+    state.phase = 'idle';
+    const hints = {
+      cache: '待机中 · 9 大类安全白名单，绝不误碰个人文件',
+      deep: '深度大扫除 · 休眠文件与系统缓存最高可释 17+ GB',
+      large: 'C 盘瘦身 · 大文件三步防丢转存 D 盘与软件排行',
+      empty: '空文件夹整理 · 自动跳过 .git 与 node_modules',
     };
-    els.actionBtn.textContent = btnLabels[state.mode];
-    els.actionBtn.disabled = state.phase === 'scanning';
-
-    document.querySelectorAll('.char-pill').forEach((b) => {
-      b.classList.toggle('active', b.dataset.char === state.charId);
-    });
+    setStatus(hints[mode], false);
+    renderAll();
   }
 
   function updateChrome() {
     els.simWindow.dataset.theme = state.theme;
-    els.themeIndicator.textContent = state.theme === 'frost' ? '云境极光 · 浅色' : '黑曜霓虹 · 深色';
-    els.themeIcon.innerHTML = state.theme === 'frost'
+    els.themeIndicator.textContent = state.theme === 'light' ? '银白液态玻璃 · 浅色' : '深空黑曜玻璃 · 深色';
+    els.themeIcon.innerHTML = state.theme === 'light'
       ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
       : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>';
-
-    document.querySelectorAll('.mode-tab').forEach((btn) => {
+    els.statusText.textContent = state.statusText;
+    document.querySelectorAll('.mac-nav-item').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.mode === state.mode);
     });
   }
 
-  function renderCacheMode() {
-    const usedPct = (((state.totalGb - state.freeGb) / state.totalGb) * 100);
-    const radius = 34;
-    const circumference = 2 * Math.PI * radius;
-    const offset = circumference * (1 - usedPct / 100);
+  function runAnimatedTask(steps, onDone) {
+    clearTimer();
+    state.phase = 'running';
+    state.progress = 8;
+    state.logs = [steps[0]];
+    setStatus('正在执行任务，请稍候…', true);
+    renderWorkspace();
 
-    const ringHtml = `
-      <div class="hero-ring-card">
-        <div class="ring-wrap">
-          <svg class="ring-svg" viewBox="0 0 86 86">
-            <defs>
-              <linearGradient id="simRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="${state.theme === 'frost' ? '#2563EB' : '#38BDF8'}"/>
-                <stop offset="100%" stop-color="${state.theme === 'frost' ? '#06B6D4' : '#A78BFA'}"/>
-              </linearGradient>
-            </defs>
-            <circle class="ring-track" cx="43" cy="43" r="${radius}"></circle>
-            <circle class="ring-fill" cx="43" cy="43" r="${radius}" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
-          </svg>
-          <div class="ring-center">
-            <strong class="tnum">${state.freeGb.toFixed(1)} GB</strong>
-            <span>已用 ${usedPct.toFixed(1)}%</span>
-          </div>
-        </div>
-        <div class="ring-meta">
-          <h3>${state.releasedMbTotal > 0 ? `本次已安全释放 ${formatSize(state.releasedMbTotal)}` : 'C 盘状态健康，随时一键释放冗余'}</h3>
-          <p>只读扫描安全白名单，硬拦截系统、文档与登录态；支持高速微批回收站或并发直删。</p>
-          <div class="mini-chips">
-            <span class="mini-chip">4 重红线防护</span>
-            <span class="mini-chip">回收站可还原</span>
-          </div>
-        </div>
-      </div>
-    `;
+    let idx = 1;
+    timer = setInterval(() => {
+      if (idx < steps.length) {
+        state.logs.push(steps[idx]);
+        state.progress = Math.min(96, Math.round(((idx + 1) / steps.length) * 95));
+        idx += 1;
+        renderWorkspace();
+      } else {
+        clearTimer();
+        state.progress = 100;
+        onDone();
+      }
+    }, 240);
+  }
 
-    if (state.phase === 'scanning') {
+  function startCacheScan() {
+    switchMode('cache');
+    runAnimatedTask(
+      [
+        '[安全校验] 锁定 System32 / Program Files / 个人文档 / 浏览器登录态',
+        '[扫描] 用户临时文件 (AppData\\Local\\Temp)...',
+        '[扫描] Edge / Chrome 网页静态缓存...',
+        '[扫描] VS Code / 飞书 / 钉钉纯缓存目录...',
+        '[完成] 共发现可安全释放缓存，等待确认勾选',
+      ],
+      () => {
+        state.phase = 'results';
+        setStatus('扫描完成 · 核对清单后可选择回收站或直删', false);
+        renderAll();
+      }
+    );
+  }
+
+  function openModal(html) {
+    els.modal.innerHTML = html;
+    els.modalBackdrop.hidden = false;
+  }
+
+  function closeModal() {
+    els.modalBackdrop.hidden = true;
+    els.modal.innerHTML = '';
+  }
+
+  function renderCacheView() {
+    if (state.phase === 'running') {
       els.workspace.innerHTML = `
-        ${ringHtml}
-        <div class="scan-progress-box">
-          <strong>正在高速侦察白名单缓存目录… (${state.scanProgress}%)</strong>
-          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${state.scanProgress}%"></div></div>
-          <div class="scan-path-label">${state.scanPath}</div>
+        <div class="sim-console">
+          <strong>正在高速扫描安全白名单… (${state.progress}%)</strong>
+          <div class="sim-progress-track"><div class="sim-progress-fill" style="width:${state.progress}%"></div></div>
+          <div class="sim-log-box">${state.logs.map((l) => `<div>${l}</div>`).join('')}</div>
         </div>
       `;
       return;
     }
 
     if (state.phase === 'results') {
-      const checkedItems = state.cacheItems.filter((i) => i.checked);
-      const selectedMb = checkedItems.reduce((sum, i) => sum + i.sizeMb, 0);
-      const listHtml = state.cacheItems.map((item) => `
-        <label class="result-item">
-          <span class="result-left">
-            <input type="checkbox" data-cache-id="${item.id}" ${item.checked ? 'checked' : ''} />
-            <span>
-              <div class="result-title">${item.name}</div>
-              <div class="result-sub">${item.detail}</div>
-            </span>
-          </span>
-          <span class="result-size tnum">${formatSize(item.sizeMb)}</span>
-        </label>
-      `).join('');
-
+      const checked = state.cacheItems.filter((i) => i.checked);
+      const totalMb = checked.reduce((s, i) => s + i.sizeMb, 0);
       els.workspace.innerHTML = `
-        ${ringHtml}
-        <div class="result-list">${listHtml}</div>
+        <div class="sim-list-card">
+          ${state.cacheItems.map((item) => `
+            <label class="sim-row">
+              <span class="sim-row-left">
+                <input type="checkbox" data-cache-id="${item.id}" ${item.checked ? 'checked' : ''} />
+                <span class="sim-row-text">
+                  <strong>${item.name}</strong>
+                  <small>${item.detail}</small>
+                </span>
+              </span>
+              <span class="sim-row-size tnum">${formatSize(item.sizeMb)}</span>
+            </label>
+          `).join('')}
+        </div>
         <div class="sim-action-bar">
-          <div class="sim-summary">已选 <strong>${checkedItems.length}</strong> 项，共 <strong class="tnum">${formatSize(selectedMb)}</strong></div>
-          <div class="sim-bar-btns">
-            <button type="button" class="sim-btn-sec" id="btn-cache-toggle-all">${checkedItems.length === state.cacheItems.length ? '清空勾选' : '全选'}</button>
-            <button type="button" class="sim-btn-pri" id="btn-open-clean-modal" ${checkedItems.length === 0 ? 'disabled' : ''}>开始清理</button>
+          <div class="sim-action-summary">已选 <strong>${checked.length}</strong> 项 · 预计释放 <strong class="tnum">${formatSize(totalMb)}</strong></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="sim-btn-soft" id="sim-back-home">返回</button>
+            <button type="button" class="sim-btn-primary" id="sim-clean-cache" ${totalMb === 0 ? 'disabled' : ''}>开始清理</button>
           </div>
         </div>
       `;
       return;
     }
 
-    const list = state.cacheSubTab === 'rules' ? WHITELIST_RULES : PROTECTED_ZONES;
-    const cardsHtml = list.map((r) => `
-      <div class="rule-card">
-        <div>
-          <strong>${r.name}</strong>
-          <span>${r.desc}</span>
-        </div>
-        <span class="rule-badge ${r.tone}">${r.badge}</span>
-      </div>
-    `).join('');
+    const usedPct = ((state.totalGb - state.freeGb) / state.totalGb) * 100;
+    const radius = 40;
+    const circ = 2 * Math.PI * radius;
+    const offset = circ * (1 - usedPct / 100);
 
     els.workspace.innerHTML = `
-      ${ringHtml}
-      <div class="sub-tabs">
-        <div class="sub-tab-group">
-          <button type="button" class="sub-tab ${state.cacheSubTab === 'rules' ? 'active' : ''}" data-cache-sub="rules">安全白名单 (6)</button>
-          <button type="button" class="sub-tab ${state.cacheSubTab === 'protected' ? 'active' : ''}" data-cache-sub="protected">绝对保护禁区 (4)</button>
+      <div class="sim-hero-card">
+        <div class="sim-ring-wrap">
+          <svg class="sim-ring-svg" viewBox="0 0 102 102">
+            <defs>
+              <linearGradient id="simRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1b88ff"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <circle class="sim-ring-track" cx="51" cy="51" r="${radius}"></circle>
+            <circle class="sim-ring-fill" cx="51" cy="51" r="${radius}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+          </svg>
+          <div class="sim-ring-center">
+            <strong class="tnum">${state.freeGb.toFixed(1)} GB</strong>
+            <span>已用 ${usedPct.toFixed(1)}%</span>
+          </div>
         </div>
-        <span class="sub-hint">点左侧「开始扫描」体验</span>
+
+        <h3 class="sim-hero-title">${state.releasedMbTotal > 0 ? `本次已释放 ${formatSize(state.releasedMbTotal)}` : 'C: 盘状态健康，随时释放冗余缓存'}</h3>
+        <p class="sim-hero-sub">仅扫描 9 大类安全白名单目录，硬拦截系统与个人文档；如需释放 10～30 GB，可切换到左侧「深度大扫除」。</p>
+
+        <div class="sim-disk-pills">
+          <span class="sim-disk-pill tnum">C: 已用 ${usedPct.toFixed(1)}%</span>
+          <span class="sim-disk-pill tnum">D: 已用 63.7%</span>
+          <span class="sim-disk-pill">4 重红线保护</span>
+        </div>
+
+        <div class="sim-cta-row">
+          <button type="button" class="sim-btn-primary" id="sim-start-scan">立即扫描临时缓存</button>
+          <button type="button" class="sim-btn-soft" id="sim-goto-deep">⚡ 深度大扫除 →</button>
+        </div>
       </div>
-      <div class="rule-grid">${cardsHtml}</div>
-    `;
-  }
 
-  function renderLargeMode() {
-    const topHtml = `
-      <div class="slim-top-grid">
-        <div class="slim-metric">
-          <span>C 盘当前可用空间</span>
-          <strong class="tnum">${state.freeGb.toFixed(1)} GB 可用</strong>
-        </div>
-        <div class="slim-metric">
-          <span>安全转存目标盘</span>
-          <code>D:\\扫扫团子_C盘转存</code>
-        </div>
-      </div>
-      <div class="sub-tabs">
-        <div class="sub-tab-group">
-          <button type="button" class="sub-tab ${state.largeSubTab === 'files' ? 'active' : ''}" data-large-sub="files">个人大文件 (${state.largeFiles.length})</button>
-          <button type="button" class="sub-tab ${state.largeSubTab === 'apps' ? 'active' : ''}" data-large-sub="apps">C 盘高占用软件 (5)</button>
-        </div>
-        <span class="sub-hint">先复制校验再处理源文件</span>
-      </div>
-    `;
-
-    if (state.largeSubTab === 'apps') {
-      const bars = TOP_APPS.map((a) => `
-        <div class="bar-row">
-          <div class="bar-fill" style="width:${a.pct}%"></div>
-          <strong>${a.name}</strong>
-          <span class="tnum">${a.sizeGb.toFixed(1)} GB</span>
-        </div>
-      `).join('');
-
-      els.workspace.innerHTML = `
-        ${topHtml}
-        <div class="barlist">${bars}</div>
-        <div class="sim-action-bar">
-          <div class="sim-summary">已装软件绑定注册表不可硬剪，客户端可一键直达系统应用卸载重装至 D 盘。</div>
-        </div>
-      `;
-      return;
-    }
-
-    if (!state.largeFiles.length) {
-      els.workspace.innerHTML = `
-        ${topHtml}
-        <div class="scan-progress-box">
-          <strong>演示大文件已全部安全转存至 D 盘 ✨</strong>
-          <div class="scan-path-label">D:\\扫扫团子_C盘转存\\(按原目录分类存放)</div>
-        </div>
-      `;
-      return;
-    }
-
-    const checked = state.largeFiles.filter((f) => f.checked);
-    const totalMb = checked.reduce((sum, f) => sum + f.sizeMb, 0);
-    const rows = state.largeFiles.map((f) => `
-      <label class="result-item">
-        <span class="result-left">
-          <input type="checkbox" data-large-id="${f.id}" ${f.checked ? 'checked' : ''} />
-          <span>
-            <div class="result-title">${f.name}</div>
-            <div class="result-sub">${f.path}</div>
-          </span>
-        </span>
-        <span class="result-size tnum">${formatSize(f.sizeMb)}</span>
-      </label>
-    `).join('');
-
-    els.workspace.innerHTML = `
-      ${topHtml}
-      <div class="result-list">${rows}</div>
-      <div class="sim-action-bar">
-        <div class="sim-summary">已勾选 <strong>${checked.length}</strong> 个 (<strong class="tnum">${formatSize(totalMb)}</strong>)</div>
-        <div class="sim-bar-btns">
-          <button type="button" class="sim-btn-sec" id="btn-large-trash" ${checked.length === 0 ? 'disabled' : ''}>移入回收站</button>
-          <button type="button" class="sim-btn-pri" id="btn-large-move" ${checked.length === 0 ? 'disabled' : ''}>安全转存 D 盘</button>
-        </div>
+      <div class="sim-drawer">
+        <button type="button" class="sim-drawer-head" id="sim-toggle-drawer">
+          <span>安全扫描白名单（9 大类）· 绝对保护禁区（4 类）</span>
+          <span>${state.drawerOpen ? '收起 ▴' : '展开 ▾'}</span>
+        </button>
+        ${state.drawerOpen ? `
+          <div class="sim-drawer-body">
+            ${SCOPE_CATEGORIES.map((c) => `
+              <div class="sim-scope-chip">
+                <span>${c.name}</span>
+                <span class="sim-dot ${c.warn ? 'warn' : ''}"></span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
       </div>
     `;
   }
 
-  function renderEmptyMode() {
-    if (state.phase === 'scanning') {
+  function renderDeepView() {
+    if (state.phase === 'running') {
       els.workspace.innerHTML = `
-        <div class="scan-progress-box">
-          <strong>正在排查空文件夹并折叠嵌套空树… (${state.scanProgress}%)</strong>
-          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${state.scanProgress}%"></div></div>
-          <div class="scan-path-label">${state.scanPath}</div>
+        <div class="sim-console">
+          <strong>正在通过单次 UAC 授权执行深度大扫除… (${state.progress}%)</strong>
+          <div class="sim-progress-track"><div class="sim-progress-fill" style="width:${state.progress}%"></div></div>
+          <div class="sim-log-box">${state.logs.map((l) => `<div>${l}</div>`).join('')}</div>
         </div>
       `;
       return;
     }
 
-    if (state.emptyScanned && state.emptyResults.length) {
-      const checked = state.emptyResults.filter((e) => e.checked);
-      const rows = state.emptyResults.map((e) => `
-        <label class="result-item">
-          <span class="result-left">
-            <input type="checkbox" data-empty-id="${e.id}" ${e.checked ? 'checked' : ''} />
-            <span>
-              <div class="result-title">${e.name}</div>
-              <div class="result-sub">${e.path}</div>
+    const checked = state.deepItems.filter((i) => i.checked && i.sizeMb > 0);
+    const totalMb = checked.reduce((s, i) => s + i.sizeMb, 0);
+    const hiberItem = state.deepItems.find((i) => i.id === 'd1');
+
+    els.workspace.innerHTML = `
+      <div class="sim-kpi-row">
+        <div class="sim-kpi">
+          <span>C 盘当前可用</span>
+          <strong class="tnum">${state.freeGb.toFixed(1)} GB</strong>
+        </div>
+        <div class="sim-kpi">
+          <span>预计深度释放</span>
+          <strong class="tnum" style="color:var(--w-accent);">${formatSize(totalMb)}</strong>
+        </div>
+        <div class="sim-kpi">
+          <span>休眠文件状态</span>
+          <strong class="tnum">${hiberItem && hiberItem.sizeMb > 0 ? formatSize(hiberItem.sizeMb) : '已释放'}</strong>
+        </div>
+      </div>
+
+      <div class="sim-list-card">
+        ${state.deepItems.map((item) => `
+          <label class="sim-row">
+            <span class="sim-row-left">
+              <input type="checkbox" data-deep-id="${item.id}" ${item.checked && item.sizeMb > 0 ? 'checked' : ''} ${item.sizeMb === 0 ? 'disabled' : ''} />
+              <span class="sim-row-text">
+                <strong>${item.name}</strong>
+                <small>${item.sizeMb === 0 ? '已完成清理' : item.detail}</small>
+              </span>
             </span>
-          </span>
-          <span class="rule-badge">空目录</span>
-        </label>
-      `).join('');
+            <span class="sim-row-size tnum">${item.sizeMb === 0 ? '0 B' : formatSize(item.sizeMb)}</span>
+          </label>
+        `).join('')}
+      </div>
 
+      <div class="sim-action-bar">
+        <div class="sim-action-summary">已勾选 <strong>${checked.length}</strong> 项 · 零个人数据风险</div>
+        <button type="button" class="sim-btn-primary" id="sim-run-deep" ${totalMb === 0 ? 'disabled' : ''}>查看影响并深度清理</button>
+      </div>
+    `;
+  }
+
+  function renderLargeView() {
+    if (state.phase === 'running') {
       els.workspace.innerHTML = `
-        <div class="sub-tabs">
-          <strong style="font-size:13px;">发现 ${state.emptyResults.length} 个可安全整理的空文件夹</strong>
-          <button type="button" class="sub-tab" id="btn-empty-back">重选目录</button>
-        </div>
-        <div class="result-list">${rows}</div>
-        <div class="sim-action-bar">
-          <div class="sim-summary">清理前会实时二次复核依然为空，安全进回收站。</div>
-          <button type="button" class="sim-btn-pri" id="btn-empty-clean" ${checked.length === 0 ? 'disabled' : ''}>清理所选 (${checked.length})</button>
+        <div class="sim-console">
+          <strong>正在安全转存至 D 盘（复制 → 校验一致 → 原文件入回收站）… (${state.progress}%)</strong>
+          <div class="sim-progress-track"><div class="sim-progress-fill" style="width:${state.progress}%"></div></div>
+          <div class="sim-log-box">${state.logs.map((l) => `<div>${l}</div>`).join('')}</div>
         </div>
       `;
       return;
     }
 
-    const cards = state.emptyRoots.map((r) => `
-      <button type="button" class="dir-card ${r.selected ? 'selected' : ''}" data-root-id="${r.id}">
-        <div>
-          <strong>${r.name}</strong>
-          <span>${r.path}</span>
-        </div>
-        <span class="dir-check">${r.selected ? '✓' : ''}</span>
-      </button>
-    `).join('');
-
-    els.workspace.innerHTML = `
-      <div class="sub-tabs">
-        <strong style="font-size:13px;">选择要整理空文件夹的个人目录</strong>
-        <span class="sub-hint">自动保护 .git 与软链接</span>
-      </div>
-      <div class="bento-dir-grid">${cards}</div>
-      <div class="sim-action-bar">
-        <div class="sim-summary">${state.emptyScanned && !state.emptyResults.length ? '演示空文件夹已全部清理干净 ✨' : '勾选好目录后，点左侧「扫描空文件夹」体验。'}</div>
+    const segHtml = `
+      <div class="sim-seg">
+        <button type="button" data-large-tab="files" class="${state.largeTab === 'files' ? 'active' : ''}">C 盘大文件转存</button>
+        <button type="button" data-large-tab="apps" class="${state.largeTab === 'apps' ? 'active' : ''}">高占用软件排行</button>
       </div>
     `;
+
+    if (state.largeTab === 'apps') {
+      els.workspace.innerHTML = `
+        ${segHtml}
+        <div class="sim-list-card">
+          ${TOP_APPS.map((a) => `
+            <div class="sim-row" style="cursor:default;">
+              <div class="sim-row-text" style="flex:1;">
+                <strong>${a.name}</strong>
+                <div class="sim-app-bar"><i style="width:${a.pct}%"></i></div>
+              </div>
+              <span class="sim-row-size tnum">${a.sizeGb.toFixed(1)} GB</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      return;
+    }
+
+    const checked = state.largeFiles.filter((i) => i.checked);
+    const totalMb = checked.reduce((s, i) => s + i.sizeMb, 0);
+
+    els.workspace.innerHTML = `
+      ${segHtml}
+      <div class="sim-list-card">
+        ${state.largeFiles.length === 0
+          ? '<div class="sim-row"><div class="sim-row-text"><strong>选中大文件已全部安全转存至 D 盘</strong><small>原文件已移入回收站，核对无误后可清空回收站。</small></div></div>'
+          : state.largeFiles.map((f) => `
+            <label class="sim-row">
+              <span class="sim-row-left">
+                <input type="checkbox" data-large-id="${f.id}" ${f.checked ? 'checked' : ''} />
+                <span class="sim-row-text">
+                  <strong>${f.name}</strong>
+                  <small>${f.path}</small>
+                </span>
+              </span>
+              <span class="sim-row-size tnum">${formatSize(f.sizeMb)}</span>
+            </label>
+          `).join('')}
+      </div>
+      <div class="sim-action-bar">
+        <div class="sim-action-summary">已选 <strong>${checked.length}</strong> 个 · 预计腾出 <strong class="tnum">${formatSize(totalMb)}</strong></div>
+        <button type="button" class="sim-btn-primary" id="sim-move-large" ${totalMb === 0 ? 'disabled' : ''}>安全转存到 D 盘</button>
+      </div>
+    `;
+  }
+
+  function renderEmptyView() {
+    if (!state.emptyScanned) {
+      els.workspace.innerHTML = `
+        <div class="sim-hero-card">
+          <h3 class="sim-hero-title">整理用户目录中的冗余空文件夹</h3>
+          <p class="sim-hero-sub">自动保护 .git、node_modules 与系统软链接，套娃空目录自动折叠为顶层一项展示。</p>
+          <div class="sim-disk-pills">
+            <span class="sim-disk-pill">桌面</span>
+            <span class="sim-disk-pill">下载</span>
+            <span class="sim-disk-pill">文档</span>
+            <span class="sim-disk-pill">图片</span>
+          </div>
+          <button type="button" class="sim-btn-primary" id="sim-scan-empty">扫描空文件夹</button>
+        </div>
+      `;
+      return;
+    }
+
+    const checked = state.emptyResults.filter((i) => i.checked);
+    els.workspace.innerHTML = `
+      <div class="sim-list-card">
+        ${state.emptyResults.length === 0
+          ? '<div class="sim-row"><div class="sim-row-text"><strong>空文件夹已全部清理干净</strong><small>所有已删空目录均已安全移入 Windows 回收站。</small></div></div>'
+          : state.emptyResults.map((e) => `
+            <label class="sim-row">
+              <span class="sim-row-left">
+                <input type="checkbox" data-empty-id="${e.id}" ${e.checked ? 'checked' : ''} />
+                <span class="sim-row-text">
+                  <strong>${e.name}</strong>
+                  <small>${e.path}</small>
+                </span>
+              </span>
+              <span class="sim-row-size">空目录</span>
+            </label>
+          `).join('')}
+      </div>
+      <div class="sim-action-bar">
+        <div class="sim-action-summary">已选 <strong>${checked.length}</strong> 个空目录</div>
+        <button type="button" class="sim-btn-primary" id="sim-clean-empty" ${checked.length === 0 ? 'disabled' : ''}>移入回收站</button>
+      </div>
+    `;
+  }
+
+  function renderWorkspace() {
+    if (state.mode === 'cache') renderCacheView();
+    else if (state.mode === 'deep') renderDeepView();
+    else if (state.mode === 'large') renderLargeView();
+    else renderEmptyView();
   }
 
   function renderAll() {
     updateChrome();
-    updateSidebar();
-    if (state.mode === 'cache') renderCacheMode();
-    else if (state.mode === 'large') renderLargeMode();
-    else renderEmptyMode();
+    renderWorkspace();
   }
 
-  function startScanFlow() {
-    if (scanTimer) clearInterval(scanTimer);
-
-    if (state.mode === 'large') {
-      state.largeSubTab = 'files';
-      if (!state.largeFiles.length) state.largeFiles = clone(INITIAL_LARGE_FILES);
-      state.phase = 'results';
-      renderAll();
-      return;
-    }
-
-    const paths = state.mode === 'cache'
-      ? [
-          'C:\\Users\\Demo\\AppData\\Local\\Temp',
-          'C:\\Users\\Demo\\AppData\\Local\\Microsoft\\Edge\\Cache',
-          'C:\\Users\\Demo\\AppData\\Local\\Microsoft\\Windows\\Explorer',
-          'C:\\Users\\Demo\\AppData\\Local\\SquirrelTemp',
-        ]
-      : [
-          'C:\\Users\\Demo\\Desktop',
-          'C:\\Users\\Demo\\Downloads',
-          'C:\\Users\\Demo\\Documents',
-          'C:\\Users\\Demo\\Pictures',
-        ];
-
-    state.phase = 'scanning';
-    state.scanProgress = 8;
-    state.scanPath = paths[0];
-    renderAll();
-
-    let step = 0;
-    scanTimer = setInterval(() => {
-      step += 1;
-      state.scanProgress = Math.min(100, step * 23);
-      state.scanPath = paths[Math.min(paths.length - 1, Math.floor(step / 1.2))];
-      if (state.scanProgress >= 100) {
-        clearInterval(scanTimer);
-        scanTimer = null;
-        if (state.mode === 'cache') {
-          state.cacheItems = clone(INITIAL_CACHE_ITEMS);
-        } else if (state.mode === 'empty') {
-          state.emptyScanned = true;
-          state.emptyResults = clone(INITIAL_EMPTY_RESULTS);
-        }
-        state.phase = 'results';
-      }
-      renderAll();
-    }, 220);
-  }
-
-  function openCleanModal() {
-    const checked = state.cacheItems.filter((i) => i.checked);
-    const totalMb = checked.reduce((sum, i) => sum + i.sizeMb, 0);
-    els.modal.innerHTML = `
-      <h4>确认清理 ${checked.length} 类缓存（共 ${formatSize(totalMb)}）</h4>
-      <p>请根据习惯选择本次删除方式：</p>
-      <div class="del-mode-options">
-        <button type="button" class="del-option ${state.deleteMethod === 'recycle' ? 'active' : ''}" data-method="recycle">
-          <strong>移入 Windows 回收站（推荐 · 可还原）</strong>
-          <span>120 项微批高速送入回收站，发现误清可随时无损找回。</span>
-        </button>
-        <button type="button" class="del-option ${state.deleteMethod === 'permanent' ? 'active' : ''}" data-method="permanent">
-          <strong>彻底永久删除（24 路并发 · 极速）</strong>
-          <span>绕过回收站直接释放磁盘空间，适合大批量零碎缓存。</span>
-        </button>
-      </div>
-      <div class="sim-modal-actions">
-        <button type="button" class="sim-btn-sec" id="modal-cancel">取消</button>
-        <button type="button" class="sim-btn-pri" id="modal-confirm">立即执行</button>
-      </div>
-    `;
-    els.modalBackdrop.hidden = false;
-  }
-
-  function closeModal() {
-    els.modalBackdrop.hidden = true;
-  }
-
-  function executeCacheClean() {
-    const checked = state.cacheItems.filter((i) => i.checked);
-    const freedMb = checked.reduce((sum, i) => sum + i.sizeMb, 0);
-    state.freeGb = Number((state.freeGb + freedMb / 1024).toFixed(2));
-    state.releasedMbTotal += freedMb;
-    state.cacheItems = state.cacheItems.filter((i) => !i.checked);
-    state.phase = 'done';
-    state.lastNotice = state.deleteMethod === 'recycle'
-      ? `已将 ${formatSize(freedMb)} 安全移入回收站，随时可无损还原 ✨`
-      : `已通过 24 路并发极速释放 ${formatSize(freedMb)} 磁盘空间 ⚡`;
-    closeModal();
-    renderAll();
-  }
-
-  function executeLargeAction(kind) {
-    const checked = state.largeFiles.filter((f) => f.checked);
-    const freedMb = checked.reduce((sum, f) => sum + f.sizeMb, 0);
-    if (!checked.length) return;
-    state.freeGb = Number((state.freeGb + freedMb / 1024).toFixed(2));
-    state.releasedMbTotal += freedMb;
-    state.largeFiles = state.largeFiles.filter((f) => !f.checked);
-    state.phase = 'done';
-    state.lastNotice = kind === 'move'
-      ? `已校验一致并将 ${checked.length} 个大文件（${formatSize(freedMb)}）安全转存至 D 盘 ✨`
-      : `已将 ${checked.length} 个大文件（${formatSize(freedMb)}）安全移入 Windows 回收站。`;
-    renderAll();
-  }
-
-  function executeEmptyClean() {
-    const checked = state.emptyResults.filter((e) => e.checked);
-    if (!checked.length) return;
-    state.emptyResults = state.emptyResults.filter((e) => !e.checked);
-    state.phase = 'done';
-    state.lastNotice = `已二次复核并清理 ${checked.length} 个空文件夹，全部送入回收站 ✨`;
-    renderAll();
-  }
-
-  // ===== 事件绑定 =====
-  document.querySelectorAll('.mode-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (scanTimer) {
-        clearInterval(scanTimer);
-        scanTimer = null;
-      }
-      state.mode = btn.dataset.mode;
-      state.phase = 'idle';
-      renderAll();
-    });
-  });
-
-  document.querySelectorAll('.char-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.charId = btn.dataset.char;
-      renderAll();
-    });
-  });
-
-  els.actionBtn.addEventListener('click', startScanFlow);
-  document.getElementById('sim-theme-btn').addEventListener('click', toggleTheme);
-  document.getElementById('btn-top-theme').addEventListener('click', toggleTheme);
-  document.getElementById('btn-hero-theme').addEventListener('click', toggleTheme);
-
-  function jumpAndScan() {
-    document.getElementById('preview-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    state.mode = 'cache';
-    startScanFlow();
-  }
-  document.getElementById('btn-top-scan').addEventListener('click', jumpAndScan);
-  document.getElementById('btn-hero-scan').addEventListener('click', jumpAndScan);
-
-  document.getElementById('btn-reset-demo').addEventListener('click', () => {
-    if (scanTimer) clearInterval(scanTimer);
-    state = createInitialState();
-    closeModal();
-    renderAll();
-  });
-
+  // 事件委托
   els.workspace.addEventListener('click', (e) => {
-    const cacheSub = e.target.closest('[data-cache-sub]');
-    if (cacheSub) {
-      state.cacheSubTab = cacheSub.dataset.cacheSub;
-      renderAll();
-      return;
+    const t = e.target;
+    if (t.id === 'sim-start-scan') startCacheScan();
+    if (t.id === 'sim-goto-deep') switchMode('deep');
+    if (t.id === 'sim-toggle-drawer' || t.closest('#sim-toggle-drawer')) {
+      state.drawerOpen = !state.drawerOpen;
+      renderWorkspace();
     }
-    const largeSub = e.target.closest('[data-large-sub]');
-    if (largeSub) {
-      state.largeSubTab = largeSub.dataset.largeSub;
-      renderAll();
-      return;
-    }
-    const rootCard = e.target.closest('[data-root-id]');
-    if (rootCard) {
-      const target = state.emptyRoots.find((r) => r.id === rootCard.dataset.rootId);
-      if (target) target.selected = !target.selected;
-      renderAll();
-      return;
-    }
-    if (e.target.id === 'btn-cache-toggle-all') {
-      const allChecked = state.cacheItems.every((i) => i.checked);
-      state.cacheItems.forEach((i) => { i.checked = !allChecked; });
-      renderAll();
-      return;
-    }
-    if (e.target.id === 'btn-open-clean-modal') {
-      openCleanModal();
-      return;
-    }
-    if (e.target.id === 'btn-large-move') {
-      executeLargeAction('move');
-      return;
-    }
-    if (e.target.id === 'btn-large-trash') {
-      executeLargeAction('trash');
-      return;
-    }
-    if (e.target.id === 'btn-empty-back') {
-      state.emptyScanned = false;
+    if (t.id === 'sim-back-home') {
       state.phase = 'idle';
+      setStatus('待机中 · 点击下方按钮体验扫描或深度清理', false);
       renderAll();
-      return;
     }
-    if (e.target.id === 'btn-empty-clean') {
-      executeEmptyClean();
+    if (t.id === 'sim-clean-cache') {
+      const checked = state.cacheItems.filter((i) => i.checked);
+      const totalMb = checked.reduce((s, i) => s + i.sizeMb, 0);
+      openModal(`
+        <h4>确认清理 ${formatSize(totalMb)} 缓存？</h4>
+        <p>所有选中项均为白名单安全缓存。默认推荐使用 120 项微批引擎移入回收站，随时可还原。</p>
+        <div class="sim-modal-actions">
+          <button type="button" class="sim-btn-soft" data-modal-close>取消</button>
+          <button type="button" class="sim-btn-primary" data-confirm-cache>移入回收站并释放</button>
+        </div>
+      `);
+    }
+    if (t.id === 'sim-run-deep') {
+      const checked = state.deepItems.filter((i) => i.checked && i.sizeMb > 0);
+      const totalMb = checked.reduce((s, i) => s + i.sizeMb, 0);
+      openModal(`
+        <h4>深度大扫除影响确认 (${formatSize(totalMb)})</h4>
+        <p>本次仅清理系统可再生缓存与休眠文件，绝不触碰任何个人文档、照片或软件配置。确认后仅弹一次 UAC 管理员授权。</p>
+        <div class="sim-modal-actions">
+          <button type="button" class="sim-btn-soft" data-modal-close>取消</button>
+          <button type="button" class="sim-btn-primary" data-confirm-deep>确认并深度清理</button>
+        </div>
+      `);
+    }
+    if (t.dataset.largeTab) {
+      state.largeTab = t.dataset.largeTab;
+      renderWorkspace();
+    }
+    if (t.id === 'sim-move-large') {
+      const checked = state.largeFiles.filter((i) => i.checked);
+      const totalMb = checked.reduce((s, i) => s + i.sizeMb, 0);
+      runAnimatedTask(
+        [
+          '[1/3] 流式复制选中大文件至 D:\\SaoSaoTransfer\\...',
+          '[2/3] 逐字节校验目标文件完整性一致...',
+          '[3/3] 将 C 盘原文件安全移入回收站...',
+        ],
+        () => {
+          state.largeFiles = state.largeFiles.filter((i) => !i.checked);
+          state.freeGb += totalMb / 1024;
+          state.releasedMbTotal += totalMb;
+          state.phase = 'idle';
+          setStatus(`转存完成 · 已为 C 盘腾出 ${formatSize(totalMb)}`, false);
+          renderAll();
+        }
+      );
+    }
+    if (t.id === 'sim-scan-empty') {
+      state.emptyScanned = true;
+      setStatus('已发现 4 个可安全整理的空目录', false);
+      renderAll();
+    }
+    if (t.id === 'sim-clean-empty') {
+      const count = state.emptyResults.filter((i) => i.checked).length;
+      state.emptyResults = state.emptyResults.filter((i) => !i.checked);
+      setStatus(`已将 ${count} 个空目录安全移入回收站`, false);
+      renderAll();
     }
   });
 
   els.workspace.addEventListener('change', (e) => {
-    const input = e.target;
-    if (input.dataset.cacheId) {
-      const item = state.cacheItems.find((i) => i.id === input.dataset.cacheId);
-      if (item) item.checked = input.checked;
-      renderAll();
-    } else if (input.dataset.largeId) {
-      const item = state.largeFiles.find((i) => i.id === input.dataset.largeId);
-      if (item) item.checked = input.checked;
-      renderAll();
-    } else if (input.dataset.emptyId) {
-      const item = state.emptyResults.find((i) => i.id === input.dataset.emptyId);
-      if (item) item.checked = input.checked;
-      renderAll();
+    const t = e.target;
+    if (t.dataset.cacheId) {
+      const item = state.cacheItems.find((i) => i.id === t.dataset.cacheId);
+      if (item) item.checked = t.checked;
+      renderWorkspace();
+    }
+    if (t.dataset.deepId) {
+      const item = state.deepItems.find((i) => i.id === t.dataset.deepId);
+      if (item) item.checked = t.checked;
+      renderWorkspace();
+    }
+    if (t.dataset.largeId) {
+      const item = state.largeFiles.find((i) => i.id === t.dataset.largeId);
+      if (item) item.checked = t.checked;
+      renderWorkspace();
+    }
+    if (t.dataset.emptyId) {
+      const item = state.emptyResults.find((i) => i.id === t.dataset.emptyId);
+      if (item) item.checked = t.checked;
+      renderWorkspace();
     }
   });
 
   els.modalBackdrop.addEventListener('click', (e) => {
-    if (e.target === els.modalBackdrop || e.target.id === 'modal-cancel') {
+    const t = e.target;
+    if (t === els.modalBackdrop || t.hasAttribute('data-modal-close')) {
       closeModal();
       return;
     }
-    const opt = e.target.closest('[data-method]');
-    if (opt) {
-      state.deleteMethod = opt.dataset.method;
-      openCleanModal();
-      return;
-    }
-    if (e.target.id === 'modal-confirm') {
-      executeCacheClean();
-    }
-  });
-
-  // 实机截图灯箱
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-
-  document.querySelectorAll('.shot-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      lightboxImg.src = card.dataset.full;
-      lightboxImg.alt = card.dataset.caption || '';
-      lightboxCaption.textContent = card.dataset.caption || '';
-      lightbox.hidden = false;
-    });
-  });
-
-  document.getElementById('lightbox-close').addEventListener('click', () => {
-    lightbox.hidden = true;
-  });
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) lightbox.hidden = true;
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      lightbox.hidden = true;
+    if (t.hasAttribute('data-confirm-cache')) {
+      const checked = state.cacheItems.filter((i) => i.checked);
+      const totalMb = checked.reduce((s, i) => s + i.sizeMb, 0);
       closeModal();
+      runAnimatedTask(
+        [
+          '[引擎] 启动 120 项微批高速回收站引擎...',
+          '[清理] 正在安全移入 Windows 回收站...',
+          `[完成] 成功释放 ${formatSize(totalMb)}，所有个人数据完好无损`,
+        ],
+        () => {
+          state.cacheItems = state.cacheItems.filter((i) => !i.checked);
+          state.freeGb += totalMb / 1024;
+          state.releasedMbTotal += totalMb;
+          state.phase = 'idle';
+          setStatus(`清理完成 · 本次已释放 ${formatSize(totalMb)}`, false);
+          renderAll();
+        }
+      );
+    }
+    if (t.hasAttribute('data-confirm-deep')) {
+      const checked = state.deepItems.filter((i) => i.checked && i.sizeMb > 0);
+      const totalMb = checked.reduce((s, i) => s + i.sizeMb, 0);
+      closeModal();
+      runAnimatedTask(
+        [
+          '[UAC] 已通过单次管理员提权校验...',
+          '[执行] powercfg /h off 释放系统休眠文件 (hiberfil.sys)...',
+          '[执行] 清理 Windows 更新下载缓存与系统临时转储...',
+          `[完成] 深度大扫除成功释放 ${formatSize(totalMb)} 空间`,
+        ],
+        () => {
+          state.deepItems.forEach((i) => {
+            if (i.checked) {
+              i.sizeMb = 0;
+              i.checked = false;
+            }
+          });
+          state.freeGb += totalMb / 1024;
+          state.releasedMbTotal += totalMb;
+          state.phase = 'idle';
+          setStatus(`深度大扫除完成 · 实打实腾出 ${formatSize(totalMb)}`, false);
+          renderAll();
+        }
+      );
     }
   });
+
+  document.querySelectorAll('.mac-nav-item').forEach((btn) => {
+    btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+  });
+
+  document.getElementById('sim-theme-btn').addEventListener('click', toggleTheme);
+  document.getElementById('btn-top-theme').addEventListener('click', toggleTheme);
+  document.getElementById('btn-hero-theme').addEventListener('click', toggleTheme);
+  document.getElementById('btn-top-scan').addEventListener('click', () => {
+    document.getElementById('preview-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    startCacheScan();
+  });
+  document.getElementById('btn-hero-scan').addEventListener('click', startCacheScan);
+  document.getElementById('btn-top-deep').addEventListener('click', () => {
+    document.getElementById('preview-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    switchMode('deep');
+  });
+
+  function resetDemo() {
+    clearTimer();
+    const curTheme = state.theme;
+    state = createInitialState();
+    state.theme = curTheme;
+    renderAll();
+  }
+
+  document.getElementById('btn-reset-demo').addEventListener('click', resetDemo);
+  document.getElementById('sim-reset-btn').addEventListener('click', resetDemo);
 
   renderAll();
 })();
