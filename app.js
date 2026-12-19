@@ -61,8 +61,8 @@
         ],
         entryUrl: './apps/c-drive-cleaner/',
         entryLabel: '查看演示与介绍',
-        downloadUrl: 'https://dl.xptally.dpdns.org/c-drive-cleaner-v2.1.0/c-drive-cleaner-v2.1.0-setup.exe',
-        downloadLabel: '国内高速下载 (92.7 MB)',
+        downloadUrl: 'https://gh-proxy.com/https://github.com/qazmlp369/saosao-tuanzi/releases/download/v2.1.0/saosao-tuanzi-v2.1.0-setup.exe',
+        downloadLabel: 'GitHub 加速下载 (92.7 MB)',
         updatedAt: '2026-12-19',
       },
       {
