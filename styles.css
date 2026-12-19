@@ -965,6 +965,304 @@ a {
   opacity: 1;
 }
 
+/* 扫扫团子 v2.1.0 Apple 液态玻璃首页封面舞台 */
+.mock-lg-stage {
+  grid-template-columns: 31% 1fr;
+  background:
+    radial-gradient(240px circle at 10% 10%, rgba(125, 190, 255, 0.38), transparent 58%),
+    radial-gradient(220px circle at 92% 14%, rgba(196, 181, 253, 0.32), transparent 56%),
+    radial-gradient(200px circle at 76% 90%, rgba(147, 226, 218, 0.28), transparent 58%),
+    linear-gradient(160deg, #f5f7fb 0%, #eaf0f7 100%);
+  color: #1d1d1f;
+  overflow: hidden;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.mock-desktop-wrap.is-dark .mock-lg-stage {
+  background:
+    radial-gradient(240px circle at 10% 10%, rgba(56, 139, 253, 0.26), transparent 58%),
+    radial-gradient(220px circle at 90% 14%, rgba(139, 92, 246, 0.22), transparent 56%),
+    radial-gradient(200px circle at 76% 90%, rgba(20, 184, 166, 0.16), transparent 58%),
+    linear-gradient(160deg, #0d1018 0%, #090b10 100%);
+  color: #f5f5f7;
+}
+
+.lg-mini-sidebar {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(15, 23, 42, 0.07);
+  padding: 12px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mock-desktop-wrap.is-dark .lg-mini-sidebar {
+  background: rgba(24, 27, 36, 0.72);
+  border-right-color: rgba(255, 255, 255, 0.09);
+}
+
+.lg-mini-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.lg-mini-logo {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1b88ff, #0071e3);
+  box-shadow: 0 3px 8px rgba(0, 113, 227, 0.3);
+  flex-shrink: 0;
+}
+
+.lg-mini-brand em {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #86868b;
+}
+
+.lg-mini-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.lg-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #52525b;
+  padding: 5px 7px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.mock-desktop-wrap.is-dark .lg-nav-row {
+  color: #a1a1a6;
+}
+
+.lg-nav-row.active {
+  background: rgba(0, 113, 227, 0.13);
+  color: #0071e3;
+}
+
+.mock-desktop-wrap.is-dark .lg-nav-row.active {
+  background: rgba(10, 132, 255, 0.22);
+  color: #409cff;
+}
+
+.lg-nav-row i {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.14);
+  color: #0071e3;
+}
+
+.mock-desktop-wrap.is-dark .lg-nav-row i {
+  background: rgba(10, 132, 255, 0.22);
+  color: #60a5fa;
+}
+
+.lg-mini-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: #86868b;
+  padding-top: 6px;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.mock-desktop-wrap.is-dark .lg-mini-foot {
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+.lg-mini-main {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lg-mini-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  font-size: 9.5px;
+  color: #52525b;
+  white-space: nowrap;
+}
+
+.mock-desktop-wrap.is-dark .lg-mini-status {
+  background: rgba(34, 37, 48, 0.75);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #a1a1a6;
+}
+
+.lg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #28a745;
+  display: inline-block;
+}
+
+.lg-mini-hero {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+.mock-desktop-wrap.is-dark .lg-mini-hero {
+  background: rgba(34, 37, 48, 0.68);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.lg-mini-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: conic-gradient(#0071e3 0% 57%, rgba(15, 23, 42, 0.08) 57% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mock-desktop-wrap.is-dark .lg-mini-ring {
+  background: conic-gradient(#0a84ff 0% 57%, rgba(255, 255, 255, 0.12) 57% 100%);
+}
+
+.lg-ring-inner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f8fafd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.mock-desktop-wrap.is-dark .lg-ring-inner {
+  background: #1b1e28;
+}
+
+.lg-ring-inner strong {
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.lg-ring-inner span {
+  font-size: 8px;
+  color: #86868b;
+}
+
+.lg-mini-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lg-mini-pills {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.lg-mini-pills span {
+  font-size: 8.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.05);
+  color: #52525b;
+}
+
+.mock-desktop-wrap.is-dark .lg-mini-pills span {
+  background: rgba(255, 255, 255, 0.09);
+  color: #a1a1a6;
+}
+
+.lg-mini-btns {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.lg-btn-blue {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1b88ff, #0071e3);
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(0, 113, 227, 0.28);
+}
+
+.lg-btn-glass {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #1d1d1f;
+}
+
+.mock-desktop-wrap.is-dark .lg-btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f5f5f7;
+}
+
+.lg-mini-drawer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  font-size: 9px;
+  font-weight: 600;
+  color: #52525b;
+}
+
+.mock-desktop-wrap.is-dark .lg-mini-drawer {
+  background: rgba(34, 37, 48, 0.68);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #a1a1a6;
+}
+
 /* 视觉舞台 3：拾光礼匣手工棉纸 3D 舞台 */
 .mock-gallery-stage {
   position: relative;

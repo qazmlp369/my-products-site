@@ -250,9 +250,49 @@
             </span>
             <button type="button" class="theme-toggle-chip" data-toggle-cleaner-theme>切换黑曜深色</button>
           </div>
-          <a href="${escapeHtml(p.entryUrl)}" class="mock-desktop-shots" style="display:block;" aria-label="查看扫扫团子桌面预览">
-            <img src="./apps/c-drive-cleaner/assets/shot-frost-home.jpg" alt="扫扫团子云境浅色界面" loading="lazy" />
-            <img class="shot-dark" src="./apps/c-drive-cleaner/assets/shot-obsidian-home.jpg" alt="扫扫团子黑曜深色界面" loading="lazy" />
+          <a href="${escapeHtml(p.entryUrl)}" class="mock-desktop-shots mock-lg-stage" style="display:grid;text-decoration:none;" aria-label="查看扫扫团子 v2.1.0 Apple 液态玻璃界面">
+            <div class="lg-mini-sidebar">
+              <div class="lg-mini-brand">
+                <span class="lg-mini-logo"></span>
+                <strong>扫扫团子</strong>
+                <em>2.1</em>
+              </div>
+              <div class="lg-mini-nav">
+                <span class="lg-nav-row active">✦ 临时缓存</span>
+                <span class="lg-nav-row">⚡ 深度大扫除 <i>大空间</i></span>
+                <span class="lg-nav-row">↗ C 盘瘦身</span>
+                <span class="lg-nav-row">▢ 空文件夹</span>
+              </div>
+              <div class="lg-mini-foot">
+                <span>☾ 外观</span>
+                <span>⚙ 设置</span>
+              </div>
+            </div>
+            <div class="lg-mini-main">
+              <div class="lg-mini-status"><i class="lg-dot"></i>待机中 · Apple 液态玻璃 · 9 大类安全白名单</div>
+              <div class="lg-mini-hero">
+                <div class="lg-mini-ring">
+                  <div class="lg-ring-inner">
+                    <strong>205 GB</strong>
+                    <span>C: 可用</span>
+                  </div>
+                </div>
+                <div class="lg-mini-title">C: 盘状态健康，随时释放冗余缓存</div>
+                <div class="lg-mini-pills">
+                  <span>C: 56.8%</span>
+                  <span>D: 63.7%</span>
+                  <span>4 重红线</span>
+                </div>
+                <div class="lg-mini-btns">
+                  <span class="lg-btn-blue">立即扫描临时缓存</span>
+                  <span class="lg-btn-glass">⚡ 深度大扫除</span>
+                </div>
+              </div>
+              <div class="lg-mini-drawer">
+                <span>安全扫描白名单（9 类）· 绝对保护禁区（4 类）</span>
+                <span>展开 ▾</span>
+              </div>
+            </div>
           </a>
         </div>
       `;
