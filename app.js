@@ -606,8 +606,6 @@
     document.getElementById('footer-wx').textContent = wx;
     const footerQq = document.getElementById('footer-qq');
     if (footerQq) footerQq.textContent = qq;
-    const supportQq = document.getElementById('support-qq-group');
-    if (supportQq) supportQq.textContent = qq;
     renderNavLinks(allProducts);
 
     const list = currentPlatform === 'all'
@@ -722,19 +720,16 @@
     // 复制微信 & QQ 学习交流群
     document.getElementById('btn-copy-wx').addEventListener('click', copyWechat);
     document.getElementById('footer-wx-btn').addEventListener('click', copyWechat);
-    ['btn-copy-qq-group', 'btn-support-copy-qq', 'footer-qq-btn'].forEach((id) => {
+    ['btn-copy-qq-group', 'footer-qq-btn'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener('click', copyQqGroup);
     });
 
-    // 鼓励作者 / 放大查看收款码
+    // 顶栏「请喝杯咖啡」弹窗入口
     const supportBtn = document.getElementById('btn-open-support');
     if (supportBtn) {
       supportBtn.addEventListener('click', () => openSupportModal('wechat'));
     }
-    document.querySelectorAll('[data-support-zoom]').forEach((tile) => {
-      tile.addEventListener('click', () => openSupportModal(tile.dataset.supportZoom));
-    });
   }
 
   const SUPABASE_RELEASES_URL = 'https://mhwedkyksbdryvljljoc.supabase.co/rest/v1/app_releases?select=version_name,download_url,created_at&active=eq.true&order=version_code.desc&limit=1';
