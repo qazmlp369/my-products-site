@@ -93,6 +93,34 @@
         downloadLabel: '网页版打开即用（安卓版 10.8 MB 即将上架）',
         updatedAt: '2026-12-13',
       },
+      {
+        id: 'mbti-test',
+        name: '棱镜人格 · MBTI 深度测评',
+        version: 'v1.0.0',
+        status: 'live',
+        platforms: ['Web'],
+        accent: '#6D28D9',
+        softBg: '#F3EEFF',
+        icon: 'default',
+        iconPath: './apps/mbti-test/icon.svg',
+        tagline: '双模式真实心理测量，附荣格八维与潜意识观察彩蛋',
+        badges: [
+          { text: '28 题速测 / 60 题专业版', tone: 'mint' },
+          { text: '荣格八维 · 文末火漆彩蛋', tone: '' },
+        ],
+        summary: '拒绝模板化娱乐抽签的原创 MBTI 深度测评网页。提供 28 题快速版与 60 题专业版（E/I、S/N、T/F、J/P、A/T 五维严格 1:1 正反向平衡），支持 50%~56% 边缘双栖检测、Grant-Brownsword 荣格八维功能栈、高压失衡态自救指南与高清结果海报导出；测试结尾可拆封火漆信封，揭晓记录作答轨迹的「潜意识观察档案」小彩蛋。',
+        highlights: [
+          '原创双模式中文情境量表：60 题专业版 / 28 题速测版，7 级李克特连续谱与严格正反向防偏差计分',
+          '不止四个字母：完整呈现荣格八维认知功能栈、双栖边缘提醒、16 型全量深度档案与高压失衡自救指南',
+          '文末火漆信封彩蛋：纯本地静默记录最纠结之题、改选轨迹与决策节奏，拆封解锁专属隐藏称号与签文',
+          '手机 / 电脑浏览器打开即测，自动断点续答、本地历史复测留档、一键导出高清人格分享海报 PNG',
+        ],
+        entryUrl: './apps/mbti-test/',
+        entryLabel: '立即开始测评',
+        downloadUrl: '',
+        downloadLabel: '纯网页打开即测 · 零广告零上传',
+        updatedAt: '2026-12-20',
+      },
     ],
   };
 
@@ -320,6 +348,36 @@
                 <span>手工棉纸风展厅</span>
                 <span>3 天后自动销毁</span>
               </div>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    if (p.id === 'mbti-test') {
+      return `
+        <a href="${escapeHtml(p.entryUrl)}" class="mock-prism-stage" style="text-decoration:none;" aria-label="开始棱镜人格 MBTI 深度测评">
+          <div class="prism-stage-card">
+            <div class="prism-stage-head">
+              <span class="prism-stage-chip">PRISM · 五维连续谱</span>
+              <span class="prism-stage-chip subtle">荣格八维 + 火漆彩蛋</span>
+            </div>
+            <div class="prism-stage-hero">
+              <div class="prism-stage-code">INTJ-A</div>
+              <div class="prism-stage-meta">
+                <strong>建筑师 · Architect</strong>
+                <span>Ni · Te · Fi · Se</span>
+              </div>
+            </div>
+            <div class="prism-stage-bars" aria-hidden="true">
+              <div class="prism-bar-row"><span>I 78%</span><div class="prism-track"><i style="width:78%;background:#6D28D9"></i></div><span>E</span></div>
+              <div class="prism-bar-row"><span>N 84%</span><div class="prism-track"><i style="width:84%;background:#0284C7"></i></div><span>S</span></div>
+              <div class="prism-bar-row"><span>T 71%</span><div class="prism-track"><i style="width:71%;background:#059669"></i></div><span>F</span></div>
+            </div>
+            <div class="prism-stage-egg">
+              <span class="prism-wax-dot"></span>
+              <span>文末可拆封「潜意识作答观察档案」彩蛋</span>
+              <em>去测评 ›</em>
             </div>
           </div>
         </a>
@@ -554,7 +612,8 @@
     }
 
     grid.innerHTML = list.map((p, index) => {
-      const isFeatured = index === 0;
+      const isTrailingOdd = list.length > 1 && (list.length - 1) % 2 === 1 && index === list.length - 1;
+      const isFeatured = index === 0 || isTrailingOdd;
       const platforms = (p.platforms || []).join(' · ');
       const badges = (p.badges || []).slice(0, 2).map((b) => {
         const cls = b.tone === 'mint' ? ' tone-mint' : (b.tone === 'warn' ? ' tone-warn' : '');
