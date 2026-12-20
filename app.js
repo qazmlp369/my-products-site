@@ -96,22 +96,22 @@
       {
         id: 'mbti-test',
         name: '棱镜人格 · MBTI 深度测评',
-        version: 'v1.1.0',
+        version: 'v1.2.0',
         status: 'live',
         platforms: ['Web'],
         accent: '#6D28D9',
         softBg: '#F3EEFF',
         icon: 'default',
         iconPath: './apps/mbti-test/icon.svg',
-        tagline: '真实双模式测评 + 16 型动漫人物揭面仪式与典藏海报（MIT 开源）',
+        tagline: '真实双模式测评 + 川剧变脸仪式、16 型动漫人设与典藏海报（MIT 开源）',
         badges: [
-          { text: '摘面具揭晓仪式 · 16 型动漫人设', tone: 'mint' },
+          { text: '川剧变脸仪式 · 16 型动漫人设', tone: 'mint' },
           { text: 'MIT 开源 · 带人物高清海报', tone: '' },
         ],
-        summary: '开源免费的原创 MBTI 深度测评网页。提供 28 题速测与 60 题专业版（五维严格 1:1 正反向平衡），支持 50%~56% 边缘双栖检测、荣格八维认知栈与高压失衡态自救；v1.1.0 全新升级 16 型独立动漫角色立绘、互动式「摘下面具」3D 揭晓仪式与带人物肖像的超清杂志封面海报，文末可拆封火漆信封解锁「潜意识观察档案」小彩蛋。',
+        summary: '开源免费的原创 MBTI 深度测评网页。提供 28 题速测与 60 题专业版（五维严格 1:1 正反向平衡），支持 50%~56% 边缘双栖检测、荣格八维认知栈与高压失衡态自救；v1.2.0 全新升级融合四川元素的「锦官戏台 · 川剧变脸」揭晓仪式（4 张原创川剧全脸脸谱 + 一键水袖三连变脸动效），并优化高清人物海报中文避头尾标点排版，文末可拆封火漆信封解锁「潜意识观察档案」小彩蛋。',
         highlights: [
-          '全新互动式「摘下面具」3D 仪式：交卷后轻触或上划摘下金丝棱镜假面，化作流光星尘显现你的专属动漫人格',
-          '16 型独立动漫人设立绘：融入揭面仪式、报告顶部双栏舞台、16 型画册图鉴与 1080×1780 带人物超清分享海报',
+          '全新「锦官戏台 · 川剧变脸」揭晓仪式：巴蜀翠竹戏台与 4 张原创川剧脸谱，轻点一次即可触发水袖三连变脸显露真实动漫人格',
+          '16 型独立动漫人设立绘：融入变脸仪式、报告顶部双栏舞台、16 型画册图鉴与 1080×1780 中文避头尾优化超清分享海报',
           '真实心理测量框架：28/60 题双模式、7 级连续谱、双栖边缘提醒、荣格八维栈与文末火漆「潜意识观察彩蛋」',
           'MIT 协议开源，零广告零上传，支持本机断点续答、历次测评对比与手机长按保存高清人物海报',
         ],
@@ -359,7 +359,7 @@
         <a href="${escapeHtml(p.entryUrl)}" class="mock-prism-stage" style="text-decoration:none;" aria-label="开始棱镜人格 MBTI 深度测评">
           <div class="prism-stage-card">
             <div class="prism-stage-head">
-              <span class="prism-stage-chip">✦ 摘面具仪式 · 16 型动漫人设</span>
+              <span class="prism-stage-chip">✦ 川剧变脸仪式 · 16 型动漫人设</span>
               <span class="prism-stage-chip subtle">MIT 开源</span>
             </div>
             <div class="prism-stage-hero prism-stage-with-avatars">
@@ -384,7 +384,7 @@
             </div>
             <div class="prism-stage-egg">
               <span class="prism-wax-dot"></span>
-              <span>摘面具显真容 + 带人物超清海报 + 潜意识彩蛋</span>
+              <span>川剧三连变脸显真容 + 带人物超清海报 + 潜意识彩蛋</span>
               <em>去测评 ›</em>
             </div>
           </div>
