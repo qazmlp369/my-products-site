@@ -1468,6 +1468,53 @@ a {
   letter-spacing: 0.04em;
 }
 
+.prism-stage-with-avatars {
+  align-items: center;
+}
+
+.prism-stage-meta-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.prism-stage-meta-left strong {
+  font-size: 12.5px;
+  color: #1D1D1F;
+}
+
+.prism-stage-meta-left span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #6D28D9;
+}
+
+.prism-mini-cast {
+  display: flex;
+  align-items: center;
+}
+
+.prism-mini-cast img {
+  width: 44px;
+  height: 54px;
+  border-radius: 11px;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+  margin-left: -10px;
+  transition: transform 0.35s var(--ease-apple);
+}
+
+.prism-mini-cast img:first-child {
+  margin-left: 0;
+}
+
+.stage-card:hover .prism-mini-cast img:nth-child(even) {
+  transform: translateY(-4px);
+}
+
 .prism-stage-bars {
   display: flex;
   flex-direction: column;
