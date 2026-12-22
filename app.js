@@ -13,30 +13,30 @@
       {
         id: 'daily-tally',
         name: '日常账本',
-        version: 'v1.4.2',
+        version: 'v1.5.0',
         status: 'live',
         platforms: ['Android'],
         accent: '#24A683',
         softBg: '#E8F6F0',
         icon: 'tally',
-        tagline: '付完款自动记账，支持情侣与寝室多人共享',
+        tagline: '付完款自动记账，支持多钱包资产管理与情侣/寝室共享',
         badges: [
           { text: '无感记账：小米 / vivo / OPPO', tone: 'mint' },
           { text: '荣耀：仅支持手动截屏记账', tone: 'warn' },
         ],
-        summary: '平时自用的安卓记账软件，无广告无会员。小米、vivo、OPPO 实测支持微信与支付宝无感自动记账；荣耀支持手动截屏单图多笔与多图离线识账。v1.4.2 优化支付宝/微信自动记账弹窗速度与稳定性、修复微信付款码漏记与微信支付多卡片识别，新增支付宝/微信官方账单导入、分时记账与启动默认页立即生效；R8 混淆加固包仅 24.6 MB，支持 App 内一键检查更新直装覆盖。',
+        summary: '平时自用的安卓记账软件，无广告无会员。小米、vivo、OPPO 实测支持微信与支付宝无感自动记账；荣耀支持手动截屏单图多笔与多图离线识账。v1.5.0 重磅新增多钱包账户与资产管理中心（银行卡/信用卡/花呗/房贷车贷/转账还款/自动记账智能归户）、升级高清双模型+像素级小数点离线识图、支持分类详情账单/18 枚新图标/返现抵扣，并根治覆盖更新无障碍假活与灵动岛漏记；R8 混淆加固包仅 24.8 MB，支持 App 内一键检查更新直装覆盖。',
         highlights: [
-          '无感自动记账：小米 / 红米、vivo、OPPO 实测可用，优化弹窗速度与微信付款码识别',
-          '荣耀暂不支持无感记账，支持手动截屏与选图本机离线批量识账',
-          '新增支付宝 / 微信官方账单 CSV / XLSX 导入与精确到分钟的记账时间选择',
-          '情侣 / 寝室多人共享账本 + 一键 AA 算账，苹果/电脑可直接打开网页互通版记账看账',
-          '正式签名 + R8 混淆加固仅 24.6 MB · 免费云同步 · App 内直装更新 · 无广告',
+          '全新多钱包账户与资产管理：支持微信/支付宝/储蓄卡/信用卡·花呗/房贷车贷、净资产总览、转账还款与自动记账智能归户换账户',
+          '无感自动记账：小米 / 红米、vivo、OPPO 实测可用，根治覆盖更新无障碍假活与灵动岛/拼多多外部支付漏记',
+          '高清双模型 + 像素级小数点离线识图：2160px 解码与拉丁数字复核大幅提升截图准确率；荣耀支持手动截屏/选图批量识账',
+          '分类与账单升级：统计页点分类直看账单明细、新增 18 枚矢量图标与自定义分类、支持改导入账单金额与关联返现抵扣',
+          '情侣 / 寝室多人共享账本 + 苹果/电脑网页互通版 + 免费云同步 · R8 混淆加固仅 24.8 MB · 无广告',
         ],
         entryUrl: './apps/daily-tally/',
         entryLabel: '在线交互体验',
-        downloadUrl: 'https://dl.xptally.dpdns.org/daily-tally-v1.4.2/daily-tally-v1.4.2.apk',
-        downloadLabel: '国内免登录下载 (24.6 MB)',
-        updatedAt: '2026-12-18',
+        downloadUrl: 'https://dl.xptally.dpdns.org/daily-tally-v1.5.0/daily-tally-v1.5.0.apk',
+        downloadLabel: '国内免登录下载 (24.8 MB)',
+        updatedAt: '2026-12-22',
       },
       {
         id: 'c-drive-cleaner',
@@ -735,6 +735,17 @@
   const SUPABASE_RELEASES_URL = 'https://mhwedkyksbdryvljljoc.supabase.co/rest/v1/app_releases?select=version_name,download_url,created_at&active=eq.true&order=version_code.desc&limit=1';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9unlwIjRpeahxEP7VaqpmQ_pc10ETRc';
 
+  function compareSemver(a, b) {
+    const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+    const pb = String(b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+    const len = Math.max(pa.length, pb.length, 3);
+    for (let i = 0; i < len; i += 1) {
+      const diff = (pa[i] || 0) - (pb[i] || 0);
+      if (diff !== 0) return diff;
+    }
+    return 0;
+  }
+
   async function syncDailyTallyLatestRelease() {
     try {
       const resp = await fetch(SUPABASE_RELEASES_URL, {
@@ -748,7 +759,10 @@
       if (!/^https:\/\//i.test(latest.download_url)) return;
       const target = (manifest.products || []).find((p) => p.id === 'daily-tally');
       if (!target) return;
-      target.version = String(latest.version_name).trim();
+      const remoteVer = String(latest.version_name).trim();
+      // 仅当远端版本不低于静态配置版本时热更新，避免预发布期旧版覆盖新版官网文案与下载链
+      if (compareSemver(remoteVer, target.version) < 0) return;
+      target.version = remoteVer;
       target.downloadUrl = String(latest.download_url).trim();
       if (typeof latest.created_at === 'string' && latest.created_at.length >= 10) {
         target.updatedAt = latest.created_at.slice(0, 10);

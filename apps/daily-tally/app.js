@@ -548,17 +548,17 @@
         <div class="announce-hero">
           <div class="announce-hero-egg">${mascotSvg('mint')}</div>
           <div>
-            <span class="announce-tag">✨ 小蛋来信 · v1.4.0</span>
-            <h3 class="announce-title">日常账本 v1.4.0 重磅上线 🎉</h3>
+            <span class="announce-tag">✨ 小蛋来信 · v1.5.0</span>
+            <h3 class="announce-title">日常账本 v1.5.0 重磅上线 🎉</h3>
           </div>
         </div>
         <div class="announce-body">
-          <div class="announce-letter">全新 v1.4.0 正式版来啦！本次重点新增：
+          <div class="announce-letter">全新 v1.5.0 正式版来啦！本次重点新增：
 
-1. 情侣 / 寝室公费 / 多人共享账本：账单页顶部一键切「共享账单」，支持微信口令自动弹窗加入、寝室电费/桶装水/抽纸快捷填、下拉刷新与一键 AA 算账。
-2. 苹果 / 电脑网页互通版已上线：share.xptally.dpdns.org ，iPhone 室友或对象点链接 3 秒登录也能一起看账和记账！
-3. 全新中式柔彩图标 + 蛋蛋互动升级，修复支付宝首页与陌生短信误记问题。</div>
-          <a href="#download-section" class="announce-cta" id="announce-download-btn">立即更新 v1.4.0 正式版</a>
+1. 全新「多钱包账户与资产管理」：微信、支付宝、银行卡、信用卡/花呗、房贷车贷一屏管清，自动记账支持智能扣款与悬浮卡原地换账户。
+2. 离线识图升级高清双模型 + 像素级小数点复核，攻克浅色字体吞小数点误读；统计页点分类直看账单明细，支持修改导入账单金额与关联网购返现。
+3. 根治覆盖更新无障碍假活并修复灵动岛/拼多多外部支付漏记，同时保留情侣/寝室共享账本与苹果网页互通版！</div>
+          <a href="#download-section" class="announce-cta" id="announce-download-btn">立即更新 v1.5.0 正式版</a>
           <div class="announce-subhint">若当前为 v1.2.0 或更早版本请先云同步后卸载旧版再装</div>
           <div class="announce-foot">
             <span>收起后飞入首页右上角，随时可重看</span>
@@ -2867,6 +2867,17 @@
     });
   }
 
+  function compareSemver(a, b) {
+    const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+    const pb = String(b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+    const len = Math.max(pa.length, pb.length, 3);
+    for (let i = 0; i < len; i += 1) {
+      const diff = (pa[i] || 0) - (pb[i] || 0);
+      if (diff !== 0) return diff;
+    }
+    return 0;
+  }
+
   async function syncLatestReleaseFromSupabase() {
     try {
       const resp = await fetch(
@@ -2881,6 +2892,10 @@
       const latest = Array.isArray(rows) ? rows[0] : null;
       if (!latest || !latest.version_name || !/^https:\/\//i.test(latest.download_url || '')) return;
       const ver = String(latest.version_name).trim();
+      const staticVerEl = document.querySelector('[data-release-version]');
+      const staticVer = staticVerEl ? staticVerEl.textContent.trim() : '';
+      // 仅当远端版本不低于静态页面版本时热更新，避免预发布期旧版覆盖新版官网页面
+      if (staticVer && compareSemver(ver, staticVer) < 0) return;
       const dlUrl = String(latest.download_url).trim();
       const backupUrl = typeof latest.backup_url === 'string' && /^https:\/\//i.test(latest.backup_url)
         ? latest.backup_url.trim()
