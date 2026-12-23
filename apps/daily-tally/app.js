@@ -548,17 +548,17 @@
         <div class="announce-hero">
           <div class="announce-hero-egg">${mascotSvg('mint')}</div>
           <div>
-            <span class="announce-tag">✨ 小蛋来信 · v1.5.0</span>
-            <h3 class="announce-title">日常账本 v1.5.0 重磅上线 🎉</h3>
+            <span class="announce-tag">✨ 小蛋来信 · v1.5.1</span>
+            <h3 class="announce-title">日常账本 v1.5.1 重磅上线 🎉</h3>
           </div>
         </div>
         <div class="announce-body">
-          <div class="announce-letter">全新 v1.5.0 正式版来啦！本次重点新增：
+          <div class="announce-letter">全新 v1.5.1 正式版来啦！本次重点新增：
 
 1. 全新「多钱包账户与资产管理」：微信、支付宝、银行卡、信用卡/花呗、房贷车贷一屏管清，自动记账支持智能扣款与悬浮卡原地换账户。
 2. 离线识图升级高清双模型 + 像素级小数点复核，攻克浅色字体吞小数点误读；统计页点分类直看账单明细，支持修改导入账单金额与关联网购返现。
 3. 根治覆盖更新无障碍假活并修复灵动岛/拼多多外部支付漏记，同时保留情侣/寝室共享账本与苹果网页互通版！</div>
-          <a href="#download-section" class="announce-cta" id="announce-download-btn">立即更新 v1.5.0 正式版</a>
+          <a href="#download-section" class="announce-cta" id="announce-download-btn">立即更新 v1.5.1 正式版</a>
           <div class="announce-subhint">若当前为 v1.2.0 或更早版本请先云同步后卸载旧版再装</div>
           <div class="announce-foot">
             <span>收起后飞入首页右上角，随时可重看</span>
