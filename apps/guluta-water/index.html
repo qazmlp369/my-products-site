@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F4F7FC" />
+  <meta name="description" content="咕噜獭 ClearWater v2.0.0 — 柔彩极简、真 120Hz 丝滑的安卓智能喝水助手。6 只手绘萌宠 4 阶养成、锁屏免密码框滑屏打卡、自定义铃声与 15 秒专属语音、智能手表手环同步震动、5 款多彩桌面快捷卡片、全形态屏幕适配，仅 3.70 MB，MIT 开源零广告。" />
+  <title>咕噜獭 ClearWater v2.0.0 — 柔彩极简 120Hz 智能喝水助手</title>
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./styles.css?v=20261224a" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-lockup">
+        <a href="../../" class="back-hub-pill" title="返回软件列表">← 软件列表</a>
+        <img class="brand-icon" src="./assets/app-icon.png" alt="咕噜獭图标" />
+        <div>
+          <div class="brand-name">咕噜獭 ClearWater <span class="version-pill">v2.0.0</span></div>
+          <div class="brand-sub">柔彩极简智能喝水助手 · 无广告 · MIT 开源</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost btn-ghost-sprint" id="btn-sprint-top" title="在右侧手机预览中切换燃橙冲刺模式">
+          试一下燃橙冲刺
+        </button>
+        <button type="button" class="btn-ghost" id="btn-lockscreen-top" title="在右侧手机预览中体验锁屏滑动喝水页">
+          试一下锁屏打卡
+        </button>
+        <button type="button" class="btn-ghost btn-ghost-widget" id="btn-widget-top" title="体验 5 款多彩桌面小卡片一键记杯">
+          试一下 5 款桌面卡片
+        </button>
+        <a href="#download-section" class="btn-ink">下载 APK</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主展示区：左侧说明 + 右侧 1:1 真机可交互模拟器 -->
+  <main class="hero-stage">
+    <section class="hero-copy">
+      <div class="meta-kicker">Android 7.0+ · v2.0.0 · 3.70 MB · 120Hz 丝滑 · 6 萌宠养成 · 5 款桌面卡片</div>
+      <h1 class="hero-title">
+        顺手记一杯，<br />
+        让萌宠陪你养成喝水习惯。
+      </h1>
+      <p class="hero-desc">
+        基于 Jetpack Compose 与 Clean Architecture 打造的轻量级安卓智能喝水助手，R8 混淆压缩后仅 <strong>3.70 MB</strong>，冷启动快至 ~260ms。提供 4 种饮品水合系数换算、6 只手绘萌宠 4 阶段进化、锁屏无密码框阻尼滑屏打卡、系统铃声/本地音频/15 秒专属语音提醒、智能手表与手环同步震动，以及 5 款全尺寸多彩桌面快捷卡片；数据 100% 存手机本地，同时提供零联网权限 MIT 开源版本。
+      </p>
+
+      <div class="compat-banner" role="note" aria-label="核心适配亮点">
+        <div class="compat-row">
+          <span class="compat-tag compat-blue">全场景准点提醒</span>
+          <span class="compat-text"><strong>锁屏直出滑屏打卡</strong>，日常与冲刺双模式均受提醒时段保护，夜间绝不误响</span>
+        </div>
+        <div class="compat-row">
+          <span class="compat-tag compat-mint">手表 / 手环同步</span>
+          <span class="compat-text">支持 <strong>小米 / 华为 / OPPO 手表与手环</strong>本地蓝牙同步震动与抬腕一键打卡</span>
+        </div>
+        <div class="compat-row">
+          <span class="compat-tag compat-peach">全安卓 5 款卡片</span>
+          <span class="compat-text">适配 <strong>小米 / OPPO / vivo / 华为 / 荣耀 / 原生</strong>，支持竖屏、横屏、小窗与分屏</span>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#download-section" class="btn-ink btn-lg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          国内免登录下载 (3.70 MB)
+        </a>
+        <a href="https://github.com/qazmlp369/guluta-water" target="_blank" rel="noopener" class="btn-blue-soft btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          GitHub 开源仓库 (MIT)
+        </a>
+        <button type="button" class="btn-soft btn-lg" id="btn-lockscreen-hero">
+          体验锁屏滑动打卡
+        </button>
+        <button type="button" class="btn-soft btn-lg" id="btn-widget-hero">
+          试玩 5 款桌面卡片
+        </button>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card card-blue">
+          <div class="feature-badge badge-blue">💧</div>
+          <h3>四色水合系数 · 一屏秒记</h3>
+          <p>内置纯水 (100%)、热茶 (95%)、咖啡 (80%)、电解质 (115%) 独立水合换算与四色堆叠进度条；4 档快捷杯量支持单击秒记、长按改容量与 4 秒顶部一键撤销。</p>
+        </article>
+        <article class="feature-card card-mint">
+          <div class="feature-badge badge-mint">🦦</div>
+          <h3>6 只手绘萌宠 · 4 阶成长进化</h3>
+          <p>豆沙水獭、糯米白獭、耳机企鹅、暖杏小狗、嫩芽小蛇、云朵小鸟全员配备 0–25% / 25–50% / 50–75% / 75–100% 独立手绘形态，每喝一杯都更元气，支持自定义昵称与 6 色卡片底色。</p>
+        </article>
+        <article class="feature-card card-peach">
+          <div class="feature-badge badge-peach">🔔</div>
+          <h3>锁屏直出打卡 · 自定义语音提醒</h3>
+          <p>采用 <code>setAlarmClock</code> 穿透息屏 Doze，到点直覆锁屏界面无密码框遮挡，阻尼右滑秒记；支持默认音、系统铃声库、导入本地 MP3/M4A 音频或现场录制 15 秒专属提醒语音。</p>
+        </article>
+        <article class="feature-card card-lavender">
+          <div class="feature-badge badge-lavender">🔥</div>
+          <h3>燃橙冲刺模式 · 夜间硬门禁防打扰</h3>
+          <p>日常 ↔ 冲刺丝滑变身燃橙鎏金配色 + 发誓努力水獭；冲刺同样严格遵守提醒时段与午休免打扰，响铃前双重校验时间区间，彻底杜绝半夜误响。</p>
+        </article>
+        <article class="feature-card card-sky">
+          <div class="feature-badge badge-sky">🧩</div>
+          <h3>5 款多彩桌面卡片 · 零开 App 打卡</h3>
+          <p>内置 4×2 补水站、4×1 秒喝栏、2×2 养成盒、2×1 补水条、1×2 竖屏杯 5 种尺寸，在桌面直接点按钮记水并联动顺延闹钟；全品牌 ROM 权限体检一键直达。</p>
+        </article>
+        <article class="feature-card card-green">
+          <div class="feature-badge badge-green">📊</div>
+          <h3>周/月/年洞察 · 多彩热力与 20 勋章</h3>
+          <p>支持周/月/年三维度柱状趋势图、6 阶多彩柔光打卡热力矩阵与 20 枚饮水勋章；窗口级屏幕适配全面兼容自由小窗、分屏、横屏与平板，冷启动快至 ~260ms。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 右侧 1:1 真机可交互预览器 -->
+    <section class="phone-showcase" id="preview-stage" aria-label="咕噜獭实时交互预览">
+      <div class="phone-toolbar">
+        <span class="toolbar-hint">下方手机画面可直接点击、换宠、滑动打卡</span>
+        <button type="button" class="toolbar-reset" id="btn-reset-demo">重置演示数据</button>
+      </div>
+
+      <div class="phone-bezel">
+        <div class="phone-notch" aria-hidden="true">
+          <span class="notch-cam"></span>
+        </div>
+
+        <div class="app-shell" id="app-shell" data-tab="home" data-sprint="false">
+          <!-- 四色柔雾动态氛围画布 -->
+          <div class="app-backdrop" aria-hidden="true"></div>
+
+          <!-- 状态栏 -->
+          <div class="status-bar">
+            <span class="status-time" id="status-time">14:20</span>
+            <div class="status-icons">
+              <span>5G</span>
+              <span class="battery-pill"><span class="battery-fill"></span></span>
+            </div>
+          </div>
+
+          <!-- 顶部 Q 弹饮水撤销 Toast -->
+          <div class="undo-toast" id="undo-toast" role="status" aria-live="polite"></div>
+
+          <!-- 3 大主页面容器 -->
+          <div class="app-viewport" id="app-viewport">
+            <div class="tab-page active" id="page-home"></div>
+            <div class="tab-page" id="page-remind"></div>
+            <div class="tab-page" id="page-stats"></div>
+          </div>
+
+          <!-- 三色语义物理滑动底栏 -->
+          <nav class="bottom-bar" aria-label="咕噜獭底部导航">
+            <div class="bottom-bar-track">
+              <span class="bottom-bar-pill" id="bottom-bar-pill" aria-hidden="true"></span>
+              <button type="button" class="nav-tab active" data-tab="home">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+                <span>概览</span>
+              </button>
+              <button type="button" class="nav-tab" data-tab="remind">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm6.5-6v-5a6.5 6.5 0 0 0-5-6.32V4a1.5 1.5 0 0 0-3 0v.68A6.5 6.5 0 0 0 5.5 11v5L4 17.5V19h16v-1.5L18.5 16Z"/></svg>
+                <span>提醒</span>
+              </button>
+              <button type="button" class="nav-tab" data-tab="stats">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="16" y="3" width="4" height="18" rx="1.5"/></svg>
+                <span>统计</span>
+              </button>
+            </div>
+          </nav>
+
+          <!-- 底部柔彩抽屉（领养萌宠 / 调目标 / 5款桌面卡片工坊 / 20勋章 / 公告小信） -->
+          <div class="sheet-backdrop" id="sheet-backdrop"></div>
+          <div class="app-sheet" id="app-sheet" aria-hidden="true"></div>
+
+          <!-- 1:1 锁屏全屏滑动打卡覆层（支持真实鼠标/触摸右滑记水！） -->
+          <div class="lockscreen-overlay" id="lockscreen-overlay" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="demo-disclaimer">
+        网页预览数据保存在浏览器本地（可随时重置），用于 1:1 体验核心界面与交互；真机穿透息屏提醒、手表手环震动与桌面小组件请安装安卓版。
+      </p>
+    </section>
+  </main>
+
+  <!-- 底部下载区（自有域名高速主链 + 开源零联网版 + GitHub 备链） -->
+  <section class="download-section" id="download-section">
+    <div class="download-card">
+      <div class="download-left">
+        <div class="download-pill-row">
+          <span class="dl-tag primary">v2.0.0 正式版</span>
+          <span class="dl-tag tag-mint">自有域名国内高速直连</span>
+          <span class="dl-tag tag-blue">R8 混淆压缩仅 3.70 MB</span>
+          <span class="dl-tag">Android 7.0+ · 无广告</span>
+        </div>
+        <h2 class="download-title">下载咕噜獭 ClearWater v2.0.0</h2>
+        <p class="download-desc">
+          所有喝水记录、目标、萌宠状态与自定义录音 <strong>100% 存储在你的手机本地</strong>。官网默认提供支持远程公告与应用内一键更新的正式发行版（<code>official</code>），同时提供完全不含联网权限的纯净开源版（<code>foss</code>）供隐私极客自由选择。
+        </p>
+        <ul class="download-highlights">
+          <li><strong>柔彩 Bento 仪表 + 6 萌宠 4 阶养成</strong>：4 种饮品水合系数换算、4 档快捷杯量长按自定义、6 只手绘小动物随进度进化成长</li>
+          <li><strong>精准穿透息屏提醒 + 锁屏滑屏打卡</strong>：日常/冲刺双模式均受提醒时段与午休免打扰保护，支持系统铃声、本地音频导入与 15 秒现场录音</li>
+          <li><strong>智能手表 / 手环全品牌同步</strong>：通过本地蓝牙通知桥接，小米、华为、OPPO 手表/手环均可同步震动并抬腕快捷打卡</li>
+          <li><strong>5 款多彩桌面快捷卡片 + 全形态屏幕适配</strong>：4×2 / 4×1 / 2×2 / 2×1 / 1×2 全尺寸桌面直点秒记，全面兼容自由小窗、分屏、横屏与平板</li>
+          <li><strong>30 年正式签名防伪指纹（SHA-256）</strong>：<code>21:7A:31:2C:4C:C5:09:44:E9:0D:21:22:86:E6:91:9F:28:FB:83:76:73:E3:BE:9B:AC:94:7E:30:63:D2:20:CC</code></li>
+        </ul>
+      </div>
+
+      <div class="download-right">
+        <a
+          class="btn-download-main"
+          href="https://dl.xptally.dpdns.org/guluta-water-v2.0.0/guluta-water-v2.0.0-official.apk"
+          download="guluta-water-v2.0.0-official.apk"
+        >
+          <span class="dl-btn-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+          <span class="dl-btn-copy">
+            <strong>国内免登录高速下载 (.apk)</strong>
+            <small>v2.0.0 正式版 · 3.70 MB · 支持应用内一键更新</small>
+          </span>
+        </a>
+
+        <a
+          class="btn-download-backup"
+          href="https://dl.xptally.dpdns.org/guluta-water-v2.0.0/guluta-water-v2.0.0-foss.apk"
+          download="guluta-water-v2.0.0-foss.apk"
+        >
+          零联网纯净开源版高速下载 (3.65 MB · 0 联网权限)
+        </a>
+
+        <a
+          class="btn-download-backup"
+          href="https://github.com/qazmlp369/my-products-site/releases/download/guluta-water-v2.0.0/guluta-water-v2.0.0-official.apk"
+          download="guluta-water-v2.0.0-official.apk"
+        >
+          备用线路：GitHub Releases 直链下载 (3.70 MB)
+        </a>
+
+        <a
+          class="btn-download-backup"
+          href="https://github.com/qazmlp369/guluta-water"
+          target="_blank"
+          rel="noopener"
+        >
+          浏览 GitHub 开源源码与构建文档 (MIT) →
+        </a>
+
+        <div class="wechat-tip">
+          <strong>微信 / QQ 内打开提示：</strong>如果点下载没反应，请点右上角 <strong>「···」</strong> 选择 <strong>「在默认浏览器打开」</strong> 即可正常下载。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>咕噜獭 ClearWater v2.0.0 · 独立开发无广告 · 遇到问题或有建议欢迎加微信交流：XPv9010</p>
+  </footer>
+
+  <script src="./app.js?v=20261224a"></script>
+</body>
+</html>
