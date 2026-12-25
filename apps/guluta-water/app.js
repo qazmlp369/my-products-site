@@ -820,7 +820,7 @@
       <div class="cw-card">
         <div class="card-head">
           <div>
-            <strong style="font-size:12px;display:block">咕噜獭 · v2.0.0</strong>
+            <strong style="font-size:12px;display:block">咕噜獭 · v2.0.1</strong>
             <span style="font-size:10px;color:#8B97AD">MIT 开源 · R8 混淆加固 · 数据存本机</span>
           </div>
           <span style="background:#D9F5E8;color:#15805B;border:1px solid #B3E8D1;font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px">在线演示</span>
@@ -1046,9 +1046,9 @@
         <div class="sheet-handle"></div>
         <div style="text-align:center;padding:4px 4px 8px">
           <img src="./assets/pet_otter_4.png" style="width:74px;height:74px;object-fit:contain" alt="" />
-          <div style="font-size:16px;font-weight:900;margin-top:4px">小獭来信 · 欢迎体验 v2.0.0 🦦</div>
+          <div style="font-size:16px;font-weight:900;margin-top:4px">小獭来信 · 欢迎升级 v2.0.1 🦦</div>
           <p style="font-size:12px;color:#525D73;line-height:1.65;text-align:left;background:#F4F8FF;border:1px solid #C2DAFD;border-radius:14px;padding:11px 12px;margin:10px 0">
-            咕噜獭 v2.0.0 正式上线！本次带来 6 只手绘萌宠 4 阶成长、锁屏免密码框滑屏打卡、自定义铃声与 15 秒语音提醒、智能手表手环同步以及 5 款多彩桌面快捷卡片。在官方发行版中，后续可在后台一键推送公告与版本升级提醒。
+            咕噜獭 v2.0.1 正式上线！新增亮屏/锁屏自由自定义小口饮水量（最低 10 ml、内置 30–150 ml 快选胶囊）、圆形柔彩萌宠通知横幅且亮屏点击直达首页不重复，同时完整保留 6 只手绘萌宠 4 阶成长、自定义 15 秒语音提醒、智能手表手环同步与 5 款多彩桌面卡片。
           </p>
           <button type="button" class="preview-lock-btn" id="btn-sheet-close">知道啦，收起小信</button>
         </div>
@@ -1084,11 +1084,13 @@
       </div>
 
       <div class="lock-card">
-        <div style="text-align:center;font-size:11px;font-weight:800;color:#525D73;margin-bottom:8px">快捷选择本次饮水量</div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px">
-          ${[150, 250, 400].map((v) => `
-            <button type="button" data-lock-ml="${v}" style="padding:8px 0;border-radius:12px;border:1.5px solid ${v === lockSelectedMl ? '#4484F4' : 'transparent'};background:${v === lockSelectedMl ? '#DFEBFD' : '#F6F8FC'};color:${v === lockSelectedMl ? '#2357B2' : '#525D73'};font-size:12px;font-weight:800">${v} ml</button>
+        <div style="text-align:center;font-size:11px;font-weight:800;color:#525D73;margin-bottom:2px">快捷选择本次饮水量</div>
+        <div style="text-align:center;font-size:9.5px;color:#8B97AD;margin-bottom:8px">支持小口自定义（10–1000 ml）</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
+          ${[80, 150, 250].map((v) => `
+            <button type="button" data-lock-ml="${v}" style="padding:8px 0;border-radius:12px;border:1.5px solid ${v === lockSelectedMl ? '#4484F4' : 'transparent'};background:${v === lockSelectedMl ? '#DFEBFD' : '#F6F8FC'};color:${v === lockSelectedMl ? '#2357B2' : '#525D73'};font-size:11.5px;font-weight:800">${v}ml</button>
           `).join('')}
+          <button type="button" id="btn-lock-custom-ml" style="padding:8px 0;border-radius:12px;border:1.5px solid ${![80, 150, 250].includes(lockSelectedMl) ? '#4484F4' : '#FAD0AB'};background:${![80, 150, 250].includes(lockSelectedMl) ? '#DFEBFD' : '#FFF3E6'};color:${![80, 150, 250].includes(lockSelectedMl) ? '#2357B2' : '#C25E00'};font-size:11px;font-weight:800">${![80, 150, 250].includes(lockSelectedMl) ? `${lockSelectedMl}ml ✎` : '自定义'}</button>
         </div>
 
         <div class="slide-track" id="slide-track">
@@ -1112,6 +1114,17 @@
         openLockscreen();
       };
     });
+    const customLockBtn = document.getElementById('btn-lock-custom-ml');
+    if (customLockBtn) {
+      customLockBtn.onclick = () => {
+        const raw = window.prompt('输入自定义小口饮水量（10–1000 ml，例如 50 / 80 / 120）：', String(lockSelectedMl));
+        const parsed = parseInt(raw || '', 10);
+        if (!Number.isNaN(parsed) && parsed >= 10 && parsed <= 1000) {
+          lockSelectedMl = parsed;
+          openLockscreen();
+        }
+      };
+    }
     document.getElementById('btn-lock-snooze').onclick = () => {
       closeLockscreen();
       showUndoToast(null, '已推迟 10 分钟后再次提醒', '喝水节律已自动顺延');
