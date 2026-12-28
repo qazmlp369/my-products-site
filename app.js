@@ -34,7 +34,7 @@
         ],
         entryUrl: './apps/daily-tally/',
         entryLabel: '在线交互体验',
-        downloadUrl: 'https://dl.xptally.dpdns.org/daily-tally-v1.6.0/daily-tally-v1.6.0.apk',
+        downloadUrl: 'https://gh-proxy.com/https://github.com/qazmlp369/my-products-site/releases/download/daily-tally-v1.6.0/daily-tally-v1.6.0.apk',
         downloadLabel: '国内免登录下载 (24.8 MB)',
         updatedAt: '2026-12-26',
       },
