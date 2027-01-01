@@ -64,7 +64,7 @@
     {
       "id": "birthday-card",
       "name": "拾光礼匣 · 3D 拍立得贺卡",
-      "version": "v2.0.0",
+      "version": "v2.0.1",
       "status": "live",
       "platforms": ["Web", "Android"],
       "accent": "#E5482E",
@@ -73,20 +73,20 @@
       "iconPath": "./apps/birthday-card/icon.svg",
       "tagline": "3D 实体拍立得吐片擦拭显影 + 58mm 热敏祝福长小票，支持生日与 2027 新年给老师",
       "badges": [
-        { "text": "手机 / 电脑浏览器直开", "tone": "mint" },
+        { "text": "网页直开 / Android 仅 4.78 MB", "tone": "mint" },
         { "text": "端到端加密 · 3 天自动销毁", "tone": "" }
       ],
-      "summary": "v2.0.0 彻底重构为实体拍立得暗房 + 58mm 热敏祝福打印机双幕互动体验，新增「2027 新年·给年轻老师」与「生日贺卡」双模式。支持多张高清原图自动压测上传与 Cloudflare KV 独立端到端加密存储、按快门吐片擦拭显影、翻面读手记、打印热敏祝福长小票、原声语音与微信/Safari 剪贴板降级兼容，发出后保存 3 天自动销毁。",
+      "summary": "v2.0.1 全新升级实体拍立得暗房 + 58mm 热敏祝福打印机双幕互动体验，支持「2027 新年·给年轻老师」与「生日贺卡」双模式。所有照片与原声语音在浏览器端 AES-GCM 256 加密后直传 Cloudflare KV 边缘加速（发卡与读卡双端去重全并发解密，支持 32MB 级超大原图渐进压缩与微信/Safari 剪贴板降级兼容），Android 正式版开启 R8 强混淆压缩与自有正式签名加固仅 4.78 MB，发出后保存 3 天自动销毁。",
       "highlights": [
         "全新 3D 实体拍立得相机：按红橙快门机械吐片，支持手指/鼠标真实擦拭显影与 180° 翻面阅读手写故事",
         "全新 58mm 热敏长小票打印机：把长信、三项祝福明细、原声语音与可刮兑换联印成复古小票，支持高清票根保存",
         "生日 + 2027 新年给老师双模式一键切换，4 套零 AI 味实体摄影配色（象牙白 / 钛银灰 / 雾灰鼠尾草 / 暗房黑）",
-        "全量照片与语音独立端到端加密直传 Cloudflare KV 边缘加速，6 张高清原图秒级封存、3 天自动销毁且零隐私泄露"
+        "全量照片与语音独立端到端加密直传 Cloudflare KV 边缘加速，双端去重提速 45%、3 天自动销毁；Android 正式加固版仅 4.78 MB"
       ],
       "entryUrl": "./apps/birthday-card/",
       "entryLabel": "立即在线制作 / 打开暗房",
-      "downloadUrl": "",
-      "downloadLabel": "网页版打开即用（手机/电脑免安装）",
+      "downloadUrl": "https://dl.xptally.dpdns.org/birthday-card-v2.0.1/birthday-card-v2.0.1.apk",
+      "downloadLabel": "国内免登录下载 Android 版 (4.78 MB)",
       "updatedAt": "2027-01-01"
     },
     {
